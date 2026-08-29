@@ -191,11 +191,19 @@ const Explore = () => {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {filteredDestinations.map(dest => (
                   <Link key={dest.id} to={`/destinations/${dest.id}`} className="card group">
-                    <div className="aspect-[4/3] relative overflow-hidden bg-gradient-to-br from-cream-200 to-cream-300 flex items-center justify-center">
-                      <div className="text-center p-4">
-                        <div className="text-4xl mb-2">{getCategoryIcon(dest.category)}</div>
-                        <div className="text-xs text-charcoal/50">{dest.name}</div>
-                      </div>
+                    <div className="aspect-[4/3] relative overflow-hidden bg-cream-200">
+                      {dest.image ? (
+                        <img src={dest.image} alt={dest.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300">
+                          <div className="text-center p-4">
+                            <div className="text-4xl mb-2">{getCategoryIcon(dest.category)}</div>
+                            <div className="text-xs text-charcoal/50">{dest.name}</div>
+                          </div>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span className={`absolute top-3 left-3 badge text-xs ${getCategoryColors(dest.category).bg} ${getCategoryColors(dest.category).text}`}>
                         {dest.category}
                       </span>
