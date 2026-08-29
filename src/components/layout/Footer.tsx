@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Globe, Bot, Navigation, Clock, Mosque, Calendar, Building2, Package, Compass } from 'lucide-react';
+import { MapPin, Globe, Navigation, Clock, Mosque, Calendar, Building2, Package, Compass } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import logoImg from '../../assets/logo/image.png';
 
 const Footer = () => {
   const { t, language, toggleLanguage } = useLanguage();
@@ -17,8 +18,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="mb-4">
-              <span className="text-2xl font-bold text-white">RANA</span>
-              <span className="text-2xl font-bold text-gold ml-1">WAY</span>
+              <img src={logoImg} alt="RANA WAY" className="h-12 w-auto object-contain brightness-0 invert" />
             </div>
             <p className="text-cream-300 text-sm leading-relaxed mb-4">
               {t('footer', 'tagline')}
@@ -86,7 +86,7 @@ const Footer = () => {
             <ul className="space-y-2.5 mb-6">
               {[
                 { label: t('nav', 'planner'), path: '/planner', icon: <Calendar size={13} /> },
-                { label: t('nav', 'aiAssistant'), path: '/ai-assistant', icon: <Bot size={13} /> },
+                { label: t('nav', 'aiAssistant'), path: '/ai-assistant', icon: <span>🤖</span> },
                 { label: language === 'id' ? 'Cuaca' : 'Weather', path: '/weather', icon: <span>🌤️</span> },
                 { label: language === 'id' ? 'Ulasan' : 'Reviews', path: '/reviews', icon: <span>⭐</span> },
               ].map(item => (

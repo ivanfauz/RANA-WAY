@@ -5,6 +5,7 @@ import { BookingProvider } from './context/BookingContext';
 import { AppProvider } from './context/AppContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import FloatingChatBot from './components/ai/FloatingChatBot';
 
 // Pages
 import Home from './pages/Home';
@@ -72,6 +73,8 @@ function App() {
                 </Routes>
               </main>
               <Footer />
+              {/* Floating AI Chatbot - visible on all pages */}
+              <FloatingChatBot />
             </div>
           </Router>
         </BookingProvider>

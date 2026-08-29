@@ -10,6 +10,7 @@ import { useApp } from '../../context/AppContext';
 import { destinations } from '../../data/destinations';
 import { culinary } from '../../data/culinary';
 import { hotels } from '../../data/hotels';
+import logoImg from '../../assets/logo/image.png';
 
 const Navbar = () => {
   const { language, toggleLanguage, t } = useLanguage();
@@ -120,11 +121,12 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-              <div className={`font-bold text-xl tracking-tight ${logoColor}`}>
-                <span className={isScrolled || !isHome ? 'text-maroon' : 'text-white'}>RANA</span>
-                <span className={`ml-1 ${isScrolled || !isHome ? 'text-gold-600' : 'text-gold-300'}`}>WAY</span>
-              </div>
+            <Link to="/" className="flex items-center flex-shrink-0">
+              <img
+                src={logoImg}
+                alt="RANA WAY"
+                className={`h-10 w-auto object-contain transition-all duration-300 ${isScrolled || !isHome ? '' : 'brightness-0 invert'}`}
+              />
             </Link>
 
             {/* Desktop Nav */}
@@ -232,15 +234,7 @@ const Navbar = () => {
                 )}
               </div>
 
-              {/* AI Assistant */}
-              <Link
-                to="/ai-assistant"
-                className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 
-                  bg-maroon text-white hover:bg-maroon-700`}
-              >
-                <Bot size={15} />
-                <span>{t('nav', 'aiAssistant')}</span>
-              </Link>
+              {/* AI Assistant button removed - now floating chatbot */}
 
               {/* Language Toggle */}
               <button
@@ -274,10 +268,7 @@ const Navbar = () => {
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
           <div className="absolute top-0 right-0 bottom-0 w-72 bg-white shadow-2xl overflow-y-auto animate-slide-down">
             <div className="flex items-center justify-between p-5 border-b border-cream-200">
-              <div className="font-bold text-xl">
-                <span className="text-maroon">RANA</span>
-                <span className="text-gold-600 ml-1">WAY</span>
-              </div>
+              <img src={logoImg} alt="RANA WAY" className="h-9 w-auto object-contain" />
               <button onClick={() => setMobileOpen(false)} className="p-2 hover:bg-cream rounded-lg">
                 <X size={20} />
               </button>
@@ -351,9 +342,6 @@ const Navbar = () => {
               </div>
               <Link to="/planner" className="flex items-center gap-3 px-5 py-2.5 text-sm text-charcoal hover:bg-cream hover:text-maroon transition-colors" onClick={() => setMobileOpen(false)}>
                 <Calendar size={15} className="text-maroon" /> {t('nav', 'planner')}
-              </Link>
-              <Link to="/ai-assistant" className="flex items-center gap-3 px-5 py-2.5 text-sm text-charcoal hover:bg-cream hover:text-maroon transition-colors" onClick={() => setMobileOpen(false)}>
-                <Bot size={15} className="text-maroon" /> {t('nav', 'aiAssistant')}
               </Link>
             </div>
 

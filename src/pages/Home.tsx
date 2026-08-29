@@ -9,6 +9,8 @@ import { weatherData } from '../data/weather';
 import { categoryMap } from '../data/recommendations';
 import { getWeatherIcon, formatRating } from '../utils/helpers';
 import SmartMap from '../components/map/SmartMap';
+import GonjongDivider from '../components/ui/GonjongDivider';
+import RumahGadangWatermark from '../components/ui/RumahGadangWatermark';
 
 // Hero slide images from assets
 import imgDanauManinjau from '../assets/agam-danau-maninjau.jpg';
@@ -156,6 +158,9 @@ const Hero = () => {
       <div className="absolute bottom-0 left-0 right-0 z-10">
         <MarawaDivider />
       </div>
+
+      {/* Rumah Gadang watermark — pojok kanan bawah hero */}
+      <RumahGadangWatermark color="#D4AF37" opacity={0.08} position="right" hideOnMobile={true} />
     </section>
   );
 };
@@ -484,11 +489,6 @@ const TripPlannerCTA = ({ t, language }) => (
           <Link to="/planner" className="btn-secondary text-base px-8 py-3.5">
             {t('home', 'plannerCTA')} <ArrowRight size={18} />
           </Link>
-          <Link to="/ai-assistant"
-            className="flex items-center gap-2 justify-center px-8 py-3.5 border-2 border-white/30 text-white rounded font-semibold hover:bg-white/10 transition-all">
-            <Bot size={18} />
-            {t('home', 'aiCTA')}
-          </Link>
         </div>
         {/* Integration links */}
         <div className="flex flex-wrap justify-center gap-4 mt-8 pt-8 border-t border-white/10">
@@ -516,12 +516,22 @@ const Home = () => {
   return (
     <div>
       <Hero />
+      {/* GonjongDivider: Hero (charcoal) → RecommendedSection (white) */}
+      <GonjongDivider color="#ffffff" />
       <RecommendedSection t={t} language={language} />
+      {/* GonjongDivider: white → RANA WAY'S (charcoal) */}
+      <GonjongDivider color="#2C2C2C" />
       <RanaWaysSection t={t} language={language} />
+      {/* GonjongDivider: charcoal → SmartMap (cream) */}
+      <GonjongDivider color="#FAF6EE" />
       <SmartMapSection t={t} language={language} />
       <WeatherPreview t={t} language={language} />
       <EventsPreview t={t} language={language} />
+      {/* GonjongDivider: cream/white → Muslim (maroon) */}
+      <GonjongDivider color="#8B1A1A" />
       <MuslimFriendlySection t={t} language={language} />
+      {/* GonjongDivider: maroon → TripPlanner (charcoal) */}
+      <GonjongDivider color="#2C2C2C" />
       <TripPlannerCTA t={t} language={language} />
     </div>
   );
