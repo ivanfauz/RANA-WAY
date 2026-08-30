@@ -16,12 +16,12 @@ export interface GroqResponse {
 
 class GroqAIService {
   private apiKey: string;
-  private model: string = 'llama-3.1-8b-instant';
+  private model: string = 'mixtral-8x7b';
   private endpoint: string = '/api/chat';
 
   constructor() {
     this.apiKey = import.meta.env.VITE_GROQ_API_KEY || '';
-    this.model = import.meta.env.VITE_GROQ_MODEL || 'llama-3.1-8b-instant';
+    this.model = import.meta.env.VITE_GROQ_MODEL || 'mixtral-8x7b';
   }
 
   /**

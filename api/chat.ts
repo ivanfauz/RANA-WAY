@@ -11,7 +11,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       language = 'id',
       conversationHistory = [],
       context,
-      model = 'llama-3.1-8b-instant'
+      model = 'mixtral-8x7b'
     } = req.body || {};
 
     const apiKey = process.env.GROQ_API_KEY || process.env.VITE_GROQ_API_KEY;
