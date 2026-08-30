@@ -1,9 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Bot, User, ArrowRight, MapPin, Star, X, Minimize2, Maximize2, MessageCircle } from 'lucide-react';
+import { Send, Bot, User, ArrowRight, MapPin, Star, X, Minimize2, Maximize2, MessageCircle, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { processMessage } from '../utils/aiEngine';
+import { processMessage, enhanceMessageWithGroq } from '../utils/aiEngine';
 import { formatRating } from '../utils/helpers';
+import { TravelPlan, TravelPlannerManager } from '../utils/travelPlanner';
+import ItineraryGenerator from '../utils/itineraryGenerator';
+import ItineraryDisplay from '../components/ai/ItineraryDisplay';
+import { PersistenceService } from '../utils/persistenceService';
 
 interface Message {
   id: string;
@@ -13,6 +17,15 @@ interface Message {
   type?: string;
   relatedLinks?: { label: string; path: string }[];
   timestamp: Date;
+  isPlanner?: boolean;
+  plannerStep?: number;
+}
+
+interface QuickAction {
+  id: string;
+  icon: string;
+  label: string;
+  intent: string;
 }
 
 // ---- Typing indicator dots ----
@@ -25,6 +38,51 @@ const TypingDots = () => (
     ))}
   </div>
 );
+
+// ---- Quick Actions Buttons ----
+const QuickActionsBar = ({ onAction, language }: { onAction: (text: string) => void; language: string }) => {
+  const actions: QuickAction[] = [
+    { id: 'start-planner', icon: '✨', label: language === 'id' ? 'Mulai Planner' : 'Start Planner', intent: 'planner' },
+    { id: 'search-dest', icon: '📍', label: language === 'id' ? 'Cari Destinasi' : 'Find Destination', intent: 'destination' },
+    { id: 'search-food', icon: '🍜', label: language === 'id' ? 'Cari Kuliner' : 'Find Food', intent: 'culinary' },
+    { id: 'search-hotel', icon: '🏨', label: language === 'id' ? 'Cari Hotel' : 'Find Hotel', intent: 'hotel' },
+    { id: 'search-mosque', icon: '🕌', label: language === 'id' ? 'Cari Masjid' : 'Find Mosque', intent: 'mosque' },
+    { id: 'search-culture', icon: '🏛️', label: language === 'id' ? 'Jelajahi Budaya' : 'Explore Culture', intent: 'culture' },
+    { id: 'itinerary', icon: '🗺️', label: language === 'id' ? 'Buat Itinerary' : 'Create Itinerary', intent: 'itinerary' },
+    { id: 'budget', icon: '💰', label: language === 'id' ? 'Hitung Budget' : 'Calculate Budget', intent: 'budget' },
+    { id: 'weather', icon: '🌤️', label: language === 'id' ? 'Info Cuaca' : 'Weather Info', intent: 'weather' },
+  ];
+
+  const prompts: Record<string, string> = {
+    planner: language === 'id' ? 'Saya ingin merencanakan perjalanan ke Sumatra Barat.' : 'I want to plan a trip to West Sumatra.',
+    destination: language === 'id' ? 'Apa saja destinasi wisata di Sumatra Barat?' : 'What are the tourist destinations in West Sumatra?',
+    culinary: language === 'id' ? 'Rekomendasi kuliner Sumatra Barat?' : 'Recommend Sumatra Barat culinary?',
+    hotel: language === 'id' ? 'Hotel di mana yang bagus?' : 'What are good hotels?',
+    mosque: language === 'id' ? 'Masjid-masjid di Sumatra Barat?' : 'Mosques in West Sumatra?',
+    culture: language === 'id' ? 'Ceritakan tentang budaya Minangkabau.' : 'Tell me about Minangkabau culture.',
+    itinerary: language === 'id' ? 'Buat itinerary 3 hari untuk saya.' : 'Create a 3-day itinerary for me.',
+    budget: language === 'id' ? 'Berapa budget untuk perjalanan 3 hari?' : 'How much budget for a 3-day trip?',
+    weather: language === 'id' ? 'Cuaca di Sumatra Barat sekarang?' : 'What is the weather in West Sumatra?',
+  };
+
+  return (
+    <div className="w-full overflow-x-auto pb-2 mb-4 scrollbar-hide">
+      <div className="flex gap-2 px-4 sm:px-6 min-w-max">
+        {actions.map((action) => (
+          <button
+            key={action.id}
+            onClick={() => onAction(prompts[action.intent])}
+            className="flex items-center gap-1.5 bg-white border border-cream-300 text-charcoal hover:border-maroon hover:bg-maroon hover:text-white transition-all px-3 py-2 rounded-full text-xs font-medium shadow-sm flex-shrink-0 whitespace-nowrap"
+            title={action.label}
+          >
+            <span className="text-base">{action.icon}</span>
+            <span className="hidden sm:inline">{action.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 // ---- Recommendation card ----
 const RecommendationCard = ({ item, getPath, getIcon }: { item: any; getPath: (i: any) => string; getIcon: (i: any) => string }) => (
@@ -56,16 +114,25 @@ const RecommendationCard = ({ item, getPath, getIcon }: { item: any; getPath: (i
 
 const AITravelAssistant = () => {
   const { t, language } = useLanguage();
+  
+  // ---- Chat State ----
   const [messages, setMessages] = useState<Message[]>([{
     id: '0',
     role: 'assistant',
     text: t('ai', 'welcomeMessage'),
-    timestamp: new Date()
+    timestamp: new Date(),
+    isPlanner: false
   }]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // ---- Travel Planner State ----
+  const [plannerMode, setPlannerMode] = useState(false);
+  const [travelPlan, setTravelPlan] = useState<TravelPlan>({});
+  const [generatedItinerary, setGeneratedItinerary] = useState<any>(null);
+  const [plannerStep, setPlannerStep] = useState(0);
 
   const suggestedPrompts = [
     t('ai', 'prompt1'),
@@ -80,6 +147,58 @@ const AITravelAssistant = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  // ---- Load persisted data on mount ----
+  useEffect(() => {
+    if (PersistenceService.isAvailable()) {
+      const savedChat = PersistenceService.loadChatHistory();
+      const savedPlan = PersistenceService.loadTravelPlan();
+      const savedItinerary = PersistenceService.loadItinerary();
+      const savedStep = PersistenceService.loadPlannerStep();
+
+      if (savedChat.length > 0) {
+        setMessages(savedChat.map(msg => ({
+          ...msg,
+          timestamp: new Date(msg.timestamp as any)
+        })) as any);
+      }
+      if (savedPlan) setTravelPlan(savedPlan);
+      if (savedItinerary) setGeneratedItinerary(savedItinerary);
+      if (savedStep > 0) setPlannerStep(savedStep);
+    }
+  }, []); // Only on mount
+
+  // ---- Auto-save chat history ----
+  useEffect(() => {
+    if (messages.length > 1) { // Don't save welcome message alone
+      const toSave = messages.map(msg => ({
+        ...msg,
+        timestamp: msg.timestamp.toISOString()
+      })) as any;
+      PersistenceService.saveChatHistory(toSave);
+    }
+  }, [messages]);
+
+  // ---- Auto-save travel plan ----
+  useEffect(() => {
+    if (Object.keys(travelPlan).length > 0) {
+      PersistenceService.saveTravelPlan(travelPlan);
+    }
+  }, [travelPlan]);
+
+  // ---- Auto-save itinerary ----
+  useEffect(() => {
+    if (generatedItinerary) {
+      PersistenceService.saveItinerary(generatedItinerary);
+    }
+  }, [generatedItinerary]);
+
+  // ---- Auto-save planner step ----
+  useEffect(() => {
+    if (plannerStep > 0) {
+      PersistenceService.savePlannerStep(plannerStep);
+    }
+  }, [plannerStep]);
+
   const sendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
 
@@ -87,7 +206,8 @@ const AITravelAssistant = () => {
       id: Date.now().toString(),
       role: 'user',
       text: text.trim(),
-      timestamp: new Date()
+      timestamp: new Date(),
+      isPlanner: plannerMode
     };
 
     setMessages(prev => [...prev, userMessage]);
@@ -96,7 +216,91 @@ const AITravelAssistant = () => {
 
     await new Promise(resolve => setTimeout(resolve, 700 + Math.random() * 500));
 
-    const response = processMessage(text, language as 'id' | 'en');
+    // ---- Handle Travel Planner Mode ----
+    if (plannerMode) {
+      const currentStep = TravelPlannerManager.getNextStep(travelPlan);
+      
+      if (!currentStep) {
+        // All steps completed - generate itinerary
+        const itinerary = ItineraryGenerator.generate(travelPlan, language as 'id' | 'en');
+        setGeneratedItinerary(itinerary);
+        
+        const confirmationText = TravelPlannerManager.getConfirmationMessage(travelPlan, language as 'id' | 'en');
+        
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          text: confirmationText + (language === 'id' 
+            ? '\n\n✈️ Itinerary Anda telah dihasilkan!' 
+            : '\n\n✈️ Your itinerary has been generated!'),
+          recommendations: itinerary.highlights ? itinerary.highlights.map(h => ({ name: h, id: h })) : [],
+          type: 'itinerary',
+          timestamp: new Date(),
+          isPlanner: true,
+          plannerStep
+        };
+        
+        setMessages(prev => [...prev, assistantMessage]);
+        setPlannerMode(false);
+        setIsLoading(false);
+        setTimeout(() => inputRef.current?.focus(), 100);
+        return;
+      }
+
+      // Update travel plan based on current step
+      const fieldKey = currentStep.fieldKey as keyof TravelPlan;
+      const updatedPlan = { ...travelPlan, [fieldKey]: text.trim() };
+      setTravelPlan(updatedPlan);
+      setPlannerStep(plannerStep + 1);
+
+      // Get next step or show confirmation
+      const nextStep = TravelPlannerManager.getNextStep(updatedPlan);
+      let responseText = '';
+
+      if (nextStep) {
+        responseText = (language === 'id' ? '✅ Terjawab. ' : '✅ Noted. ') + nextStep.question;
+      } else {
+        const itinerary = ItineraryGenerator.generate(updatedPlan, language as 'id' | 'en');
+        setGeneratedItinerary(itinerary);
+        responseText = TravelPlannerManager.getConfirmationMessage(updatedPlan, language as 'id' | 'en');
+      }
+
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        text: responseText,
+        timestamp: new Date(),
+        isPlanner: true,
+        plannerStep: plannerStep + 1
+      };
+
+      setMessages(prev => [...prev, assistantMessage]);
+      setIsLoading(false);
+      setTimeout(() => inputRef.current?.focus(), 100);
+      return;
+    }
+
+    // ---- Handle Regular Chat Mode ----
+    // Use Groq enhancement if available, fallback to local processing
+    let response = processMessage(text, language as 'id' | 'en');
+    
+    try {
+      response = await enhanceMessageWithGroq(text, language as 'id' | 'en');
+    } catch (error) {
+      console.warn('Groq enhancement not available, using local response:', error);
+      // Already have local response, no need to do anything
+    }
+
+    // Detect if user wants to start planner
+    if (text.toLowerCase().includes('rencanakan') || 
+        text.toLowerCase().includes('planner') ||
+        text.toLowerCase().includes('itinerary') ||
+        text.toLowerCase().includes('liburan')) {
+      setPlannerMode(true);
+      setPlannerStep(0);
+      setTravelPlan({});
+      setGeneratedItinerary(null);
+    }
 
     const assistantMessage: Message = {
       id: (Date.now() + 1).toString(),
@@ -105,7 +309,8 @@ const AITravelAssistant = () => {
       recommendations: response.recommendations,
       type: response.type,
       relatedLinks: response.relatedLinks,
-      timestamp: new Date()
+      timestamp: new Date(),
+      isPlanner: false
     };
 
     setMessages(prev => [...prev, assistantMessage]);
@@ -172,12 +377,70 @@ const AITravelAssistant = () => {
                 : (language === 'id' ? '● Online — Siap membantu' : '● Online — Ready to help')}
             </p>
           </div>
+          <button
+            onClick={() => {
+              if (window.confirm(language === 'id' ? 'Hapus semua chat dan rencana perjalanan?' : 'Clear all chat and travel plans?')) {
+                PersistenceService.clearAll();
+                setMessages([{
+                  id: '0',
+                  role: 'assistant',
+                  text: t('ai', 'welcomeMessage'),
+                  timestamp: new Date(),
+                  isPlanner: false
+                }]);
+                setTravelPlan({});
+                setGeneratedItinerary(null);
+                setPlannerMode(false);
+                setPlannerStep(0);
+              }
+            }}
+            className="flex-shrink-0 text-xs bg-maroon/20 hover:bg-red-500 text-cream hover:text-white px-2 py-1.5 rounded-lg transition-all"
+            title={language === 'id' ? 'Hapus semua data' : 'Clear all data'}
+          >
+            {language === 'id' ? '🗑️ Hapus' : '🗑️ Clear'}
+          </button>
         </div>
       </div>
 
       {/* ---- Chat Body ---- */}
       <div className="flex-1 overflow-y-auto">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+          
+          {/* Quick Actions - Only show if no planner mode and messages is 1 */}
+          {!plannerMode && messages.length === 1 && !isLoading && (
+            <div className="mb-6">
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 text-center">
+                {language === 'id' ? 'Aksi Cepat' : 'Quick Actions'}
+              </p>
+              <QuickActionsBar onAction={sendMessage} language={language} />
+            </div>
+          )}
+
+          {/* Planner Mode Indicator */}
+          {plannerMode && (
+            <div className="mb-6 p-4 bg-maroon/10 border border-maroon/20 rounded-xl flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles size={16} className="text-maroon" />
+                <span className="text-sm font-semibold text-maroon">
+                  {language === 'id' ? '🗺️ Mode Planner Aktif' : '🗺️ Planner Mode Active'}
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setPlannerMode(false);
+                  setTravelPlan({});
+                  setPlannerStep(0);
+                  setGeneratedItinerary(null);
+                }}
+                className="text-xs bg-maroon/20 hover:bg-maroon text-maroon hover:text-white px-3 py-1 rounded-full transition-all"
+              >
+                {language === 'id' ? 'Batalkan' : 'Cancel'}
+              </button>
+            </div>
+          )}
+
+          {/* Messages */}
+          <div className="space-y-4">
 
           {messages.map((message, idx) => {
             const isUser = message.role === 'user';
@@ -257,6 +520,29 @@ const AITravelAssistant = () => {
             );
           })}
 
+          {/* Itinerary Display - Show when generated */}
+          {generatedItinerary && (
+            <div className="mt-6 mb-6 animate-fade-in">
+              <ItineraryDisplay 
+                itinerary={generatedItinerary}
+                language={language}
+                onModify={(action) => {
+                  sendMessage(action === 'relax' 
+                    ? (language === 'id' ? 'Saya ingin lebih santai, kurangi aktivitas' : 'I want a more relaxed pace, reduce activities')
+                    : action === 'add-culinary'
+                    ? (language === 'id' ? 'Tambahkan destinasi kuliner' : 'Add culinary spots')
+                    : action === 'add-culture'
+                    ? (language === 'id' ? 'Tambahkan tempat budaya' : 'Add cultural sites')
+                    : (language === 'id' ? 'Tambahkan masjid' : 'Add mosques')
+                  );
+                }}
+                onRegenerate={() => {
+                  sendMessage(language === 'id' ? 'Buat itinerary lagi dengan preferensi berbeda' : 'Generate a different itinerary');
+                }}
+              />
+            </div>
+          )}
+
           {/* Typing bubble */}
           {isLoading && (
             <div className="flex items-end gap-2.5 flex-row animate-fade-in">
@@ -291,6 +577,7 @@ const AITravelAssistant = () => {
           )}
 
           <div ref={messagesEndRef} />
+          </div>
         </div>
       </div>
 
