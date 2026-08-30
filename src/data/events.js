@@ -1,14 +1,14 @@
-﻿import imgAgamTradisiBalimau from '../assets/agam-tradisi-balimau.jpg';
-import imgAgamMaulidManinjauRaya from '../assets/agam-maulid-maninjau-raya.jpg';
-import imgPadpariamanMauluikGadang from '../assets/padpariaman-mauluik-gadang.jpg';
-import imgPadpariamanHaulSyekhBurhanuddin from '../assets/padpariaman-haul-syekh-burhanuddin.jpg';
-import imgPariamanFestivalTabuik from '../assets/pariaman-festival-tabuik.jpg';
-import imgPadangParadeTauhid from '../assets/padang-parade-tauhid.jpg';
-import imgPadangPesantrenRamadan from '../assets/padang-pesantren-ramadan.jpg';
-import imgLocalKhatamQuran from '../assets/local-khatam-quran.jpg';
-import imgLocalMalamang from '../assets/local-malamang.jpg';
-import imgBukittinggiPacuJawi from '../assets/bukittinggi-pacu-jawi.jpg';
-import imgPayakumbuhPacuItiak from '../assets/payakumbuh-pacu-itiak.jpg';
+﻿import imgAgamTradisiBalimau from '../assets/gambar/Event & Tradisi/Balimau.jpg';
+import imgAgamMaulidManinjauRaya from '../assets/gambar/Event & Tradisi/Maulid Nabi Maninjau.jpg';
+import imgPadpariamanMauluikGadang from '../assets/gambar/Event & Tradisi/Mauluik Gadang (Padang Pariaman).webp';
+import imgPadpariamanHaulSyekhBurhanuddin from '../assets/gambar/Event & Tradisi/Maulid Nabi Maninjau.jpg';
+import imgPariamanFestivalTabuik from '../assets/gambar/Event & Tradisi/Festival Tabuik.jpg';
+import imgPadangParadeTauhid from '../assets/gambar/Event & Tradisi/Parade Tauhid (Padang).jpg';
+import imgPadangPesantrenRamadan from '../assets/gambar/Event & Tradisi/Pesantren Ramadhan_.jpg';
+import imgLocalKhatamQuran from '../assets/gambar/Event & Tradisi/Khatam Al Qur_an Nagari.jpg';
+import imgLocalMalamang from '../assets/gambar/Event & Tradisi/Tradisi Malamang.webp';
+import imgBukittinggiPacuJawi from '../assets/gambar/Event & Tradisi/Pacu Jawi.jpg';
+import imgPayakumbuhPacuItiak from '../assets/gambar/Event & Tradisi/Pacu Itiak.jpg';
 export const events = [
   // ==================== KABUPATEN AGAM ====================
   {

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Star, Calendar, Bot, ChevronRight, Droplets, CloudRain } from 'lucide-react';
+import { ArrowRight, MapPin, Star, Calendar, ChevronRight, Droplets, CloudRain } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getFeaturedDestinations } from '../data/destinations';
-import { regions } from '../data/regions';
 import { getUpcomingEvents } from '../data/events';
 import { weatherData } from '../data/weather';
 import { categoryMap } from '../data/recommendations';
@@ -13,11 +12,11 @@ import GonjongDivider from '../components/ui/GonjongDivider';
 import RumahGadangWatermark from '../components/ui/RumahGadangWatermark';
 
 // Hero slide images from assets
-import imgDanauManinjau from '../assets/agam-danau-maninjau.jpg';
-import imgLembahHarau from '../assets/limapuluh-lembah-harau.jpg';
-import imgJamGadang from '../assets/bukittinggi-jam-gadang.jpg';
-import imgKawasanMandeh from '../assets/pesselatan-kawasan-mandeh.jpg';
-import imgIstanoPagaruyung from '../assets/tanahdatar-istano-pagaruyung.jpg';
+import imgDanauManinjau from '../assets/gambar/Kab. Agam/Danau Maninjau_.jpg';
+import imgLembahHarau from '../assets/gambar/Kab. Limah Puluh Kota/Lembah Harau.jpg';
+import imgJamGadang from '../assets/gambar/Kota Bukittinggi/Jam Gadang.jpg';
+import imgKawasanMandeh from '../assets/gambar/Kab. Pesisir Selatan/Kawasan Mandeh.jpg';
+import imgIstanoPagaruyung from '../assets/gambar/Kab. Tanah Datar/istano-basa-pagaruyung-keindahan-budaya-minangkabau.jpg';
 
 // ---- Pucuk Rebung Ornament (SVG inline) ----
 const PucukRebung = ({ className = '', color = '#D4AF37', opacity = 0.15 }) => (
@@ -62,17 +61,17 @@ const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const slides = [
-    { img: imgDanauManinjau, title: 'Danau Maninjau', subtitle: 'Kabupaten Agam', gradient: 'from-charcoal/70 via-maroon/30 to-transparent' },
-    { img: imgLembahHarau, title: 'Lembah Harau', subtitle: 'Lima Puluh Kota', gradient: 'from-charcoal/60 via-charcoal/30 to-transparent' },
-    { img: imgJamGadang, title: 'Jam Gadang', subtitle: 'Kota Bukittinggi', gradient: 'from-maroon/70 via-charcoal/40 to-transparent' },
-    { img: imgKawasanMandeh, title: 'Kawasan Mandeh', subtitle: 'Pesisir Selatan', gradient: 'from-charcoal/70 via-charcoal/30 to-transparent' },
-    { img: imgIstanoPagaruyung, title: 'Istano Pagaruyung', subtitle: 'Tanah Datar', gradient: 'from-charcoal/60 via-maroon/30 to-transparent' },
+    { img: imgDanauManinjau, title: 'Danau Maninjau', subtitle: 'Kabupaten Agam', gradient: 'from-black/80 via-black/55 to-black/30' },
+    { img: imgLembahHarau, title: 'Lembah Harau', subtitle: 'Lima Puluh Kota', gradient: 'from-black/85 via-black/60 to-black/35' },
+    { img: imgJamGadang, title: 'Jam Gadang', subtitle: 'Kota Bukittinggi', gradient: 'from-black/85 via-maroon/55 to-black/35' },
+    { img: imgKawasanMandeh, title: 'Kawasan Mandeh', subtitle: 'Pesisir Selatan', gradient: 'from-black/85 via-black/60 to-black/35' },
+    { img: imgIstanoPagaruyung, title: 'Istano Pagaruyung', subtitle: 'Tanah Datar', gradient: 'from-black/80 via-maroon/55 to-black/30' },
   ];
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentSlide(p => (p + 1) % slides.length), 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -83,7 +82,7 @@ const Hero = () => {
           <img src={slide.img} alt={slide.title}
             className="w-full h-full object-cover" />
           <div className={`absolute inset-0 bg-gradient-to-r ${slide.gradient}`} />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-charcoal/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
         </div>
       ))}
 
@@ -117,7 +116,7 @@ const Hero = () => {
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)]">
             {t('home', 'heroTitle')}
           </h1>
 
@@ -244,8 +243,10 @@ const RanaWaysSection = ({ t, language }) => {
           {categories.map(([key, cat]) => (
             <Link key={key} to={`/explore?category=${key}`}
               className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-gold/40 transition-all duration-300 cursor-pointer">
-              <div className="text-4xl mb-3">{cat.icon}</div>
-              <h3 className="font-bold text-white text-sm mb-1">{cat[language] || cat.id}</h3>
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_20px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-[1.04]">
+                <span className="text-3xl drop-shadow-[0_3px_8px_rgba(0,0,0,0.25)]">{cat.icon}</span>
+              </div>
+              <h3 className="font-bold text-white text-sm mb-1 tracking-wide">{cat[language] || cat.id}</h3>
               <p className="text-cream-400 text-xs leading-relaxed line-clamp-2">{cat.description[language]}</p>
               <div className="mt-4 flex items-center text-gold text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                 {language === 'id' ? 'Jelajahi' : 'Explore'} <ChevronRight size={13} className="ml-1" />
@@ -265,7 +266,7 @@ const RanaWaysSection = ({ t, language }) => {
 };
 
 // ---- Smart Map Section ----
-const SmartMapSection = ({ t, language }) => (
+const SmartMapSection = ({ t }) => (
   <section className="py-16 bg-cream relative overflow-hidden">
     {/* Pucuk rebung decoration */}
     <PucukRebung className="top-0 right-0 w-48 h-16" color="#8B1A1A" opacity={0.06} />
@@ -276,7 +277,7 @@ const SmartMapSection = ({ t, language }) => (
           title={t('home', 'smartMapTitle')}
           subtitle={t('home', 'smartMapSubtitle')}
         />
-        <Link to="/explore" className="text-maroon text-sm font-medium hover:underline flex items-center gap-1 hidden sm:flex mb-10">
+        <Link to="/explore" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
           {t('home', 'exploreMap')} <ChevronRight size={14} />
         </Link>
       </div>
@@ -296,7 +297,7 @@ const WeatherPreview = ({ t, language }) => {
             title={t('home', 'weatherTitle')}
             subtitle={t('home', 'weatherSubtitle')}
           />
-          <Link to="/weather" className="text-maroon text-sm font-medium hover:underline flex items-center gap-1 hidden sm:flex mb-10">
+          <Link to="/weather" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>
@@ -394,7 +395,7 @@ const EventsPreview = ({ t, language }) => {
             title={t('home', 'eventsTitle')}
             subtitle={t('home', 'eventsSubtitle')}
           />
-          <Link to="/events" className="text-maroon text-sm font-medium hover:underline flex items-center gap-1 hidden sm:flex mb-10">
+          <Link to="/events" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>
@@ -439,7 +440,7 @@ const EventsPreview = ({ t, language }) => {
 };
 
 // ---- Recommended Section ----
-const RecommendedSection = ({ t, language }) => {
+const RecommendedSection = ({ t }) => {
   const featured = getFeaturedDestinations();
   return (
     <section className="py-16 bg-white relative overflow-hidden">
@@ -449,7 +450,7 @@ const RecommendedSection = ({ t, language }) => {
             title={t('home', 'recommendedTitle')}
             subtitle={t('home', 'recommendedSubtitle')}
           />
-          <Link to="/destinations" className="text-maroon text-sm font-medium hover:underline flex items-center gap-1 hidden sm:flex mb-10">
+          <Link to="/destinations" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>
@@ -518,13 +519,13 @@ const Home = () => {
       <Hero />
       {/* GonjongDivider: Hero (charcoal) → RecommendedSection (white) */}
       <GonjongDivider color="#ffffff" />
-      <RecommendedSection t={t} language={language} />
+      <RecommendedSection t={t} />
       {/* GonjongDivider: white → RANA WAY'S (charcoal) */}
       <GonjongDivider color="#2C2C2C" />
       <RanaWaysSection t={t} language={language} />
       {/* GonjongDivider: charcoal → SmartMap (cream) */}
       <GonjongDivider color="#FAF6EE" />
-      <SmartMapSection t={t} language={language} />
+      <SmartMapSection t={t} />
       <WeatherPreview t={t} language={language} />
       <EventsPreview t={t} language={language} />
       {/* GonjongDivider: cream/white → Muslim (maroon) */}

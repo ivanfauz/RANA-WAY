@@ -1,8 +1,8 @@
-﻿import imgBukittinggiFamilyEscape from '../assets/bukittinggi-family-escape.jpg';
-import imgPadangAdventureExplorer from '../assets/padang-adventure-explorer.jpg';
-import imgHarauNatureExpedition from '../assets/harau-nature-expedition.jpg';
-import imgMandehMarineParadise from '../assets/mandeh-marine-paradise.jpg';
-import imgWestSumatraGrandTour from '../assets/west-sumatra-grand-tour.jpg';
+﻿import imgBukittinggiFamilyEscape from '../assets/gambar/Kota Bukittinggi/Jam Gadang.jpg';
+import imgPadangAdventureExplorer from '../assets/gambar/Kota Padang/Pantai Padang.jpg';
+import imgHarauNatureExpedition from '../assets/gambar/Kab. Limah Puluh Kota/Lembah Harau.jpg';
+import imgMandehMarineParadise from '../assets/gambar/Kab. Pesisir Selatan/Kawasan Mandeh.jpg';
+import imgWestSumatraGrandTour from '../assets/gambar/PaketTrip/Grand Tour Sumatera Barat_.jpg';
 export const trips = [
   // ==================== TRIP DEMO: BUKITTINGGI FAMILY ====================
   {

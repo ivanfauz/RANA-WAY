@@ -1,22 +1,22 @@
-import imgGrandRockyBukittinggi from '../assets/grand-rocky-bukittinggi.jpg';
-import imgNovotelBukittinggi from '../assets/novotel-bukittinggi.jpg';
-import imgCampagoBukittinggi from '../assets/campago-resort-bukittinggi.jpg';
-import imgHasibaHotelPadangPanjang from '../assets/hasiba-hotel-padang-panjang.jpg';
-import imgPangeranPadangPanjang from '../assets/pangeran-padang-panjang.jpg';
-import imgMangkutoHotelPayakumbuh from '../assets/mangkuto-hotel-payakumbuh.jpg';
-import imgNanTonggaPariaman from '../assets/nan-tongga-pariaman.jpg';
-import imgParaiCityGardenSawahlunto from '../assets/parai-city-garden-sawahlunto.jpg';
-import imgNuansaManinjauResort from '../assets/nuansa-maninjau-resort.jpg';
-import imgEmersiaHotelTanahDatar from '../assets/emersia-hotel-tanah-datar.jpg';
-import imgLabuanSundayResort from '../assets/labuan-sunday-resort.jpg';
-import imgCentralLakeResortSolok from '../assets/central-lake-resort-solok.jpg';
-import imgAloitaResortMentawai from '../assets/aloita-resort-mentawai.jpg';
-import imgMuaraHotelPasamanBarat from '../assets/muara-hotel-pasaman-barat.jpg';
-import imgDmaxHotelPadangPariaman from '../assets/dmax-hotel-padang-pariaman.jpg';
-import imgBobocabinHarau from '../assets/bobocabin-harau.jpg';
-import imgGajahMahkotaSolok from '../assets/gajah-mahkota-solok.jpg';
-import imgHomestayRumahGadangSolselatan from '../assets/homestay-rumah-gadang-solselatan.jpg';
-import imgSakaDharmasraya from '../assets/saka-dharmasraya.jpg';
+import imgGrandRockyBukittinggi from '../assets/gambar/Kota Bukittinggi/Hotel & Penginapan/grand-rocky-hotel-bukittinggi_15855390321.jpg';
+import imgNovotelBukittinggi from '../assets/gambar/Kota Bukittinggi/Hotel & Penginapan/Novotel Bukittinggi_.jpg';
+import imgCampagoBukittinggi from '../assets/gambar/Kota Bukittinggi/Hotel & Penginapan/Campago Hotel_.jpg';
+import imgHasibaHotelPadangPanjang from '../assets/gambar/Kota Padang panjang/Hotel & Penginapan/Hasiba Hotel.jpg';
+import imgPangeranPadangPanjang from '../assets/gambar/Kota Padang/Hotel/Pangeran Hotel_.webp';
+import imgMangkutoHotelPayakumbuh from '../assets/gambar/Kota Payakumbuh/Hotel/Mangkuto Hotel_.jpg';
+import imgNanTonggaPariaman from '../assets/gambar/Kota Pariaman/Hotel/nan-tongga-beach-pariaman-6dde9fed63dc84538879800ea8219191.jpg';
+import imgParaiCityGardenSawahlunto from '../assets/gambar/Kota Sawahlunto/Hotel/Parai City Garden Hotel.jpg';
+import imgNuansaManinjauResort from '../assets/gambar/Kab. Agam/Resort/Parkside Nuansa Maninjau Resort.webp';
+import imgEmersiaHotelTanahDatar from '../assets/gambar/Kab. Tanah Datar/Hotel/Emersia Hotel & Resort.jpg';
+import imgLabuanSundayResort from '../assets/gambar/Kab. Pesisir Selatan/Resort/Labuan Sunday Resort.jpg';
+import imgCentralLakeResortSolok from '../assets/gambar/Kab. Solok/Resort/De Alahan.jpg';
+import imgAloitaResortMentawai from '../assets/gambar/Kab. Kepulauan Mentawai/Resort/Aloita Resort.jpg';
+import imgMuaraHotelPasamanBarat from '../assets/gambar/Kota Bukittinggi/Hotel & Penginapan/Muara Hotel.jpg';
+import imgDmaxHotelPadangPariaman from '../assets/gambar/Kota Pariaman/Hotel/nan-tongga-beach-pariaman-6dde9fed63dc84538879800ea8219191.jpg';
+import imgBobocabinHarau from '../assets/gambar/Kab. Limah Puluh Kota/Penginapan/Harau Sky.jpeg';
+import imgGajahMahkotaSolok from '../assets/gambar/Kab. Solok/Resort/De Alahan.jpg';
+import imgHomestayRumahGadangSolselatan from '../assets/gambar/Kab. Solok Selatan/Seribu_Rumah_Gadang.jpg';
+import imgSakaDharmasraya from '../assets/gambar/Kab. Dharmasraya/Hotel/Hotel Sakato Jaya.jpg';
 export const hotels = [
   // ==================== KOTA BUKITTINGGI ====================
   {

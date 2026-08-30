@@ -1,24 +1,24 @@
-import imgPadangPagiSore from '../assets/padang-pagi-sore.jpg';
-import imgPadangLamunTruk from '../assets/padang-lamun-truk.jpg';
-import imgPadangSotoGaruda from '../assets/padang-soto-garuda.jpg';
-import imgPadangSateKms from '../assets/padang-sate-kms.jpg';
-import imgBukittinggiNasiKapau from '../assets/bukittinggi-nasi-kapau.jpg';
-import imgBukittinggiPisangKapik from '../assets/bukittinggi-pisang-kapik.jpg';
-import imgPadpanjangSateMakSyukur from '../assets/padpanjang-sate-mak-syukur.jpg';
-import imgPadpanjangRmPakDatak from '../assets/padpanjang-rm-pak-datuk.jpg';
-import imgPayakumbuhMartabakKubang from '../assets/payakumbuh-martabak-kubang.jpg';
-import imgPayakumbuhPongek from '../assets/payakumbuh-pongek.jpg';
-import imgPariamanNasiSek from '../assets/pariaman-nasi-sek.jpg';
-import imgPariamanSateLokan from '../assets/pariaman-sate-lokan.jpg';
-import imgSawahluntoDendengBatokok from '../assets/sawahlunto-dendeng-batokok.jpg';
-import imgAgamItiakLadoMudo from '../assets/agam-itiak-lado-mudo.jpg';
-import imgAgamPalaiRinuak from '../assets/agam-palai-rinuak.jpg';
-import imgTanahdatarKopiKawaDaun from '../assets/tanahdatar-kopi-kawa-daun.jpg';
-import imgTanahdatarBika from '../assets/tanahdatar-bika.jpg';
-import imgSolokKopiSolokRadjo from '../assets/solok-kopi-solok-radjo.jpg';
-import imgSolokIkanDanau from '../assets/solok-ikan-danau.jpg';
-import imgPadpariamanSalaLauak from '../assets/padpariaman-sala-lauak.jpg';
-import imgPadpariamanNasiSala from '../assets/padpariaman-nasi-sala.jpg';
+import imgPadangPagiSore from '../assets/gambar/Kota Padang/Kuliner/RM Pagi Sore.jpg';
+import imgPadangLamunTruk from '../assets/gambar/Kota Padang/Kuliner/Lamun Ombak.jpg';
+import imgPadangSotoGaruda from '../assets/gambar/Kota Padang/Kuliner/Soto Garuda.jpg';
+import imgPadangSateKms from '../assets/gambar/Kota Padang/Kuliner/Sate Mak Syukur.jpg';
+import imgBukittinggiNasiKapau from '../assets/gambar/Kota Bukittinggi/Kuliner/Nasi Kapau.jpg';
+import imgBukittinggiPisangKapik from '../assets/gambar/Kota Bukittinggi/Kuliner/Pisang Kapik.jpg';
+import imgPadpanjangSateMakSyukur from '../assets/gambar/Kota Padang/Kuliner/Sate Mak Syukur.jpg';
+import imgPadpanjangRmPakDatak from '../assets/gambar/Kota Padang panjang/Kuliner/RM Apak Datuk.jpg';
+import imgPayakumbuhMartabakKubang from '../assets/gambar/Kota Padang/Kuliner/Martabak Kubang Hayuda.jpeg';
+import imgPayakumbuhPongek from '../assets/gambar/Kota Payakumbuh/Kuliner/Pongek.jpg';
+import imgPariamanNasiSek from '../assets/gambar/Kota Pariaman/Kuliner/Nasi Sek.jpg';
+import imgPariamanSateLokan from '../assets/gambar/Kab. Pesisir Selatan/Kuliner/Sate Lokan.jpg';
+import imgSawahluntoDendengBatokok from '../assets/gambar/Kota Bukittinggi/Kuliner/Dendeng Batokok.jpg';
+import imgAgamItiakLadoMudo from '../assets/gambar/Kota Bukittinggi/Kuliner/Itiak Lado Mudo.jpg';
+import imgAgamPalaiRinuak from '../assets/gambar/Kab. Agam/Kuliner/Palai Rinuak.jpg';
+import imgTanahdatarKopiKawaDaun from '../assets/gambar/Kab. Tanah Datar/Kuliner/Kopi Kawa Daun.jpg';
+import imgTanahdatarBika from '../assets/gambar/Kab. Tanah Datar/Kuliner/Bika Talago.jpg';
+import imgSolokKopiSolokRadjo from '../assets/gambar/Kab. Solok/Kuliner/Kopi Solok Radjo.png';
+import imgSolokIkanDanau from '../assets/gambar/Kab. Solok/Danau Hijau.webp';
+import imgPadpariamanSalaLauak from '../assets/gambar/Kota Pariaman/Kuliner/Sala Lauak.jpg';
+import imgPadpariamanNasiSala from '../assets/gambar/Kota Pariaman/Kuliner/Nasi Sala.webp';
 export const culinary = [
   // ==================== KOTA PADANG ====================
   {

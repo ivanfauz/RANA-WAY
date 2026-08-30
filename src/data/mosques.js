@@ -1,13 +1,13 @@
-﻿import imgMasjidRayaSumbar from '../assets/masjid-raya-sumbar.jpg';
-import imgMasjidAgungNurulImanPadang from '../assets/masjid-agung-nurul-iman-padang.jpg';
-import imgMasjidRayaBukittinggi from '../assets/masjid-raya-bukittinggi.jpg';
-import imgMasjidAsasiPadangPanjang from '../assets/masjid-asasi-padang-panjang.jpg';
-import imgMasjidAgungIsraPayakumbuh from '../assets/masjid-agung-isra-payakumbuh.jpg';
-import imgMasjidRayaPariaman from '../assets/masjid-raya-pariaman.jpg';
-import imgMasjidNurulIslamSawahlunto from '../assets/masjid-nurul-islam-sawahlunto.jpg';
-import imgMasjidAgungAlMuhsininSolok from '../assets/masjid-agung-al-muhsinin-solok.jpg';
-import imgMasjidTuoKayuJao from '../assets/masjid-tuo-kayu-jao.jpg';
-import imgGrandIslamicCenterPasamanBarat from '../assets/grand-islamic-center-pasaman-barat.jpg';
+﻿import imgMasjidRayaSumbar from '../assets/gambar/Kota Padang/Masjid/Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi.png';
+import imgMasjidAgungNurulImanPadang from '../assets/gambar/Kota Padang/Masjid/Masjid Agung Nurul Iman.jpg';
+import imgMasjidRayaBukittinggi from '../assets/gambar/Kota Bukittinggi/Masjid/Masjid Raya Bukittinggi (1).jpg';
+import imgMasjidAsasiPadangPanjang from '../assets/gambar/Kota Padang panjang/Masjid/Masjid Asasi.jpg';
+import imgMasjidAgungIsraPayakumbuh from '../assets/gambar/Kota Payakumbuh/Hotel/Mangkuto Hotel_.jpg';
+import imgMasjidRayaPariaman from '../assets/gambar/Kota Pariaman/Masjid/Masjid Raya Pariaman.jpg';
+import imgMasjidNurulIslamSawahlunto from '../assets/gambar/Kota Sawahlunto/Masjid/Masjid Agung Nurul Islam.jpg';
+import imgMasjidAgungAlMuhsininSolok from '../assets/gambar/Kota Solok/Masjid/Masjid Agung Al Muhsinin.jpg';
+import imgMasjidTuoKayuJao from '../assets/gambar/Kab. Solok/Masjid/Masjid Tuo Kayu Jao.jpg';
+import imgGrandIslamicCenterPasamanBarat from '../assets/gambar/Kab. Pasaman Barat/Pantai Sasak & Pohon Seribu.png';
 export const mosques = [
   // ==================== KOTA PADANG ====================
   {
