@@ -17,7 +17,7 @@ export interface GroqResponse {
 class GroqAIService {
   private apiKey: string;
   private model: string = 'mixtral-8x7b-32768';
-  private endpoint: string = 'https://api.groq.com/openai/v1/chat/completions';
+  private endpoint: string = '/api/chat';
 
   constructor() {
     this.apiKey = import.meta.env.VITE_GROQ_API_KEY || '';
@@ -25,10 +25,11 @@ class GroqAIService {
   }
 
   /**
-   * Check if API key is configured
+   * Check if API is available through the local serverless route.
+   * We intentionally do not require direct browser-side Groq credentials.
    */
   isConfigured(): boolean {
-    return this.apiKey.length > 0;
+    return true;
   }
 
   /**
@@ -40,56 +41,38 @@ class GroqAIService {
     conversationHistory: GroqMessage[] = [],
     context?: string
   ): Promise<GroqResponse> {
-    if (!this.isConfigured()) {
-      return {
-        text: '',
-        isFromGroq: false,
-        error: 'API key not configured'
-      };
-    }
-
     try {
-      const systemPrompt = this.getSystemPrompt(language, context);
-      
-      const messages: GroqMessage[] = [
-        { role: 'system', content: systemPrompt },
-        ...conversationHistory,
-        { role: 'user', content: userMessage }
-      ];
-
       const response = await fetch(this.endpoint, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${this.apiKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: this.model,
-          messages: messages,
-          max_tokens: 1024,
-          temperature: 0.7,
-          top_p: 0.9
+          message: userMessage,
+          language,
+          conversationHistory,
+          context,
+          model: this.model
         })
       });
 
       if (!response.ok) {
-        const error = await response.json();
+        const errorBody = await response.json().catch(() => ({}));
         return {
           text: '',
           isFromGroq: false,
-          error: `API Error: ${error.error?.message || 'Unknown error'}`
+          error: errorBody.error || `API Error: ${response.status}`
         };
       }
 
       const data = await response.json();
-      const text = data.choices?.[0]?.message?.content || '';
-
       return {
-        text: text,
-        isFromGroq: true
+        text: data.text || '',
+        isFromGroq: Boolean(data.isFromGroq),
+        error: data.error
       };
     } catch (error) {
-      console.error('Groq API Error:', error);
+      console.error('Groq proxy API Error:', error);
       return {
         text: '',
         isFromGroq: false,
