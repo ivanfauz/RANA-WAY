@@ -392,21 +392,24 @@ export const enhanceMessageWithGroq = async (
     const { groqAIService } = await import('./groqAIService');
     
     if (!groqAIService.isConfigured()) {
+      console.info('Groq API not configured, using local response only.');
       return localResponse; // Return local response if Groq not configured
     }
 
-    // For certain response types, enhance with Groq
-    if (localResponse.type === 'text' || localResponse.type === 'mixed') {
-      const groqResponse = await groqAIService.sendMessage(message, language);
-      
-      if (groqResponse.isFromGroq && groqResponse.text) {
-        // Merge Groq enhancement with local recommendations
-        return {
-          ...localResponse,
-          text: groqResponse.text, // Use Groq's enhanced text
-          recommendations: localResponse.recommendations // Keep local recommendations
-        };
-      }
+    console.info('Calling Groq API for message:', message);
+    const groqResponse = await groqAIService.sendMessage(message, language);
+    
+    if (groqResponse.isFromGroq && groqResponse.text) {
+      console.info('Groq response received successfully.');
+      return {
+        ...localResponse,
+        text: groqResponse.text,
+        recommendations: localResponse.recommendations
+      };
+    }
+
+    if (groqResponse.error) {
+      console.warn('Groq API call failed:', groqResponse.error);
     }
 
     // For destination/hotel/etc queries, keep local response (more reliable)
