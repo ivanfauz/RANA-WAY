@@ -2,12 +2,18 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Star, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { culinary } from '../data/culinary';
 import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
 
 const Culinary = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Kuliner Halal',
+    description: language === 'id' ? 'Kuliner halal khas Minang: rendang, sate padang, nasi kapau, dan masakan Padang autentik.' : 'Authentic Minang halal cuisine: rendang, sate padang, nasi kapau, and traditional Padang dishes.',
+  });
+
   const [search, setSearch] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
   const [halalOnly, setHalalOnly] = useState(false);
@@ -48,7 +54,7 @@ const Culinary = () => {
         <div className="bg-white rounded-xl border border-cream-200 p-5 mb-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <div className="relative sm:col-span-2 lg:col-span-1">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
               <input type="text" value={search} onChange={e => setSearch(e.target.value)}
                 placeholder={language === 'id' ? 'Cari kuliner...' : 'Search culinary...'}
                 className="input-field pl-10 py-2.5 text-sm" />
@@ -74,12 +80,12 @@ const Culinary = () => {
           )}
         </div>
 
-        <p className="text-sm text-gray-500 mb-6">{filtered.length} {language === 'id' ? 'kuliner ditemukan' : 'culinary found'}</p>
+        <p className="text-sm text-gray-700 mb-6">{filtered.length} {language === 'id' ? 'kuliner ditemukan' : 'culinary found'}</p>
 
         {filtered.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">🍛</div>
-            <p className="text-gray-500">{t('common', 'noResults')}</p>
+            <p className="text-gray-700">{t('common', 'noResults')}</p>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -88,6 +94,7 @@ const Culinary = () => {
                 <div className="aspect-video relative overflow-hidden bg-cream-200">
                   {item.image ? (
                     <img src={item.image} alt={item.name}
+                      loading="lazy" decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 to-cream-200">
@@ -108,24 +115,24 @@ const Culinary = () => {
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold text-charcoal group-hover:text-maroon transition-colors line-clamp-1">{item.name}</h3>
-                  <div className="flex items-center gap-1 mt-1 text-xs text-gray-400">
+                  <div className="flex items-center gap-1 mt-1 text-xs text-gray-600">
                     <MapPin size={11} /><span className="line-clamp-1">{item.region}</span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-2 line-clamp-2">{item.description[language]}</p>
+                  <p className="text-xs text-gray-700 mt-2 line-clamp-2">{item.description[language]}</p>
                   {item.address && (
-                    <p className="text-xs text-gray-400 mt-1 line-clamp-1">📍 {item.address}</p>
+                    <p className="text-xs text-gray-600 mt-1 line-clamp-1">📍 {item.address}</p>
                   )}
                   {item.openHours && (
-                    <p className="text-xs text-gray-400 mt-0.5">🕐 {item.openHours}</p>
+                    <p className="text-xs text-gray-600 mt-0.5">🕐 {item.openHours}</p>
                   )}
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-cream-100">
                     <div className="flex items-center gap-1">
                       <Star size={11} className="text-gold fill-current" />
                       <span className="text-xs font-semibold">{formatRating(item.rating)}</span>
-                      <span className="text-xs text-gray-400">({item.reviewCount})</span>
+                      <span className="text-xs text-gray-600">({item.reviewCount})</span>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-gray-700">
                         {formatPrice(item.priceRange.min)} – {formatPrice(item.priceRange.max)}
                       </div>
                     </div>
