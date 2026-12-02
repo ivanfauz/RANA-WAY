@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useApp } from '../context/AppContext';
 import { destinations } from '../data/destinations';
 import { hotels } from '../data/hotels';
@@ -10,6 +11,11 @@ import { formatRating } from '../utils/helpers';
 
 const Reviews = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Ulasan',
+    description: language === 'id' ? 'Ulasan dan rating wisatawan untuk destinasi, hotel, dan kuliner Sumatera Barat.' : 'Traveler reviews and ratings for West Sumatra destinations, hotels, and cuisine.',
+  });
+
   const { reviews, addReview, getAverageRating, getTotalReviewCount } = useApp();
   const [activeTab, setActiveTab] = useState<'destinations' | 'hotels' | 'culinary'>('destinations');
   const [selectedItem, setSelectedItem] = useState<any>(null);
@@ -62,7 +68,7 @@ const Reviews = () => {
           <div className="bg-white border-2 border-maroon/20 rounded-2xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-bold text-charcoal">{t('review', 'writeReview')}: {selectedItem.name}</h2>
-              <button onClick={() => setSelectedItem(null)} className="text-gray-400 hover:text-gray-600">✕</button>
+              <button onClick={() => setSelectedItem(null)} className="text-gray-600 hover:text-gray-600">✕</button>
             </div>
             <div className="mb-4">
               <label className="text-sm text-gray-600 block mb-2">{t('review', 'yourRating')}</label>
@@ -91,7 +97,7 @@ const Reviews = () => {
         <div className="flex gap-2 mb-8 border-b border-cream-200">
           {tabs.map(tab => (
             <button key={tab.key} onClick={() => setActiveTab(tab.key as any)}
-              className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-all -mb-px ${activeTab === tab.key ? 'border-maroon text-maroon' : 'border-transparent text-gray-500 hover:text-charcoal'}`}>
+              className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-all -mb-px ${activeTab === tab.key ? 'border-maroon text-maroon' : 'border-transparent text-gray-700 hover:text-charcoal'}`}>
               <span>{tab.icon}</span> {tab.label}
             </button>
           ))}
@@ -114,7 +120,7 @@ const Reviews = () => {
                     <Link to={getItemPath(item)} className="font-semibold text-charcoal hover:text-maroon transition-colors text-sm line-clamp-1">
                       {item.name}
                     </Link>
-                    <div className="flex items-center gap-1 text-xs text-gray-400 mt-0.5">
+                    <div className="flex items-center gap-1 text-xs text-gray-600 mt-0.5">
                       <MapPin size={10} /><span className="line-clamp-1">{item.region}</span>
                     </div>
                   </div>
@@ -127,7 +133,7 @@ const Reviews = () => {
                     ))}
                   </div>
                   <span className="font-bold text-sm">{formatRating(avgRating)}</span>
-                  <span className="text-xs text-gray-400">({totalCount} {language === 'id' ? 'ulasan' : 'reviews'})</span>
+                  <span className="text-xs text-gray-600">({totalCount} {language === 'id' ? 'ulasan' : 'reviews'})</span>
                 </div>
 
                 {itemReviews.slice(0, 1).map(review => (
