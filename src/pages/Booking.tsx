@@ -1,12 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useBooking } from '../context/BookingContext';
 import { formatPrice, formatDate } from '../utils/helpers';
 import { Check, Clock, Hotel, Package } from 'lucide-react';
 
 const Booking = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Riwayat Pemesanan',
+    description: language === 'id' ? 'Riwayat pemesanan hotel dan paket trip di RANA WAY.' : 'Your hotel and trip booking history on RANA WAY.',
+  });
+
   const { bookingHistory, cancelBooking } = useBooking();
 
   return (
@@ -30,7 +36,7 @@ const Booking = () => {
             <h2 className="text-xl font-bold text-charcoal mb-2">
               {language === 'id' ? 'Belum ada pemesanan' : 'No bookings yet'}
             </h2>
-            <p className="text-gray-500 mb-8">
+            <p className="text-gray-700 mb-8">
               {language === 'id' ? 'Mulai pesan hotel atau paket trip untuk melihat riwayatmu' : 'Start booking hotels or trip packages to see your history'}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -57,7 +63,7 @@ const Booking = () => {
                       <div className="font-bold text-charcoal">
                         {booking.type === 'hotel' ? booking.data?.hotel?.name : booking.data?.trip?.name?.[language]}
                       </div>
-                      <div className="text-xs text-gray-400 capitalize">{booking.type}</div>
+                      <div className="text-xs text-gray-600 capitalize">{booking.type}</div>
                     </div>
                   </div>
                   <div className="text-right">
@@ -65,29 +71,29 @@ const Booking = () => {
                       <Check size={14} />
                       {t('booking', 'confirmed')}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5 font-mono">{booking.id}</div>
+                    <div className="text-xs text-gray-600 mt-0.5 font-mono">{booking.id}</div>
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4 bg-cream rounded-xl p-4 text-sm">
                   {booking.type === 'hotel' && (
                     <>
-                      <div><span className="text-gray-500">{t('booking', 'checkIn')}:</span> <span className="font-medium">{booking.data?.checkIn}</span></div>
-                      <div><span className="text-gray-500">{t('booking', 'checkOut')}:</span> <span className="font-medium">{booking.data?.checkOut}</span></div>
-                      <div><span className="text-gray-500">{language === 'id' ? 'Kamar' : 'Room'}:</span> <span className="font-medium">{booking.data?.selectedRoom?.name?.[language]}</span></div>
-                      <div><span className="text-gray-500">{t('booking', 'adults')}:</span> <span className="font-medium">{booking.data?.adults} + {booking.data?.kids} {language === 'id' ? 'anak' : 'kids'}</span></div>
+                      <div><span className="text-gray-700">{t('booking', 'checkIn')}:</span> <span className="font-medium">{booking.data?.checkIn}</span></div>
+                      <div><span className="text-gray-700">{t('booking', 'checkOut')}:</span> <span className="font-medium">{booking.data?.checkOut}</span></div>
+                      <div><span className="text-gray-700">{language === 'id' ? 'Kamar' : 'Room'}:</span> <span className="font-medium">{booking.data?.selectedRoom?.name?.[language]}</span></div>
+                      <div><span className="text-gray-700">{t('booking', 'adults')}:</span> <span className="font-medium">{booking.data?.adults} + {booking.data?.kids} {language === 'id' ? 'anak' : 'kids'}</span></div>
                     </>
                   )}
                   {booking.type === 'trip' && (
                     <>
-                      <div><span className="text-gray-500">{t('trip', 'selectDate')}:</span> <span className="font-medium">{booking.data?.tripDate}</span></div>
-                      <div><span className="text-gray-500">{t('trip', 'tripType')}:</span> <span className="font-medium capitalize">{booking.data?.tripType}</span></div>
-                      <div><span className="text-gray-500">{t('booking', 'adults')}:</span> <span className="font-medium">{booking.data?.adults}</span></div>
-                      <div><span className="text-gray-500">{t('trip', 'transportation')}:</span> <span className="font-medium capitalize">{booking.data?.transportation}</span></div>
+                      <div><span className="text-gray-700">{t('trip', 'selectDate')}:</span> <span className="font-medium">{booking.data?.tripDate}</span></div>
+                      <div><span className="text-gray-700">{t('trip', 'tripType')}:</span> <span className="font-medium capitalize">{booking.data?.tripType}</span></div>
+                      <div><span className="text-gray-700">{t('booking', 'adults')}:</span> <span className="font-medium">{booking.data?.adults}</span></div>
+                      <div><span className="text-gray-700">{t('trip', 'transportation')}:</span> <span className="font-medium capitalize">{booking.data?.transportation}</span></div>
                     </>
                   )}
-                  <div><span className="text-gray-500">{t('booking', 'totalAmount')}:</span> <span className="font-bold text-maroon">{formatPrice(booking.data?.totalPrice)}</span></div>
-                  <div className="flex items-center gap-1 text-gray-400 text-xs">
+                  <div><span className="text-gray-700">{t('booking', 'totalAmount')}:</span> <span className="font-bold text-maroon">{formatPrice(booking.data?.totalPrice)}</span></div>
+                  <div className="flex items-center gap-1 text-gray-600 text-xs">
                     <Clock size={11} />
                     {new Date(booking.confirmedAt).toLocaleString(language === 'id' ? 'id-ID' : 'en-US')}
                   </div>
