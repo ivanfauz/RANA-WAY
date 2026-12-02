@@ -176,7 +176,7 @@ const ItineraryDisplay: React.FC<ItineraryDisplayProps> = ({
                     <p className="font-semibold text-charcoal">
                       {language === 'id' ? `Hari ${day.day}` : `Day ${day.day}`}
                     </p>
-                    <p className="text-xs text-gray-500">{day.date} {day.theme && `• ${day.theme}`}</p>
+                    <p className="text-xs text-gray-700">{day.date} {day.theme && `• ${day.theme}`}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
@@ -186,7 +186,7 @@ const ItineraryDisplay: React.FC<ItineraryDisplayProps> = ({
                   {isExpanded ? (
                     <ChevronUp size={18} className="text-maroon" />
                   ) : (
-                    <ChevronDown size={18} className="text-gray-400" />
+                    <ChevronDown size={18} className="text-gray-600" />
                   )}
                 </div>
               </button>
