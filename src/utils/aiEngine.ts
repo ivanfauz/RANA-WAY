@@ -168,8 +168,8 @@ export const processMessage = (
     return {
       type: 'text',
       text: language === 'id'
-        ? '🌧️ Saat ini RANA WAY masih dalam tahap prototype dan belum terhubung dengan layanan cuaca real-time.\n\nTapi saya bisa membantu menyesuaikan itinerary berdasarkan aktivitas indoor atau outdoor yang kamu inginkan! 🌤️'
-        : '🌧️ Currently, RANA WAY is in prototype stage and not connected to real-time weather services.\n\nBut I can help adjust your itinerary based on indoor or outdoor activities! 🌤️',
+        ? '🌧️ RANA WAY belum terhubung dengan layanan cuaca real-time.\n\nTapi saya bisa membantu menyesuaikan itinerary berdasarkan aktivitas indoor atau outdoor yang kamu inginkan! 🌤️'
+        : '🌧️ RANA WAY is not yet connected to real-time weather services.\n\nBut I can help adjust your itinerary based on indoor or outdoor activities! 🌤️',
       relatedLinks: [
         { label: language === 'id' ? 'Aktivitas Indoor' : 'Indoor Activities', path: '/destinations' },
         { label: 'Trip Planner', path: '/planner' }
