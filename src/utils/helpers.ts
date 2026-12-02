@@ -164,9 +164,9 @@ export const formatRating = (rating) => {
 // Get category color classes
 export const getCategoryColors = (category) => {
   const colors = {
-    nature: { bg: 'bg-green-100', text: 'text-green-700', border: 'border-green-200', active: 'bg-green-600 text-white' },
+    nature: { bg: 'bg-green-100', text: 'text-green-800', border: 'border-green-200', active: 'bg-green-600 text-white' },
     culture: { bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200', active: 'bg-amber-600 text-white' },
-    culinary: { bg: 'bg-orange-100', text: 'text-orange-700', border: 'border-orange-200', active: 'bg-orange-600 text-white' },
+    culinary: { bg: 'bg-orange-100', text: 'text-orange-800', border: 'border-orange-200', active: 'bg-orange-700 text-white' },
     shopping: { bg: 'bg-pink-100', text: 'text-pink-700', border: 'border-pink-200', active: 'bg-pink-600 text-white' },
     adventure: { bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200', active: 'bg-red-600 text-white' },
     experience: { bg: 'bg-purple-100', text: 'text-purple-700', border: 'border-purple-200', active: 'bg-purple-600 text-white' },

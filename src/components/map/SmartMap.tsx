@@ -80,6 +80,8 @@ const SmartMap = ({ compact = false }) => {
           viewBox="0 0 400 540"
           className="absolute inset-0 w-full h-full"
           preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+          focusable="false"
         >
           <defs>
             {/* Ocean texture */}

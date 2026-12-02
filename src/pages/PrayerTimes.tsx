@@ -88,7 +88,7 @@ const PrayerTimes = () => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`text-xl font-bold font-mono ${isNext ? 'text-maroon' : isSunrise ? 'text-orange-500' : 'text-charcoal'}`}>
+                  <div className={`text-xl font-bold font-mono ${isNext ? 'text-maroon' : isSunrise ? 'text-orange-700' : 'text-charcoal'}`}>
                     {prayer.time}
                   </div>
                   {isNext && (

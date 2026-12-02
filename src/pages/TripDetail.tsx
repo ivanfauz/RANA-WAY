@@ -274,7 +274,7 @@ const TripDetail = () => {
                   </div>
                   <div className="text-right">
                     <div className="flex items-center gap-1"><Star size={13} className="text-gold fill-current" /><span className="font-semibold">{formatRating(includedHotel.rating)}</span></div>
-                    <span className="badge bg-gold/20 text-gold-700 text-xs mt-1">{t('trip', 'includedHotel')}</span>
+                    <span className="badge bg-gold-100 text-gold-800 text-xs mt-1">{t('trip', 'includedHotel')}</span>
                   </div>
                 </Link>
               </div>
@@ -300,7 +300,7 @@ const TripDetail = () => {
                             {activity.duration && <div className="text-xs text-gray-600 mt-1">⏱ {activity.duration}</div>}
                           </div>
                           <span className={`badge text-xs flex-shrink-0 ${
-                            activity.type === 'culinary' ? 'bg-orange-100 text-orange-700' :
+                            activity.type === 'culinary' ? 'bg-orange-100 text-orange-800' :
                             activity.type === 'nature' ? 'bg-green-100 text-green-700' :
                             activity.type === 'culture' ? 'bg-amber-100 text-amber-700' :
                             activity.type === 'adventure' ? 'bg-red-100 text-red-700' :

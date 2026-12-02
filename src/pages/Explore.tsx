@@ -138,7 +138,7 @@ const Explore = () => {
                             <h3 className="font-bold text-charcoal mt-0.5 group-hover:text-maroon transition-colors">{region.name}</h3>
                           </div>
                           {region.score > 0 && (
-                            <span className="bg-gold/20 text-gold-700 text-xs font-bold px-2 py-1 rounded">
+                            <span className="bg-gold-100 text-gold-800 text-xs font-bold px-2 py-1 rounded">
                               {Math.round(region.score / 10)} ✓
                             </span>
                           )}

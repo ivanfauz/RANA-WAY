@@ -21,7 +21,7 @@ import imgIstanoPagaruyung from '../assets/gambar/Kab. Tanah Datar/istano-basa-p
 
 // ---- Pucuk Rebung Ornament (SVG inline) ----
 const PucukRebung = ({ className = '', color = '#D4AF37', opacity = 0.15 }) => (
-  <svg className={`absolute pointer-events-none select-none ${className}`} viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg aria-hidden="true" focusable="false" className={`absolute pointer-events-none select-none ${className}`} viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
     {/* Pucuk rebung — bamboo shoot motif row */}
     {[0,1,2,3,4,5].map(i => (
       <g key={i} transform={`translate(${i * 20}, 0)`}>

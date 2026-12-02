@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Star, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -6,6 +6,7 @@ import useSEO from '../hooks/useSEO';
 import { culinary } from '../data/culinary';
 import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
+import { Pagination, BackToTop } from '../components/ui/Pagination';
 
 const Culinary = () => {
   const { t, language } = useLanguage();
@@ -31,6 +32,10 @@ const Culinary = () => {
     else if (sortBy === 'price') result = [...result].sort((a, b) => a.priceRange.min - b.priceRange.min);
     return result;
   }, [search, selectedRegion, halalOnly, sortBy]);
+
+  const [page, setPage] = useState(1);
+  useEffect(() => { setPage(1); }, [search, selectedRegion, halalOnly, sortBy]);
+  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const typeLabels: Record<string, string> = {
     restaurant: language === 'id' ? 'Restoran' : 'Restaurant',
@@ -89,7 +94,7 @@ const Culinary = () => {
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map(item => (
+            {pageItems.map(item => (
               <div key={item.id} className="card group">
                 <div className="aspect-video relative overflow-hidden bg-cream-200">
                   {item.image ? (
@@ -109,7 +114,7 @@ const Culinary = () => {
                   </div>
                   {item.type && (
                     <div className="absolute top-3 right-3">
-                      <span className="badge bg-orange-100 text-orange-700 text-xs">{typeLabels[item.type] || item.type}</span>
+                      <span className="badge bg-orange-100 text-orange-800 text-xs">{typeLabels[item.type] || item.type}</span>
                     </div>
                   )}
                 </div>
@@ -142,7 +147,10 @@ const Culinary = () => {
             ))}
           </div>
         )}
+
+        <Pagination totalItems={filtered.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
       </div>
+      <BackToTop />
     </div>
   );
 };

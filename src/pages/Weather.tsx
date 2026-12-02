@@ -116,7 +116,7 @@ const Weather = () => {
                   {[
                     { icon: <Droplets size={18} className="text-blue-500" />, label: t('weather', 'humidity'), value: `${weather.humidity}%` },
                     { icon: <Wind size={18} className="text-teal-500" />, label: t('weather', 'wind'), value: `${weather.windSpeed} km/h ${weather.windDirection}` },
-                    { icon: <span className="text-orange-500">🌧️</span>, label: t('weather', 'rainProbability'), value: `${weather.rainProbability}%` },
+                    { icon: <span className="text-orange-700">🌧️</span>, label: t('weather', 'rainProbability'), value: `${weather.rainProbability}%` },
                     { icon: <Eye size={18} className="text-gray-700" />, label: t('weather', 'visibility'), value: `${weather.visibility} km` },
                   ].map(item => (
                     <div key={item.label} className="text-center">

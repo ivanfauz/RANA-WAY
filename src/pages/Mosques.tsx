@@ -94,7 +94,7 @@ const Mosques = () => {
                 <div className="space-y-2 mb-4">
                   {mosque.address && (
                     <div className="flex items-start gap-2 text-xs text-gray-600">
-                      <span className="text-green-600 flex-shrink-0">📍</span>
+                      <span className="text-green-800 flex-shrink-0">📍</span>
                       <span className="line-clamp-1">{mosque.address}</span>
                     </div>
                   )}

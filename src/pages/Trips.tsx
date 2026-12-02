@@ -117,7 +117,7 @@ const Trips = () => {
                   )}
                   <div className="absolute top-3 left-3 flex gap-1.5">
                     <span className="badge bg-maroon text-white text-xs capitalize">{typeLabels[trip.type] || trip.type}</span>
-                    {trip.guideIncluded && <span className="badge bg-gold/20 text-gold-700 text-xs">{language === 'id' ? 'Guide ✓' : 'Guide ✓'}</span>}
+                    {trip.guideIncluded && <span className="badge bg-gold-100 text-gold-800 text-xs">{language === 'id' ? 'Guide ✓' : 'Guide ✓'}</span>}
                   </div>
                 </div>
                 <div className="p-6">

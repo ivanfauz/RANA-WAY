@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Home, Search, MapPin } from 'lucide-react';
+import { Compass, Home, Search, MapPin, Building2, Calendar } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import useSEO from '../hooks/useSEO';
 
@@ -16,8 +16,8 @@ const NotFound: React.FC = () => {
 
   const popularLinks = [
     { to: '/destinations', label: language === 'id' ? 'Destinasi' : 'Destinations', icon: <MapPin size={16} /> },
-    { to: '/hotels', label: language === 'id' ? 'Hotel' : 'Hotels', icon: <Compass size={16} /> },
-    { to: '/planner', label: language === 'id' ? 'Rencanakan Perjalanan' : 'Trip Planner', icon: <Home size={16} /> },
+    { to: '/hotels', label: language === 'id' ? 'Hotel' : 'Hotels', icon: <Building2 size={16} /> },
+    { to: '/planner', label: language === 'id' ? 'Rencanakan Perjalanan' : 'Trip Planner', icon: <Calendar size={16} /> },
   ];
 
   return (

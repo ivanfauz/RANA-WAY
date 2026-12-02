@@ -6,7 +6,10 @@ import { hotels } from '../data/hotels';
 import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
 import SmartImage from '../components/ui/SmartImage';
+import { Pagination, BackToTop } from '../components/ui/Pagination';
 import useSEO from '../hooks/useSEO';
+
+const PAGE_SIZE = 9;
 
 const Hotels = () => {
   const { t, language } = useLanguage();
@@ -55,6 +58,13 @@ const Hotels = () => {
     else if (sortBy === 'price') result = [...result].sort((a, b) => a.priceRange.min - b.priceRange.min);
     return result;
   }, [search, selectedRegion, familyOnly, muslimOnly, sortBy]);
+
+  const [page, setPage] = React.useState(1);
+
+  // Reset page when filters change
+  React.useEffect(() => { setPage(1); }, [search, selectedRegion, familyOnly, muslimOnly, sortBy]);
+
+  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const clearAll = () => setSearchParams({}, { replace: true });
 
@@ -146,7 +156,7 @@ const Hotels = () => {
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map(hotel => (
+            {pageItems.map(hotel => (
               <Link key={hotel.id} to={`/hotels/${hotel.id}`} className="card group">
                 <div className="aspect-video relative overflow-hidden bg-cream-200">
                   {hotel.image ? (
@@ -207,7 +217,10 @@ const Hotels = () => {
             ))}
           </div>
         )}
+
+        <Pagination totalItems={filtered.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
       </div>
+      <BackToTop />
     </div>
   );
 };

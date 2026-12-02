@@ -6,7 +6,10 @@ import { destinations } from '../data/destinations';
 import { regions } from '../data/regions';
 import { formatRating, getCategoryColors, getCategoryIcon } from '../utils/helpers';
 import SmartImage from '../components/ui/SmartImage';
+import { Pagination, BackToTop } from '../components/ui/Pagination';
 import useSEO from '../hooks/useSEO';
+
+const PAGE_SIZE = 12;
 
 const Destinations = () => {
   const { t, language } = useLanguage();
@@ -54,6 +57,13 @@ const Destinations = () => {
     else if (sortBy === 'name') result = [...result].sort((a, b) => a.name.localeCompare(b.name));
     return result;
   }, [search, selectedRegion, selectedCategory, sortBy]);
+
+  const [page, setPage] = React.useState(1);
+
+  // Reset page when filters change
+  React.useEffect(() => { setPage(1); }, [search, selectedRegion, selectedCategory, sortBy]);
+
+  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const clearAll = () => setSearchParams({}, { replace: true });
 
@@ -141,7 +151,7 @@ const Destinations = () => {
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map(dest => {
+            {pageItems.map(dest => {
               const colors = getCategoryColors(dest.category);
               return (
                 <Link key={dest.id} to={`/destinations/${dest.id}`} className="card group">
@@ -183,7 +193,10 @@ const Destinations = () => {
             })}
           </div>
         )}
+
+        <Pagination totalItems={filtered.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
       </div>
+      <BackToTop />
     </div>
   );
 };
