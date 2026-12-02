@@ -345,12 +345,12 @@ export const getWeatherConditionColor = (condition) => {
   const colors = {
     'sunny': 'text-yellow-500',
     'partly-cloudy': 'text-blue-400',
-    'cloudy': 'text-gray-400',
+    'cloudy': 'text-gray-600',
     'rainy': 'text-blue-600',
     'stormy': 'text-purple-600',
-    'foggy': 'text-gray-500',
+    'foggy': 'text-gray-700',
     'windy': 'text-teal-400',
     'snowy': 'text-blue-200'
   };
-  return colors[condition] || 'text-gray-400';
+  return colors[condition] || 'text-gray-600';
 };
