@@ -10,6 +10,7 @@ import { getWeatherIcon, formatRating } from '../utils/helpers';
 import SmartMap from '../components/map/SmartMap';
 import GonjongDivider from '../components/ui/GonjongDivider';
 import RumahGadangWatermark from '../components/ui/RumahGadangWatermark';
+import useSEO from '../hooks/useSEO';
 
 // Hero slide images from assets
 import imgDanauManinjau from '../assets/gambar/Kab. Agam/Danau Maninjau_.jpg';
@@ -79,7 +80,9 @@ const Hero = () => {
       {slides.map((slide, i) => (
         <div key={i}
           className={`absolute inset-0 transition-opacity duration-1000 ${i === currentSlide ? 'opacity-100' : 'opacity-0'}`}>
-          <img src={slide.img} alt={slide.title}
+          <img src={slide.img} alt=""
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding={i === 0 ? 'sync' : 'async'}
             className="w-full h-full object-cover" />
           <div className={`absolute inset-0 bg-gradient-to-r ${slide.gradient}`} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
@@ -98,13 +101,18 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Slide dots */}
-      <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-        {slides.map((_, i) => (
-          <button key={i} onClick={() => setCurrentSlide(i)}
-            className={`transition-all duration-300 rounded-full ${i === currentSlide ? 'w-6 h-2 bg-gold' : 'w-2 h-2 bg-white/40'}`} />
-        ))}
-      </div>
+        {/* Slide dots — 44px tap targets (WCAG 2.5.8) */}
+        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex z-10" role="tablist" aria-label={language === 'id' ? 'Slide hero' : 'Hero slides'}>
+          {slides.map((_, i) => (
+            <button key={i} onClick={() => setCurrentSlide(i)}
+              role="tab"
+              aria-selected={i === currentSlide}
+              aria-label={`${language === 'id' ? 'Slide' : 'Slide'} ${i + 1} ${language === 'id' ? 'dari' : 'of'} ${slides.length}`}
+              className="p-2.5 flex items-center justify-center">
+              <span className={`block transition-all duration-300 rounded-full ${i === currentSlide ? 'w-6 h-2.5 bg-gold' : 'w-2.5 h-2.5 bg-white/70'}`} />
+            </button>
+          ))}
+        </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
@@ -169,7 +177,7 @@ const SectionHeading = ({ title, subtitle, center = false, light = false }) => (
   <div className={`mb-10 ${center ? 'text-center' : ''}`}>
     <GoldAccent center={center} />
     <h2 className={`text-2xl sm:text-3xl font-bold ${light ? 'text-white' : 'text-charcoal'}`}>{title}</h2>
-    {subtitle && <p className={`mt-2 text-base ${light ? 'text-cream-300' : 'text-gray-500'}`}>{subtitle}</p>}
+    {subtitle && <p className={`mt-2 text-base ${light ? 'text-cream-300' : 'text-gray-700'}`}>{subtitle}</p>}
   </div>
 );
 
@@ -180,7 +188,8 @@ const DestinationCard = ({ destination }) => {
     <Link to={`/destinations/${destination.id}`} className="card group cursor-pointer flex-shrink-0 w-64 sm:w-auto">
       <div className="aspect-[4/3] relative overflow-hidden bg-cream-200">
         {destination.image ? (
-          <img src={destination.image} alt={destination.name}
+          <img src={destination.image} alt=""
+            loading="lazy" decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-cream-200 to-cream-300">
@@ -204,7 +213,7 @@ const DestinationCard = ({ destination }) => {
       </div>
       <div className="p-4">
         <h3 className="font-semibold text-charcoal group-hover:text-maroon transition-colors text-sm line-clamp-1">{destination.name}</h3>
-        <div className="flex items-center gap-1 mt-1 text-xs text-gray-500">
+        <div className="flex items-center gap-1 mt-1 text-xs text-gray-700">
           <MapPin size={11} />
           <span className="line-clamp-1">{destination.region}</span>
         </div>
@@ -212,7 +221,7 @@ const DestinationCard = ({ destination }) => {
           <div className="flex items-center gap-1">
             <Star size={11} className="text-gold-400 fill-current" />
             <span className="text-xs font-medium">{formatRating(destination.rating)}</span>
-            <span className="text-xs text-gray-400">({destination.reviewCount})</span>
+            <span className="text-xs text-gray-600">({destination.reviewCount})</span>
           </div>
           <span className="text-xs text-maroon font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
             {language === 'id' ? 'Lihat' : 'View'} <ChevronRight size={11} />
@@ -312,9 +321,9 @@ const WeatherPreview = ({ t, language }) => {
               )}
               <div className="text-3xl mb-2">{getWeatherIcon(w.condition)}</div>
               <div className="text-2xl font-bold text-charcoal">{w.temperature}°C</div>
-              <div className="text-sm text-gray-500 mt-0.5">{w.conditionLabel[language]}</div>
+              <div className="text-sm text-gray-700 mt-0.5">{w.conditionLabel[language]}</div>
               <div className="text-xs font-medium text-charcoal mt-2 line-clamp-1">{w.region}</div>
-              <div className="flex items-center gap-3 mt-3 text-xs text-gray-400">
+              <div className="flex items-center gap-3 mt-3 text-xs text-gray-600">
                 <span className="flex items-center gap-1"><Droplets size={11} />{w.humidity}%</span>
                 <span className="flex items-center gap-1"><CloudRain size={11} />{w.rainProbability}%</span>
               </div>
@@ -405,7 +414,8 @@ const EventsPreview = ({ t, language }) => {
               {/* Event image */}
               <div className="aspect-video relative overflow-hidden bg-cream-200">
                 {event.image ? (
-                  <img src={event.image} alt={event.name[language]}
+                  <img src={event.image} alt=""
+                    loading="lazy" decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <div className={`w-full h-full flex items-center justify-center ${event.isIslamic ? 'bg-gradient-to-br from-green-900/40 to-charcoal' : 'bg-gradient-to-br from-amber-900/30 to-charcoal'}`}>
@@ -426,8 +436,8 @@ const EventsPreview = ({ t, language }) => {
                 </div>
               </div>
               <div className="p-4">
-                <p className="text-xs text-gray-500 line-clamp-2">{event.description[language]}</p>
-                <div className="flex items-center gap-1 mt-2 text-xs text-gray-400">
+                <p className="text-xs text-gray-700 line-clamp-2">{event.description[language]}</p>
+                <div className="flex items-center gap-1 mt-2 text-xs text-gray-600">
                   <MapPin size={10} className="text-maroon" />{event.region}
                 </div>
               </div>
@@ -514,6 +524,13 @@ const TripPlannerCTA = ({ t, language }) => (
 // ---- Main Home Page ----
 const Home = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: '',
+    description:
+      language === 'id'
+        ? 'Jelajahi destinasi wisata terbaik Sumatera Barat: alam, budaya Minangkabau, kuliner halal, hotel, dan layanan ramah Muslim (masjid, kiblat, jadwal salat). Rencanakan perjalanan impianmu bersama RANA WAY.'
+        : 'Explore the best destinations in West Sumatra: nature, Minangkabau culture, halal cuisine, hotels, and Muslim-friendly services (mosques, qibla, prayer times). Plan your dream trip with RANA WAY.',
+  });
   return (
     <div>
       <Hero />
