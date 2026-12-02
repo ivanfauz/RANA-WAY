@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Users, MapPin, Trash2, Plus, Save, ChevronRight, Loader } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useApp } from '../context/AppContext';
 import { regions } from '../data/regions';
 import { destinations } from '../data/destinations';
@@ -12,6 +13,11 @@ import { getTodayString, getCategoryIcon, formatPrice } from '../utils/helpers';
 
 const TripPlanner = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Trip Planner',
+    description: language === 'id' ? 'Rencanakan perjalanan ke Sumatera Barat: pilih wilayah, durasi, budget, dan minat ó kami buatkan itinerary.' : 'Plan your West Sumatra trip: pick region, duration, budget, and interests ó we generate the itinerary.',
+  });
+
   const { plannerData, updatePlannerData } = useApp();
   const [generating, setGenerating] = useState(false);
   const [itinerary, setItinerary] = useState<any[] | null>(null);
@@ -107,7 +113,7 @@ const TripPlanner = () => {
 
               {/* Destination */}
               <div className="mb-4">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'destination')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'destination')}</label>
                 <select value={plannerData.destinationRegionId || ''}
                   onChange={e => updatePlannerData({ destinationRegionId: e.target.value, destination: regions.find(r => r.id === e.target.value)?.name || '' })}
                   className="input-field py-2.5 text-sm">
@@ -118,7 +124,7 @@ const TripPlanner = () => {
 
               {/* Days */}
               <div className="mb-4">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'days')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'days')}</label>
                 <div className="flex gap-2">
                   {[2,3,4,5,7].map(d => (
                     <button key={d} onClick={() => updatePlannerData({ days: d })}
@@ -132,13 +138,13 @@ const TripPlanner = () => {
               {/* Travelers */}
               <div className="grid grid-cols-2 gap-3 mb-4">
                 <div>
-                  <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'adults')}</label>
+                  <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'adults')}</label>
                   <select value={plannerData.adults} onChange={e => updatePlannerData({ adults: Number(e.target.value) })} className="input-field py-2 text-sm">
                     {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'kids')}</label>
+                  <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'kids')}</label>
                   <select value={plannerData.kids} onChange={e => updatePlannerData({ kids: Number(e.target.value) })} className="input-field py-2 text-sm">
                     {[0,1,2,3,4].map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
@@ -147,7 +153,7 @@ const TripPlanner = () => {
 
               {/* Budget */}
               <div className="mb-4">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'budget')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'budget')}</label>
                 <div className="space-y-2">
                   {[
                     { value: 'low', label: t('planner', 'budgetLow') },
@@ -164,7 +170,7 @@ const TripPlanner = () => {
 
               {/* Interests */}
               <div className="mb-4">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'interests')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'interests')}</label>
                 <div className="flex flex-wrap gap-2">
                   {Object.entries(categoryMap).map(([key, cat]) => {
                     const isSelected = plannerData.interests.includes(key);
@@ -181,7 +187,7 @@ const TripPlanner = () => {
 
               {/* Accommodation */}
               <div className="mb-4">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'accommodation')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'accommodation')}</label>
                 <select value={plannerData.accommodation} onChange={e => updatePlannerData({ accommodation: e.target.value })} className="input-field py-2 text-sm">
                   <option value="hotel">{language === 'id' ? 'Hotel' : 'Hotel'}</option>
                   <option value="homestay">{language === 'id' ? 'Homestay' : 'Homestay'}</option>
@@ -192,7 +198,7 @@ const TripPlanner = () => {
 
               {/* Date */}
               <div className="mb-5">
-                <label className="text-xs text-gray-500 font-medium block mb-2">{t('planner', 'tripDate')}</label>
+                <label className="text-xs text-gray-700 font-medium block mb-2">{t('planner', 'tripDate')}</label>
                 <input type="date" value={plannerData.tripDate} min={getTodayString()} onChange={e => updatePlannerData({ tripDate: e.target.value })} className="input-field py-2 text-sm" />
               </div>
 
@@ -209,7 +215,7 @@ const TripPlanner = () => {
               <div className="bg-white rounded-xl border border-cream-200 p-12 text-center">
                 <div className="text-6xl mb-4">üóìÔ∏è</div>
                 <h3 className="text-xl font-bold text-charcoal mb-2">{t('planner', 'itinerary')}</h3>
-                <p className="text-gray-500 text-sm">{language === 'id' ? 'Isi form di kiri dan klik "Buat Itinerary" untuk mulai' : 'Fill the form on the left and click "Generate Itinerary" to start'}</p>
+                <p className="text-gray-700 text-sm">{language === 'id' ? 'Isi form di kiri dan klik "Buat Itinerary" untuk mulai' : 'Fill the form on the left and click "Generate Itinerary" to start'}</p>
               </div>
             ) : (
               <div className="space-y-6">
@@ -241,7 +247,7 @@ const TripPlanner = () => {
                               <span className="text-sm">{getCategoryIcon(activity.type)}</span>
                               <div className="font-medium text-charcoal text-sm">{activity.name[language]}</div>
                             </div>
-                            <div className="text-xs text-gray-500 mt-0.5 line-clamp-1">{activity.description[language]}</div>
+                            <div className="text-xs text-gray-700 mt-0.5 line-clamp-1">{activity.description[language]}</div>
                             {activity.itemType === 'destination' && (
                               <Link to={`/destinations/${activity.itemId}`} className="text-xs text-maroon hover:underline mt-0.5 inline-flex items-center gap-0.5">
                                 {language === 'id' ? 'Lihat Detail' : 'View Detail'} <ChevronRight size={11} />
