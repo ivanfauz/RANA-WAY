@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, ArrowRight, MapPin, Star, X, Minimize2, Maximize2, MessageCircle, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { processMessage } from '../utils/aiEngine';
 import { formatRating } from '../utils/helpers';
 import { TravelPlan, TravelPlannerManager } from '../utils/travelPlanner';
@@ -90,21 +91,21 @@ const RecommendationCard = ({ item, getPath, getIcon }: { item: any; getPath: (i
     className="flex items-center gap-2.5 bg-cream rounded-xl p-2.5 border border-cream-200 hover:border-maroon/30 hover:bg-maroon/5 transition-all group min-w-0">
     <div className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 bg-cream-200 flex items-center justify-center text-base">
       {item.image
-        ? <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+        ? <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         : <span>{getIcon(item)}</span>
       }
     </div>
     <div className="min-w-0 flex-1">
       <div className="text-xs font-semibold text-charcoal group-hover:text-maroon transition-colors line-clamp-1">{item.name}</div>
       {item.region && (
-        <div className="text-xs text-gray-400 flex items-center gap-0.5 mt-0.5 line-clamp-1">
+        <div className="text-xs text-gray-600 flex items-center gap-0.5 mt-0.5 line-clamp-1">
           <MapPin size={9} />{item.region}
         </div>
       )}
       {item.rating && (
         <div className="flex items-center gap-0.5 mt-0.5">
           <Star size={9} className="text-gold fill-current" />
-          <span className="text-xs text-gray-500">{formatRating(item.rating)}</span>
+          <span className="text-xs text-gray-700">{formatRating(item.rating)}</span>
         </div>
       )}
     </div>
@@ -114,6 +115,11 @@ const RecommendationCard = ({ item, getPath, getIcon }: { item: any; getPath: (i
 
 const AITravelAssistant = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'AI Asisten',
+    description: language === 'id' ? 'Tanya apa saja tentang wisata Sumatera Barat — destinasi, kuliner halal, hotel, itinerary — ke AI asisten RANA WAY.' : 'Ask anything about West Sumatra travel — destinations, halal food, hotels, itineraries — with the RANA WAY AI assistant.',
+  });
+
   
   // ---- Chat State ----
   const [messages, setMessages] = useState<Message[]>([{
@@ -401,7 +407,7 @@ const AITravelAssistant = () => {
           {/* Quick Actions - Only show if no planner mode and messages is 1 */}
           {!plannerMode && messages.length === 1 && !isLoading && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 text-center">
+              <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-3 text-center">
                 {language === 'id' ? 'Aksi Cepat' : 'Quick Actions'}
               </p>
               <QuickActionsBar onAction={sendMessage} language={language} />
@@ -504,7 +510,7 @@ const AITravelAssistant = () => {
                   )}
 
                   {/* Timestamp */}
-                  <div className={`text-xs text-gray-400 px-1 ${isUser ? 'text-right' : 'text-left'}`}>
+                  <div className={`text-xs text-gray-600 px-1 ${isUser ? 'text-right' : 'text-left'}`}>
                     {formatTime(message.timestamp)}
                   </div>
                 </div>
@@ -552,7 +558,7 @@ const AITravelAssistant = () => {
           {/* Suggested prompts â€” shown only on welcome state */}
           {messages.length === 1 && !isLoading && (
             <div className="mt-2">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 text-center">
+              <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-3 text-center">
                 {t('ai', 'suggestedPrompts')}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -589,7 +595,7 @@ const AITravelAssistant = () => {
               onChange={e => setInput(e.target.value)}
               placeholder={t('ai', 'typeMessage')}
               disabled={isLoading}
-              className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-400 disabled:opacity-50 py-1.5"
+              className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-500 disabled:opacity-50 py-1.5"
             />
             <button
               type="submit"
@@ -597,13 +603,13 @@ const AITravelAssistant = () => {
               className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all
                 ${input.trim() && !isLoading
                   ? 'bg-maroon text-white shadow-md hover:bg-maroon-700 hover:scale-105'
-                  : 'bg-cream-200 text-gray-400 cursor-not-allowed'
+                  : 'bg-cream-200 text-gray-600 cursor-not-allowed'
                 }`}
             >
               <Send size={15} className={input.trim() ? 'translate-x-0.5' : ''} />
             </button>
           </form>
-          <p className="text-center text-xs text-gray-400 mt-2">
+          <p className="text-center text-xs text-gray-600 mt-2">
             {language === 'id'
               ? 'AI ini memberikan rekomendasi berdasarkan data RANA WAY'
               : 'This AI provides recommendations based on RANA WAY data'}
