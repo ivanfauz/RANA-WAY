@@ -1,4 +1,4 @@
-﻿import imgBukittinggiFamilyEscape from '../assets/gambar/Kota Bukittinggi/Jam Gadang.jpg';
+import imgBukittinggiFamilyEscape from '../assets/gambar/Kota Bukittinggi/Jam Gadang.jpg';
 import imgPadangAdventureExplorer from '../assets/gambar/Kota Padang/Pantai Padang.jpg';
 import imgHarauNatureExpedition from '../assets/gambar/Kab. Limah Puluh Kota/Lembah Harau.jpg';
 import imgMandehMarineParadise from '../assets/gambar/Kab. Pesisir Selatan/Kawasan Mandeh.jpg';
@@ -44,7 +44,7 @@ export const trips = [
           },
           {
             time: '13:00',
-            name: { id: 'Makan Siang â€” Nasi Kapau', en: 'Lunch â€” Nasi Kapau' },
+            name: { id: 'Makan Siang — Nasi Kapau', en: 'Lunch — Nasi Kapau' },
             description: { id: 'Makan siang di Los Lambuang, Pasar Atas', en: 'Lunch at Los Lambuang, Pasar Atas' },
             type: 'culinary',
             duration: '1 jam',
@@ -203,7 +203,7 @@ export const trips = [
         title: { id: 'Wisata Alam Padang', en: 'Padang Nature Tour' },
         activities: [
           { time: '08:00', name: { id: 'Trekking Gunung Padang', en: 'Gunung Padang Trekking' }, description: { id: 'Trekking pagi hari di hutan lindung', en: 'Morning trekking in protected forest' }, type: 'adventure', duration: '3 jam', destinationId: 'padang-gunung-padang' },
-          { time: '12:00', name: { id: 'Makan Siang â€” Soto Garuda', en: 'Lunch â€” Soto Garuda' }, description: { id: 'Makan siang legendaris Padang', en: 'Legendary Padang lunch' }, type: 'culinary', duration: '1 jam', culinaryId: 'padang-soto-garuda' },
+          { time: '12:00', name: { id: 'Makan Siang — Soto Garuda', en: 'Lunch — Soto Garuda' }, description: { id: 'Makan siang legendaris Padang', en: 'Legendary Padang lunch' }, type: 'culinary', duration: '1 jam', culinaryId: 'padang-soto-garuda' },
           { time: '14:00', name: { id: 'Wisata Pulau', en: 'Island Tour' }, description: { id: 'Island hopping ke Pulau Pasumpahan', en: 'Island hopping to Pulau Pasumpahan' }, type: 'nature', duration: '4 jam', destinationId: 'padang-pulau-pasumpahan' },
           { time: '19:00', name: { id: 'Sunset & Sate KMS', en: 'Sunset & Sate KMS' }, description: { id: 'Sunset di Pantai Padang dan Sate KMS', en: 'Sunset at Pantai Padang and Sate KMS' }, type: 'experience', duration: '2 jam' }
         ]
@@ -213,7 +213,7 @@ export const trips = [
         title: { id: 'Heritage & Kuliner', en: 'Heritage & Culinary' },
         activities: [
           { time: '09:00', name: { id: 'Kota Tua Padang', en: 'Old Town Padang' }, description: { id: 'Heritage walk kawasan kota tua', en: 'Heritage walk in old town area' }, type: 'culture', duration: '2 jam', destinationId: 'padang-kota-tua' },
-          { time: '12:00', name: { id: 'Makan Siang â€” Pagi Sore', en: 'Lunch â€” Pagi Sore' }, description: { id: 'Makan siang di RM Pagi Sore', en: 'Lunch at Pagi Sore restaurant' }, type: 'culinary', duration: '1 jam', culinaryId: 'padang-pagi-sore' },
+          { time: '12:00', name: { id: 'Makan Siang — Pagi Sore', en: 'Lunch — Pagi Sore' }, description: { id: 'Makan siang di RM Pagi Sore', en: 'Lunch at Pagi Sore restaurant' }, type: 'culinary', duration: '1 jam', culinaryId: 'padang-pagi-sore' },
           { time: '15:00', name: { id: 'Jembatan Siti Nurbaya', en: 'Siti Nurbaya Bridge' }, description: { id: 'Kunjungi landmark ikonik Padang', en: 'Visit Padang\'s iconic landmark' }, type: 'culture', duration: '1.5 jam', destinationId: 'padang-jembatan-siti-nurbaya' },
           { time: '17:30', name: { id: 'Kepulangan', en: 'Departure' }, description: { id: 'Transfer ke bandara', en: 'Transfer to airport' }, type: 'transport', duration: '' }
         ]
@@ -233,8 +233,8 @@ export const trips = [
     duration: 2,
     nights: 1,
     description: {
-      id: 'Petualangan alam di Lembah Harau yang spektakuler â€” tebing granit, air terjun, dan camping di tengah keindahan alam.',
-      en: 'Nature adventure in the spectacular Harau Valley â€” granite cliffs, waterfalls, and camping amidst natural beauty.'
+      id: 'Petualangan alam di Lembah Harau yang spektakuler — tebing granit, air terjun, dan camping di tengah keindahan alam.',
+      en: 'Nature adventure in the spectacular Harau Valley — granite cliffs, waterfalls, and camping amidst natural beauty.'
     },
     image: imgHarauNatureExpedition,
     rating: 4.9,
@@ -282,8 +282,8 @@ export const trips = [
     duration: 5,
     nights: 4,
     description: {
-      id: 'Tur komprehensif Sumatera Barat â€” dari Padang ke Bukittinggi, Tanah Datar, Agam, dan Lima Puluh Kota dalam satu perjalanan epik.',
-      en: 'Comprehensive tour of West Sumatra â€” from Padang to Bukittinggi, Tanah Datar, Agam, and Lima Puluh Kota in one epic journey.'
+      id: 'Tur komprehensif Sumatera Barat — dari Padang ke Bukittinggi, Tanah Datar, Agam, dan Lima Puluh Kota dalam satu perjalanan epik.',
+      en: 'Comprehensive tour of West Sumatra — from Padang to Bukittinggi, Tanah Datar, Agam, and Lima Puluh Kota in one epic journey.'
     },
     image: imgWestSumatraGrandTour,
     rating: 4.8,
@@ -301,10 +301,10 @@ export const trips = [
     ],
     itinerary: [
       { day: 1, title: { id: 'Padang', en: 'Padang' }, activities: [{ time: '10:00', name: { id: 'Tiba di Padang', en: 'Arrive in Padang' }, description: { id: 'Check-in dan orientasi kota', en: 'Check-in and city orientation' }, type: 'accommodation', duration: '2 jam' }, { time: '14:00', name: { id: 'Pantai Padang', en: 'Pantai Padang' }, description: { id: 'Nikmati pantai dan sunset', en: 'Enjoy beach and sunset' }, type: 'nature', duration: '3 jam', destinationId: 'padang-pantai-padang' }] },
-      { day: 2, title: { id: 'Padang â†’ Bukittinggi', en: 'Padang â†’ Bukittinggi' }, activities: [{ time: '09:00', name: { id: 'Perjalanan ke Bukittinggi', en: 'Journey to Bukittinggi' }, description: { id: 'Drive 2 jam', en: '2-hour drive' }, type: 'transport', duration: '2 jam' }, { time: '12:00', name: { id: 'Jam Gadang & Kota Bukittinggi', en: 'Jam Gadang & Bukittinggi City' }, description: { id: 'Jelajahi ikon Sumatera Barat', en: 'Explore West Sumatra icons' }, type: 'culture', duration: '4 jam', destinationId: 'bukittinggi-jam-gadang' }] },
+      { day: 2, title: { id: 'Padang → Bukittinggi', en: 'Padang → Bukittinggi' }, activities: [{ time: '09:00', name: { id: 'Perjalanan ke Bukittinggi', en: 'Journey to Bukittinggi' }, description: { id: 'Drive 2 jam', en: '2-hour drive' }, type: 'transport', duration: '2 jam' }, { time: '12:00', name: { id: 'Jam Gadang & Kota Bukittinggi', en: 'Jam Gadang & Bukittinggi City' }, description: { id: 'Jelajahi ikon Sumatera Barat', en: 'Explore West Sumatra icons' }, type: 'culture', duration: '4 jam', destinationId: 'bukittinggi-jam-gadang' }] },
       { day: 3, title: { id: 'Tanah Datar', en: 'Tanah Datar' }, activities: [{ time: '09:00', name: { id: 'Istano Pagaruyung', en: 'Istano Pagaruyung' }, description: { id: 'Pusat kebudayaan Minangkabau', en: 'Minangkabau cultural center' }, type: 'culture', duration: '3 jam', destinationId: 'tanahdatar-istano-pagaruyung' }, { time: '14:00', name: { id: 'Nagari Pariangan', en: 'Nagari Pariangan' }, description: { id: 'Desa terindah di dunia', en: 'One of world\'s most beautiful villages' }, type: 'culture', duration: '2 jam', destinationId: 'tanahdatar-nagari-pariangan' }] },
       { day: 4, title: { id: 'Danau Maninjau', en: 'Lake Maninjau' }, activities: [{ time: '09:00', name: { id: 'Danau Maninjau & Kelok 44', en: 'Lake Maninjau & Kelok 44' }, description: { id: 'Danau vulkanik dan jalan berkelok legendaris', en: 'Volcanic lake and legendary winding road' }, type: 'nature', duration: '5 jam', destinationId: 'agam-danau-maninjau' }] },
-      { day: 5, title: { id: 'Lembah Harau & Kepulangan', en: 'Harau Valley & Departure' }, activities: [{ time: '08:00', name: { id: 'Lembah Harau', en: 'Harau Valley' }, description: { id: 'Keindahan terakhir â€” Lembah Harau', en: 'Final beauty â€” Harau Valley' }, type: 'nature', duration: '3 jam', destinationId: 'limapuluh-lembah-harau' }, { time: '14:00', name: { id: 'Kepulangan', en: 'Departure' }, description: { id: 'Perjalanan kembali ke Padang', en: 'Return to Padang' }, type: 'transport', duration: '3 jam' }] }
+      { day: 5, title: { id: 'Lembah Harau & Kepulangan', en: 'Harau Valley & Departure' }, activities: [{ time: '08:00', name: { id: 'Lembah Harau', en: 'Harau Valley' }, description: { id: 'Keindahan terakhir — Lembah Harau', en: 'Final beauty — Harau Valley' }, type: 'nature', duration: '3 jam', destinationId: 'limapuluh-lembah-harau' }, { time: '14:00', name: { id: 'Kepulangan', en: 'Departure' }, description: { id: 'Perjalanan kembali ke Padang', en: 'Return to Padang' }, type: 'transport', duration: '3 jam' }] }
     ],
     tags: ['grand-tour', 'comprehensive', 'culture', 'nature', 'multi-region'],
     weatherScenario: { hasAlert: false }
