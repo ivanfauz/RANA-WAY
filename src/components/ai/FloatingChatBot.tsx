@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, ArrowRight, MapPin, Star, X, ChevronDown, MessageCircle, Minimize2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { processMessage } from '../../utils/aiEngine';
 import { formatRating } from '../../utils/helpers';
@@ -27,6 +27,7 @@ const TypingDots = () => (
 
 const FloatingChatBot = () => {
   const { t, language } = useLanguage();
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
@@ -126,6 +127,9 @@ const FloatingChatBot = () => {
 
   const formatTime = (date: Date) =>
     date.toLocaleTimeString(language === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+
+  // Hide FAB on the AI Assistant page itself (redundant)
+  if (location.pathname === '/ai-assistant') return null;
 
   return (
     <div className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3">
@@ -232,13 +236,13 @@ const FloatingChatBot = () => {
                                 className="flex items-center gap-2 bg-white border border-cream-200 rounded-xl p-2 hover:border-maroon/30 hover:bg-maroon/5 transition-all group">
                                 <div className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 bg-cream-200 flex items-center justify-center">
                                   {item.image
-                                    ? <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                    ? <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                     : <span className="text-sm">{getRecommendationIcon(item)}</span>
                                   }
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="text-xs font-semibold text-charcoal group-hover:text-maroon transition-colors line-clamp-1">{item.name}</div>
-                                  {item.region && <div className="text-xs text-gray-400 line-clamp-1">{item.region}</div>}
+                                  {item.region && <div className="text-xs text-gray-600 line-clamp-1">{item.region}</div>}
                                 </div>
                                 <ArrowRight size={11} className="text-maroon/30 group-hover:text-maroon flex-shrink-0 transition-colors" />
                               </Link>
@@ -260,7 +264,7 @@ const FloatingChatBot = () => {
                         )}
 
                         {/* Timestamp */}
-                        <div className="text-xs text-gray-400 px-1">{formatTime(message.timestamp)}</div>
+                        <div className="text-xs text-gray-600 px-1">{formatTime(message.timestamp)}</div>
                       </div>
                     </div>
                   );
@@ -283,7 +287,7 @@ const FloatingChatBot = () => {
                 {/* Suggested prompts — only at start */}
                 {messages.length === 1 && !isLoading && (
                   <div className="pt-2">
-                    <p className="text-xs text-gray-400 text-center mb-2">{t('ai', 'suggestedPrompts')}</p>
+                    <p className="text-xs text-gray-600 text-center mb-2">{t('ai', 'suggestedPrompts')}</p>
                     <div className="space-y-1.5">
                       {suggestedPrompts.map((prompt) => (
                         <button key={prompt} onClick={() => sendMessage(prompt)}
@@ -311,13 +315,13 @@ const FloatingChatBot = () => {
                     onChange={e => setInput(e.target.value)}
                     placeholder={t('ai', 'typeMessage')}
                     disabled={isLoading}
-                    className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-400 disabled:opacity-50 py-1"
+                    className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-500 disabled:opacity-50 py-1"
                   />
                   <button type="submit" disabled={!input.trim() || isLoading}
                     className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all
                       ${input.trim() && !isLoading
                         ? 'bg-maroon text-white hover:bg-maroon-700'
-                        : 'bg-cream-200 text-gray-400 cursor-not-allowed'
+                        : 'bg-cream-200 text-gray-600 cursor-not-allowed'
                       }`}>
                     <Send size={13} className={input.trim() ? 'translate-x-0.5' : ''} />
                   </button>
