@@ -238,8 +238,8 @@ class ItineraryGenerator {
       days,
       highlights: regionDestinations.slice(0, 3).map(d => d.name),
       notes: language === 'id'
-        ? 'Itinerary ini dibuat berdasarkan data prototype RANA WAY dan dapat disesuaikan sesuai preferensi Anda.'
-        : 'This itinerary is created based on RANA WAY prototype data and can be customized based on your preferences.'
+        ? 'Itinerary ini dibuat berdasarkan data RANA WAY dan dapat disesuaikan sesuai preferensi Anda.'
+        : 'This itinerary is created based on RANA WAY data and can be customized based on your preferences.'
     };
   }
 
