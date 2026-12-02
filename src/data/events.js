@@ -1,4 +1,4 @@
-﻿import imgAgamTradisiBalimau from '../assets/gambar/Event & Tradisi/Balimau.jpg';
+import imgAgamTradisiBalimau from '../assets/gambar/Event & Tradisi/Balimau.jpg';
 import imgAgamMaulidManinjauRaya from '../assets/gambar/Event & Tradisi/Maulid Nabi Maninjau.jpg';
 import imgPadpariamanMauluikGadang from '../assets/gambar/Event & Tradisi/Mauluik Gadang (Padang Pariaman).webp';
 import imgPadpariamanHaulSyekhBurhanuddin from '../assets/gambar/Event & Tradisi/Maulid Nabi Maninjau.jpg';
@@ -172,7 +172,7 @@ export const events = [
     },
     image: imgLocalMalamang,
     date: { id: 'Menjelang Ramadan & Idul Fitri', en: 'Before Ramadan & Eid al-Fitr' },
-    duration: { id: '1â€“2 hari', en: '1â€“2 days' },
+    duration: { id: '1–2 hari', en: '1–2 days' },
     location: 'Nagari-nagari di Sumatera Barat',
     tags: ['cultural', 'food', 'tradition', 'communal'],
     isIslamic: false
@@ -190,7 +190,7 @@ export const events = [
       en: 'Traditional bull racing in muddy rice fields. One of West Sumatra\'s most iconic cultural attractions held after harvest season.'
     },
     image: imgBukittinggiPacuJawi,
-    date: { id: 'Setelah musim panen (Oktoberâ€“Desember)', en: 'After harvest season (Octoberâ€“December)' },
+    date: { id: 'Setelah musim panen (Oktober–Desember)', en: 'After harvest season (October–December)' },
     duration: { id: 'Seharian', en: 'Full day' },
     location: 'Sawah-sawah di Kabupaten Tanah Datar',
     tags: ['cultural', 'traditional', 'sport', 'iconic'],
