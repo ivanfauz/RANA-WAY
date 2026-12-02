@@ -2,12 +2,18 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Star, Clock, Users, ChevronRight, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { trips } from '../data/trips';
 import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
 
 const Trips = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Paket Trip',
+    description: language === 'id' ? 'Paket trip wisata Sumatera Barat dengan pemandu, transportasi, dan akomodasi terpercaya.' : 'West Sumatra tour packages with trusted guides, transportation, and accommodation.',
+  });
+
   const [search, setSearch] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
   const [selectedType, setSelectedType] = useState('');
@@ -57,7 +63,7 @@ const Trips = () => {
         <div className="bg-white rounded-xl border border-cream-200 p-5 mb-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
               <input type="text" value={search} onChange={e => setSearch(e.target.value)}
                 placeholder={language === 'id' ? 'Cari paket trip...' : 'Search trip packages...'}
                 className="input-field pl-10 py-2.5 text-sm" />
@@ -84,12 +90,12 @@ const Trips = () => {
           )}
         </div>
 
-        <p className="text-sm text-gray-500 mb-6">{filtered.length} {language === 'id' ? 'paket trip ditemukan' : 'trip packages found'}</p>
+        <p className="text-sm text-gray-700 mb-6">{filtered.length} {language === 'id' ? 'paket trip ditemukan' : 'trip packages found'}</p>
 
         {filtered.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">✈️</div>
-            <p className="text-gray-500">{t('common', 'noResults')}</p>
+            <p className="text-gray-700">{t('common', 'noResults')}</p>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
@@ -98,13 +104,14 @@ const Trips = () => {
                 <div className="aspect-video relative overflow-hidden bg-cream-200">
                   {trip.image ? (
                     <img src={trip.image} alt={trip.name[language]}
+                      loading="lazy" decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-maroon/10">
                       <div className="text-center p-6">
                         <div className="text-5xl mb-2">✈️</div>
                         <div className="font-bold text-charcoal">{trip.name[language]}</div>
-                        <div className="text-xs text-gray-500 mt-1">{trip.region}</div>
+                        <div className="text-xs text-gray-700 mt-1">{trip.region}</div>
                       </div>
                     </div>
                   )}
@@ -115,10 +122,10 @@ const Trips = () => {
                 </div>
                 <div className="p-6">
                   <h3 className="font-bold text-lg text-charcoal group-hover:text-maroon transition-colors mb-1">{trip.name[language]}</h3>
-                  <div className="flex items-center gap-1 text-xs text-gray-400 mb-3">
+                  <div className="flex items-center gap-1 text-xs text-gray-600 mb-3">
                     <MapPin size={11} /><span>{trip.region}</span>
                   </div>
-                  <p className="text-sm text-gray-500 line-clamp-2 mb-4">{trip.description[language]}</p>
+                  <p className="text-sm text-gray-700 line-clamp-2 mb-4">{trip.description[language]}</p>
 
                   <div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
                     <span className="flex items-center gap-1.5"><Clock size={13} className="text-maroon" />{trip.duration} {t('trip', 'days')}/{trip.nights} {t('trip', 'nights')}</span>
@@ -127,9 +134,9 @@ const Trips = () => {
 
                   <div className="flex items-center justify-between pt-4 border-t border-cream-100">
                     <div>
-                      <div className="text-xs text-gray-400">{t('common', 'from')}</div>
+                      <div className="text-xs text-gray-600">{t('common', 'from')}</div>
                       <div className="font-bold text-maroon text-lg">{formatPrice(trip.price.standard)}</div>
-                      <div className="text-xs text-gray-400">{t('trip', 'perPerson')}</div>
+                      <div className="text-xs text-gray-600">{t('trip', 'perPerson')}</div>
                     </div>
                     <span className="btn-primary text-sm py-2.5 px-5">
                       {language === 'id' ? 'Lihat Detail' : 'View Details'} <ChevronRight size={14} />
