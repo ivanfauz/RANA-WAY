@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -18,11 +16,24 @@
     line-height: 1.6;
   }
 
-  img {
-    image-rendering: auto;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  /* Skip to content link — visible on focus only */
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-20 bg-maroon text-white px-4 py-2.5 rounded font-semibold text-sm shadow-lg transition-transform;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  /* Accessible focus ring for all interactive elements (WCAG 2.4.7) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -38,6 +49,20 @@
 
   .gold-line-lg {
     @apply w-16 h-1 bg-gold;
+  }
+
+  /* Section heading with gold accent */
+  .section-heading {
+    @apply relative;
+  }
+
+  .section-heading::before {
+    content: '';
+    @apply block w-10 h-0.5 bg-gold mb-3;
+  }
+
+  .section-heading-center::before {
+    @apply mx-auto;
   }
 
   /* Marawa stripe — 3 color bar */
@@ -116,9 +141,9 @@
     @apply badge bg-green-100 text-green-700;
   }
 
-  /* Input */
+  /* Input — placeholder passes 4.5:1 on white (gray-600) */
   .input-field {
-    @apply w-full px-4 py-2.5 border border-cream-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-maroon focus:border-transparent text-charcoal placeholder-gray-400 transition-all;
+    @apply w-full px-4 py-2.5 border border-cream-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-maroon focus:border-transparent text-charcoal placeholder-gray-500 transition-all;
   }
 
   /* Tag */
@@ -133,7 +158,12 @@
 
   /* Weather alert */
   .weather-alert {
-    @apply bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r;
+    @apply bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r;
+  }
+
+  /* High-contrast data disclaimer banner (prayer times etc.) */
+  .data-notice {
+    @apply bg-cream-100 border border-gold-600 text-charcoal text-sm p-4 rounded-lg leading-relaxed;
   }
 
   /* Horizontal scroll container */
@@ -173,9 +203,23 @@
     @apply bg-white rounded-xl shadow-2xl w-full max-h-[90vh] overflow-y-auto animate-slide-up;
   }
 
+  /* Image placeholder */
+  .img-placeholder {
+    @apply bg-gradient-to-br from-cream-200 to-cream-300 flex items-center justify-center;
+  }
+
   /* Skeleton loading */
   .skeleton {
     @apply bg-cream-200 animate-pulse rounded;
+  }
+
+  /* Star rating — empty star darkened for contrast */
+  .star-filled {
+    @apply text-gold-600 fill-current;
+  }
+
+  .star-empty {
+    @apply text-gray-400;
   }
 }
 
@@ -196,158 +240,6 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #FAF6EE;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #EFE3C2;
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #8B1A1A;
-  }
-}
-
-@layer base {
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply font-sans text-charcoal bg-cream-50 antialiased;
-    line-height: 1.6;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold leading-tight;
-  }
-}
-
-@layer components {
-  /* Gold accent decoration above headings */
-  .section-heading {
-    @apply relative;
-  }
-
-  .section-heading::before {
-    content: '';
-    @apply block w-10 h-0.5 bg-gold mb-3;
-  }
-
-  .section-heading-center::before {
-    @apply mx-auto;
-  }
-
-  /* Card styles */
-  .card {
-    @apply bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300;
-  }
-
-  .card:hover {
-    @apply shadow-md -translate-y-1;
-  }
-
-  /* Button styles */
-  .btn-primary {
-    @apply bg-maroon text-white px-6 py-3 rounded font-semibold transition-all duration-200 hover:bg-maroon-700 active:bg-maroon-800 inline-flex items-center gap-2;
-  }
-
-  .btn-secondary {
-    @apply bg-gold text-charcoal px-6 py-3 rounded font-semibold transition-all duration-200 hover:bg-gold-600 active:bg-gold-700 inline-flex items-center gap-2;
-  }
-
-  .btn-outline {
-    @apply border-2 border-maroon text-maroon px-6 py-3 rounded font-semibold transition-all duration-200 hover:bg-maroon hover:text-white inline-flex items-center gap-2;
-  }
-
-  .btn-ghost {
-    @apply text-charcoal px-4 py-2 rounded font-medium transition-all duration-200 hover:bg-cream-200 inline-flex items-center gap-2;
-  }
-
-  /* Badge */
-  .badge {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
-  }
-
-  .badge-maroon {
-    @apply badge bg-maroon-100 text-maroon;
-  }
-
-  .badge-gold {
-    @apply badge bg-gold-100 text-gold-700;
-  }
-
-  .badge-green {
-    @apply badge bg-green-100 text-green-700;
-  }
-
-  /* Section backgrounds */
-  .section-dark {
-    @apply bg-charcoal text-white;
-  }
-
-  .section-cream {
-    @apply bg-cream text-charcoal;
-  }
-
-  .section-white {
-    @apply bg-white text-charcoal;
-  }
-
-  .section-maroon {
-    @apply bg-maroon text-white;
-  }
-
-  /* Gold line decoration */
-  .gold-line {
-    @apply w-10 h-0.5 bg-gold;
-  }
-
-  .gold-line-lg {
-    @apply w-16 h-1 bg-gold;
-  }
-
-  /* Image placeholder */
-  .img-placeholder {
-    @apply bg-gradient-to-br from-cream-200 to-cream-300 flex items-center justify-center;
-  }
-
-  /* Skeleton loading */
-  .skeleton {
-    @apply bg-cream-200 animate-pulse rounded;
-  }
-
-  /* Nav link */
-  .nav-link {
-    @apply text-sm font-medium transition-colors duration-200 hover:text-maroon;
-  }
-
-  /* Input */
-  .input-field {
-    @apply w-full px-4 py-2.5 border border-cream-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-maroon focus:border-transparent text-charcoal placeholder-gray-400 transition-all;
-  }
-
-  /* Star rating */
-  .star-filled {
-    @apply text-gold-400 fill-current;
-  }
-
-  .star-empty {
-    @apply text-gray-300;
   }
 
   /* Scrollbar */
@@ -368,70 +260,15 @@
     @apply bg-maroon-300;
   }
 
-  /* Modal overlay */
-  .modal-overlay {
-    @apply fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 animate-fade-in;
-  }
-
-  .modal-content {
-    @apply bg-white rounded-xl shadow-2xl w-full max-h-[90vh] overflow-y-auto animate-slide-up;
-  }
-
-  /* Weather alert */
-  .weather-alert {
-    @apply bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r;
-  }
-
-  /* Horizontal scroll container */
-  .scroll-x {
-    @apply flex overflow-x-auto gap-4 pb-4;
-    scrollbar-width: thin;
-  }
-
-  .scroll-x::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  /* Tag */
-  .tag {
-    @apply px-3 py-1 bg-cream-200 text-charcoal text-xs rounded-full font-medium;
-  }
-
-  /* Divider */
-  .divider {
-    @apply w-full h-px bg-cream-200;
-  }
-
-  /* Category filter pill */
-  .filter-pill {
-    @apply px-4 py-2 rounded-full border border-cream-300 text-sm font-medium cursor-pointer transition-all duration-200;
-  }
-
-  .filter-pill:hover {
-    @apply border-maroon text-maroon;
-  }
-
-  .filter-pill.active {
-    @apply bg-maroon border-maroon text-white;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
