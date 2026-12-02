@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, Clock, ArrowLeft, Calendar, ChevronRight, Compass } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -28,10 +28,6 @@ const StarRating = ({ value, onChange = null, size = 'md' }: { value: any; onCha
 const DestinationDetail = () => {
   const { id } = useParams();
   const { language, t } = useLanguage();
-  useSEO({
-    title: 'Destination Detail',
-    description: language === 'id' ? 'Detail lengkap di RANA WAY — Sumatera Barat.' : 'Full details on RANA WAY — West Sumatra.',
-  });
   const { addReview, getReviewsForItem, getAverageRating, getTotalReviewCount } = useApp();
   const navigate = useNavigate();
 
@@ -41,11 +37,50 @@ const DestinationDetail = () => {
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [reviewError, setReviewError] = useState('');
 
+  useSEO({
+    title: destination?.name ?? 'Destination Detail',
+    description:
+      language === 'id'
+        ? (destination ? `${destination.name} di ${destination.region} — ${destination.description.id}` : 'Detail destinasi wisata Sumatera Barat di RANA WAY.')
+        : (destination ? `${destination.name} in ${destination.region} — ${destination.description.en}` : 'West Sumatra destination details on RANA WAY.'),
+  });
+
+  // JSON-LD structured data (TouristAttraction) for rich results
+  const jsonLd = destination ? {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: destination.name,
+    description: destination.description[language],
+    image: destination.image,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: destination.region,
+      addressCountry: 'ID',
+    },
+    ...(destination.rating ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: destination.rating,
+        reviewCount: destination.reviewCount ?? 1,
+        bestRating: 5,
+      },
+    } : {}),
+  } : null;
+
+  useEffect(() => {
+    if (!jsonLd) return;
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(el);
+    return () => { el.remove(); };
+  }, [jsonLd]);
+
   if (!destination) {
     return (
       <div className="pt-16 min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl mb-4">ğŸ”</div>
+          <div className="text-5xl mb-4">ğŸ”</div>
           <h2 className="text-xl font-bold text-charcoal mb-2">{language === 'id' ? 'Destinasi tidak ditemukan' : 'Destination not found'}</h2>
           <Link to="/destinations" className="btn-primary mt-4">{language === 'id' ? 'Kembali ke Destinasi' : 'Back to Destinations'}</Link>
         </div>

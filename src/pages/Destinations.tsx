@@ -159,6 +159,8 @@ const Destinations = () => {
                     {dest.image ? (
                       <SmartImage src={dest.image} alt=""
                         ratio="4/3"
+                        width={800}
+                        height={600}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300">

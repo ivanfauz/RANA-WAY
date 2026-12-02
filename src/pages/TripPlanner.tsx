@@ -22,6 +22,7 @@ const TripPlanner = () => {
   const [generating, setGenerating] = useState(false);
   const [itinerary, setItinerary] = useState<any[] | null>(null);
   const [saved, setSaved] = useState(false);
+  const [step, setStep] = useState(1);
 
   const generateItinerary = async () => {
     setGenerating(true);
@@ -109,115 +110,171 @@ const TripPlanner = () => {
           {/* Form */}
           <div className="lg:col-span-1 space-y-5">
             <div className="bg-white rounded-xl border border-cream-200 p-6">
-              <h2 className="font-bold text-charcoal mb-5">{language === 'id' ? 'Atur Perjalananmu' : 'Set Up Your Trip'}</h2>
+              <h2 className="font-bold text-charcoal mb-3">{language === 'id' ? 'Atur Perjalananmu' : 'Set Up Your Trip'}</h2>
 
-              {/* Destination */}
-              <div className="mb-4">
-                <label htmlFor="planner-region" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'destination')}</label>
-                <select id="planner-region" value={plannerData.destinationRegionId || ''}
-                  onChange={e => updatePlannerData({ destinationRegionId: e.target.value, destination: regions.find(r => r.id === e.target.value)?.name || '' })}
-                  className="input-field py-2.5 text-sm">
-                  <option value="">{language === 'id' ? 'Pilih Wilayah' : 'Select Region'}</option>
-                  {regions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-                </select>
-              </div>
-
-              {/* Days */}
-              <div className="mb-4">
-                <label htmlFor="planner-days" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'days')}</label>
-                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-days">
-                  {[2,3,4,5,6,7,10].map(d => (
-                    <button key={d} onClick={() => updatePlannerData({ days: d })}
-                      aria-pressed={plannerData.days === d}
-                      className={`min-h-11 min-w-11 px-3 py-2 rounded border text-sm font-medium transition-all ${plannerData.days === d ? 'bg-maroon border-maroon text-white' : 'border-cream-300 text-charcoal hover:border-maroon'}`}>
-                      {d}
+              {/* 3-step stepper indicator */}
+              <ol className="flex items-center gap-2 mb-6" aria-label={language === 'id' ? 'Langkah perencanaan' : 'Planning steps'}>
+                {[
+                  { n: 1, label: language === 'id' ? 'Tujuan' : 'Where' },
+                  { n: 2, label: language === 'id' ? 'Budget' : 'Who' },
+                  { n: 3, label: language === 'id' ? 'Minat' : 'Interests' },
+                ].map((s, i) => (
+                  <li key={s.n} className="flex items-center gap-2 flex-1">
+                    <button
+                      onClick={() => setStep(s.n)}
+                      aria-current={step === s.n ? 'step' : undefined}
+                      className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold flex-shrink-0 transition-colors ${
+                        step === s.n ? 'bg-maroon text-white' : step > s.n ? 'bg-maroon/20 text-maroon' : 'bg-cream-200 text-gray-700'
+                      }`}
+                      aria-label={`${language === 'id' ? 'Langkah' : 'Step'} ${s.n}: ${s.label}`}
+                    >
+                      {s.n}
                     </button>
-                  ))}
-                </div>
-              </div>
+                    <span className={`text-xs font-medium ${step === s.n ? 'text-charcoal' : 'text-gray-600'} hidden sm:inline`}>{s.label}</span>
+                    {i < 2 && <div className="flex-1 h-px bg-cream-300" aria-hidden="true" />}
+                  </li>
+                ))}
+              </ol>
 
-              {/* Travelers */}
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                <div>
-                  <label htmlFor="planner-adults" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'adults')}</label>
-                  <select id="planner-adults" value={plannerData.adults} onChange={e => updatePlannerData({ adults: Number(e.target.value) })} className="input-field py-2 text-sm">
-                    {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="planner-kids" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'kids')}</label>
-                  <select id="planner-kids" value={plannerData.kids} onChange={e => updatePlannerData({ kids: Number(e.target.value) })} className="input-field py-2 text-sm">
-                    {[0,1,2,3,4].map(n => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </div>
-              </div>
-
-              {/* Budget */}
-              <fieldset className="mb-4">
-                <legend className="text-sm text-gray-700 font-medium mb-2">{t('planner', 'budget')}</legend>
-                <div className="space-y-2">
-                  {[
-                    { value: 'low', label: t('planner', 'budgetLow') },
-                    { value: 'medium', label: t('planner', 'budgetMedium') },
-                    { value: 'high', label: t('planner', 'budgetHigh') },
-                  ].map(opt => (
-                    <label key={opt.value} className={`flex items-center gap-2 p-2.5 min-h-11 rounded border cursor-pointer text-sm transition-all ${plannerData.budget === opt.value ? 'border-maroon bg-maroon/5' : 'border-cream-200 hover:border-maroon/50'}`}>
-                      <input type="radio" name="budget" value={opt.value} checked={plannerData.budget === opt.value} onChange={() => updatePlannerData({ budget: opt.value })} className="text-maroon w-4 h-4" />
-                      <span className="text-charcoal text-xs">{opt.label}</span>
+              {/* Step 1 — Where & how long */}
+              {step === 1 && (
+                <div role="group" aria-label={language === 'id' ? 'Langkah 1: Tujuan dan durasi' : 'Step 1: Destination and duration'}>
+                  {/* Destination */}
+                  <div className="mb-4">
+                    <label htmlFor="planner-region" className="text-sm text-gray-700 font-medium block mb-2">
+                      {t('planner', 'destination')} <span className="text-red-600" aria-hidden="true">*</span><span className="sr-only">{language === 'id' ? '(wajib)' : '(required)'}</span>
                     </label>
-                  ))}
+                    <select id="planner-region" required value={plannerData.destinationRegionId || ''}
+                      onChange={e => updatePlannerData({ destinationRegionId: e.target.value, destination: regions.find(r => r.id === e.target.value)?.name || '' })}
+                      className="input-field py-2.5 text-sm">
+                      <option value="">{language === 'id' ? 'Pilih Wilayah' : 'Select Region'}</option>
+                      {regions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+                    </select>
+                  </div>
+
+                  {/* Days */}
+                  <div className="mb-4">
+                    <label id="planner-days" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'days')}</label>
+                    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-days">
+                      {[2,3,4,5,6,7,10].map(d => (
+                        <button key={d} onClick={() => updatePlannerData({ days: d })}
+                          aria-pressed={plannerData.days === d}
+                          className={`min-h-11 min-w-11 px-3 py-2 rounded border text-sm font-medium transition-all ${plannerData.days === d ? 'bg-maroon border-maroon text-white' : 'border-cream-300 text-charcoal hover:border-maroon'}`}>
+                          {d}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Travelers */}
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                      <label htmlFor="planner-adults" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'adults')}</label>
+                      <select id="planner-adults" value={plannerData.adults} onChange={e => updatePlannerData({ adults: Number(e.target.value) })} className="input-field py-2 text-sm">
+                        {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="planner-kids" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'kids')}</label>
+                      <select id="planner-kids" value={plannerData.kids} onChange={e => updatePlannerData({ kids: Number(e.target.value) })} className="input-field py-2 text-sm">
+                        {[0,1,2,3,4].map(n => <option key={n} value={n}>{n}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Date */}
+                  <div className="mb-4">
+                    <label htmlFor="planner-date" className="text-sm text-gray-700 font-medium block mb-2">
+                      {t('planner', 'tripDate')} <span className="text-gray-600 font-normal">({language === 'id' ? 'tanggal/bulan/tahun' : 'day/month/year'})</span>
+                    </label>
+                    <input id="planner-date" type="date" value={plannerData.tripDate} min={getTodayString()} onChange={e => updatePlannerData({ tripDate: e.target.value })} className="input-field py-2 text-sm" />
+                  </div>
+
+                  <button onClick={() => setStep(2)} disabled={!plannerData.destinationRegionId}
+                    className="btn-primary w-full justify-center min-h-11 disabled:opacity-60 disabled:cursor-not-allowed">
+                    {language === 'id' ? 'Selanjutnya: Budget' : 'Next: Budget'}
+                  </button>
+                  {!plannerData.destinationRegionId && (
+                    <p className="text-sm text-gray-700 bg-cream-100 rounded px-3 py-2 mt-2" role="status">
+                      {language === 'id' ? 'Pilih wilayah tujuan untuk melanjutkan' : 'Select a destination region to continue'}
+                    </p>
+                  )}
                 </div>
-              </fieldset>
-
-              {/* Interests */}
-              <div className="mb-4">
-                <p id="planner-interests-label" className="text-sm text-gray-700 font-medium mb-2">{t('planner', 'interests')}</p>
-                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-interests-label">
-                  {Object.entries(categoryMap).map(([key, cat]) => {
-                    const isSelected = plannerData.interests.includes(key);
-                    return (
-                      <button key={key}
-                        onClick={() => updatePlannerData({ interests: isSelected ? plannerData.interests.filter((i: string) => i !== key) : [...plannerData.interests, key] })}
-                        aria-pressed={isSelected}
-                        className={`flex items-center gap-1.5 px-3 min-h-11 rounded-full border text-xs font-medium transition-all ${isSelected ? 'bg-maroon border-maroon text-white' : 'border-cream-300 text-charcoal hover:border-maroon'}`}>
-                        {cat.icon} {cat[language as 'id' | 'en'] || cat.id}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Accommodation */}
-              <div className="mb-4">
-                <label htmlFor="planner-accommodation" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'accommodation')}</label>
-                <select id="planner-accommodation" value={plannerData.accommodation} onChange={e => updatePlannerData({ accommodation: e.target.value })} className="input-field py-2 text-sm">
-                  <option value="hotel">{language === 'id' ? 'Hotel' : 'Hotel'}</option>
-                  <option value="homestay">{language === 'id' ? 'Homestay' : 'Homestay'}</option>
-                  <option value="resort">{language === 'id' ? 'Resort' : 'Resort'}</option>
-                  <option value="own">{language === 'id' ? 'Atur Sendiri' : 'Self-arranged'}</option>
-                </select>
-              </div>
-
-              {/* Date */}
-              <div className="mb-2">
-                <label htmlFor="planner-date" className="text-sm text-gray-700 font-medium block mb-2">
-                  {t('planner', 'tripDate')} <span className="text-gray-600 font-normal">({language === 'id' ? 'tanggal/bulan/tahun' : 'day/month/year'})</span>
-                </label>
-                <input id="planner-date" type="date" value={plannerData.tripDate} min={getTodayString()} onChange={e => updatePlannerData({ tripDate: e.target.value })} className="input-field py-2 text-sm" />
-              </div>
-
-              {/* Disabled-button explanation (Nielsen #1) */}
-              {!plannerData.destinationRegionId && !generating && (
-                <p id="planner-generate-hint" className="text-sm text-gray-700 bg-cream-100 rounded px-3 py-2 mb-2" role="status">
-                  {language === 'id' ? 'Pilih wilayah tujuan untuk melanjutkan' : 'Select a destination region to continue'}
-                </p>
               )}
 
-              <button onClick={generateItinerary} disabled={!plannerData.destinationRegionId || generating}
-                aria-describedby={!plannerData.destinationRegionId ? 'planner-generate-hint' : undefined}
-                className="btn-primary w-full justify-center py-3.5 min-h-11 disabled:opacity-60 disabled:cursor-not-allowed">
-                {generating ? <><Loader size={16} className="animate-spin" /> {t('planner', 'generatingItinerary')}</> : <><Calendar size={16} /> {t('planner', 'generateItinerary')}</>}
-              </button>
+              {/* Step 2 — Budget & accommodation */}
+              {step === 2 && (
+                <div role="group" aria-label={language === 'id' ? 'Langkah 2: Budget dan akomodasi' : 'Step 2: Budget and accommodation'}>
+                  <fieldset className="mb-4">
+                    <legend className="text-sm text-gray-700 font-medium mb-2">{t('planner', 'budget')}</legend>
+                    <div className="space-y-2">
+                      {[
+                        { value: 'low', label: t('planner', 'budgetLow') },
+                        { value: 'medium', label: t('planner', 'budgetMedium') },
+                        { value: 'high', label: t('planner', 'budgetHigh') },
+                      ].map(opt => (
+                        <label key={opt.value} className={`flex items-center gap-2 p-2.5 min-h-11 rounded border cursor-pointer text-sm transition-all ${plannerData.budget === opt.value ? 'border-maroon bg-maroon/5' : 'border-cream-200 hover:border-maroon/50'}`}>
+                          <input type="radio" name="budget" value={opt.value} checked={plannerData.budget === opt.value} onChange={() => updatePlannerData({ budget: opt.value })} className="text-maroon w-4 h-4" />
+                          <span className="text-charcoal text-xs">{opt.label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  {/* Accommodation */}
+                  <div className="mb-4">
+                    <label htmlFor="planner-accommodation" className="text-sm text-gray-700 font-medium block mb-2">{t('planner', 'accommodation')}</label>
+                    <select id="planner-accommodation" value={plannerData.accommodation} onChange={e => updatePlannerData({ accommodation: e.target.value })} className="input-field py-2 text-sm">
+                      <option value="hotel">{language === 'id' ? 'Hotel' : 'Hotel'}</option>
+                      <option value="homestay">{language === 'id' ? 'Homestay' : 'Homestay'}</option>
+                      <option value="resort">{language === 'id' ? 'Resort' : 'Resort'}</option>
+                      <option value="own">{language === 'id' ? 'Atur Sendiri' : 'Self-arranged'}</option>
+                    </select>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button onClick={() => setStep(1)} className="btn-ghost min-h-11 flex-1 justify-center">
+                      {language === 'id' ? '? Kembali' : '? Back'}
+                    </button>
+                    <button onClick={() => setStep(3)} className="btn-primary min-h-11 flex-1 justify-center">
+                      {language === 'id' ? 'Selanjutnya: Minat' : 'Next: Interests'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3 — Interests & generate */}
+              {step === 3 && (
+                <div role="group" aria-label={language === 'id' ? 'Langkah 3: Minat dan buat itinerary' : 'Step 3: Interests and generate'}>
+                  <div className="mb-4">
+                    <p id="planner-interests-label" className="text-sm text-gray-700 font-medium mb-2">{t('planner', 'interests')}</p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="planner-interests-label">
+                      {Object.entries(categoryMap).map(([key, cat]) => {
+                        const isSelected = plannerData.interests.includes(key);
+                        return (
+                          <button key={key}
+                            onClick={() => updatePlannerData({ interests: isSelected ? plannerData.interests.filter((i: string) => i !== key) : [...plannerData.interests, key] })}
+                            aria-pressed={isSelected}
+                            className={`flex items-center gap-1.5 px-3 min-h-11 rounded-full border text-xs font-medium transition-all ${isSelected ? 'bg-maroon border-maroon text-white' : 'border-cream-300 text-charcoal hover:border-maroon'}`}>
+                            {cat.icon} {cat[language as 'id' | 'en'] || cat.id}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 mb-4">
+                    <button onClick={() => setStep(2)} className="btn-ghost min-h-11 flex-1 justify-center">
+                      {language === 'id' ? '? Kembali' : '? Back'}
+                    </button>
+                  </div>
+
+                  <button onClick={generateItinerary} disabled={generating}
+                    className="btn-primary w-full justify-center py-3.5 min-h-11 disabled:opacity-60 disabled:cursor-not-allowed">
+                    {generating ? <><Loader size={16} className="animate-spin" /> {t('planner', 'generatingItinerary')}</> : <><Calendar size={16} /> {t('planner', 'generateItinerary')}</>}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

@@ -5,6 +5,7 @@ import { BookingProvider } from './context/BookingContext';
 import { AppProvider } from './context/AppContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import BottomNav from './components/layout/BottomNav';
 import FloatingChatBot from './components/ai/FloatingChatBot';
 import ErrorBoundary from './components/ErrorBoundary';
 
@@ -86,6 +87,7 @@ function App() {
                 </ErrorBoundary>
               </main>
               <Footer />
+              <BottomNav />
               <FloatingChatBot />
             </div>
           </Router>

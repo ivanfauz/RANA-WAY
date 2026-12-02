@@ -90,8 +90,8 @@ const Hero = () => {
       ))}
 
       {/* Pucuk rebung ornament top */}
-      <PucukRebung className="top-0 left-0 w-48 h-32 opacity-30" color="#D4AF37" opacity={0.25} />
-      <PucukRebung className="top-0 right-0 w-48 h-32 opacity-30 scale-x-[-1]" color="#D4AF37" opacity={0.25} />
+      <PucukRebung className="top-0 left-0 w-48 h-32 opacity-30 [mask-image:linear-gradient(to_right,black_60%,transparent)]" color="#D4AF37" opacity={0.25} />
+      <PucukRebung className="top-0 right-0 w-48 h-32 opacity-30 scale-x-[-1] [mask-image:linear-gradient(to_left,black_60%,transparent)]" color="#D4AF37" opacity={0.25} />
 
       {/* Slide location indicator - right side */}
       <div className="absolute top-1/3 right-8 lg:right-12 text-right hidden lg:block z-10">
@@ -109,7 +109,7 @@ const Hero = () => {
               aria-selected={i === currentSlide}
               aria-label={`${language === 'id' ? 'Slide' : 'Slide'} ${i + 1} ${language === 'id' ? 'dari' : 'of'} ${slides.length}`}
               className="p-2.5 flex items-center justify-center">
-              <span className={`block transition-all duration-300 rounded-full ${i === currentSlide ? 'w-6 h-2.5 bg-gold' : 'w-2.5 h-2.5 bg-white/70'}`} />
+              <span className={`block transition-all duration-300 rounded-full ${i === currentSlide ? 'w-6 h-3 bg-gold' : 'w-3 h-3 bg-white/70'}`} />
             </button>
           ))}
         </div>
@@ -286,7 +286,7 @@ const SmartMapSection = ({ t }) => (
           title={t('home', 'smartMapTitle')}
           subtitle={t('home', 'smartMapSubtitle')}
         />
-        <Link to="/explore" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
+        <Link to="/explore" className="hidden sm:inline-flex items-center gap-1 min-h-11 text-maroon text-sm font-medium hover:underline mb-10">
           {t('home', 'exploreMap')} <ChevronRight size={14} />
         </Link>
       </div>
@@ -306,7 +306,7 @@ const WeatherPreview = ({ t, language }) => {
             title={t('home', 'weatherTitle')}
             subtitle={t('home', 'weatherSubtitle')}
           />
-          <Link to="/weather" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
+          <Link to="/weather" className="hidden sm:inline-flex items-center gap-1 min-h-11 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>
@@ -404,7 +404,7 @@ const EventsPreview = ({ t, language }) => {
             title={t('home', 'eventsTitle')}
             subtitle={t('home', 'eventsSubtitle')}
           />
-          <Link to="/events" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
+          <Link to="/events" className="hidden sm:inline-flex items-center gap-1 min-h-11 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>
@@ -460,7 +460,7 @@ const RecommendedSection = ({ t }) => {
             title={t('home', 'recommendedTitle')}
             subtitle={t('home', 'recommendedSubtitle')}
           />
-          <Link to="/destinations" className="hidden sm:flex items-center gap-1 text-maroon text-sm font-medium hover:underline mb-10">
+          <Link to="/destinations" className="hidden sm:inline-flex items-center gap-1 min-h-11 text-maroon text-sm font-medium hover:underline mb-10">
             {t('home', 'viewAll')} <ChevronRight size={14} />
           </Link>
         </div>

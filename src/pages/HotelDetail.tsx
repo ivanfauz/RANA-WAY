@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, ArrowLeft, ChevronRight, Check, Calendar, Users, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -11,10 +11,6 @@ import { formatPrice, formatRating, calculateNights, calculateTotalHotelPrice, g
 const HotelDetail = () => {
   const { id } = useParams();
   const { language, t } = useLanguage();
-  useSEO({
-    title: 'Hotel Detail',
-    description: language === 'id' ? 'Detail lengkap di RANA WAY � Sumatera Barat.' : 'Full details on RANA WAY � West Sumatra.',
-  });
   const { bookingState, startHotelBooking, updateBooking, confirmBooking, cancelBooking, goToReview, goBackToSelecting } = useBooking();
   const { addReview, getReviewsForItem, getAverageRating, getTotalReviewCount } = useApp();
   const navigate = useNavigate();
@@ -33,11 +29,51 @@ const HotelDetail = () => {
   const [reviewText, setReviewText] = useState('');
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
+  useSEO({
+    title: hotel?.name ?? 'Hotel Detail',
+    description:
+      language === 'id'
+        ? (hotel ? `${hotel.name}, ${hotel.region} � ${hotel.description.id}` : 'Detail hotel di Sumatera Barat di RANA WAY.')
+        : (hotel ? `${hotel.name}, ${hotel.region} � ${hotel.description.en}` : 'West Sumatra hotel details on RANA WAY.'),
+  });
+
+  // JSON-LD structured data (Hotel) for rich results
+  const jsonLd = hotel ? {
+    '@context': 'https://schema.org',
+    '@type': 'Hotel',
+    name: hotel.name,
+    description: hotel.description[language],
+    image: hotel.image,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: hotel.region,
+      addressCountry: 'ID',
+    },
+    ...(hotel.stars ? { starRating: { '@type': 'Rating', ratingValue: hotel.stars } } : {}),
+    ...(hotel.rating ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: hotel.rating,
+        reviewCount: hotel.reviewCount ?? 1,
+        bestRating: 5,
+      },
+    } : {}),
+  } : null;
+
+  useEffect(() => {
+    if (!jsonLd) return;
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(el);
+    return () => { el.remove(); };
+  }, [jsonLd]);
+
   if (!hotel) {
     return (
       <div className="pt-16 min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl mb-4">🏨</div>
+          <div className="text-5xl mb-4">🝨</div>
           <h2 className="text-xl font-bold mb-2">{language === 'id' ? 'Hotel tidak ditemukan' : 'Hotel not found'}</h2>
           <Link to="/hotels" className="btn-primary mt-4">{language === 'id' ? 'Kembali ke Hotel' : 'Back to Hotels'}</Link>
         </div>
@@ -154,7 +190,7 @@ const HotelDetail = () => {
           <h2 className="text-xl font-bold text-charcoal mb-6">{t('booking', 'bookingSummary')}</h2>
           <div className="bg-cream rounded-xl p-5 space-y-3 mb-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center text-2xl">🏨</div>
+              <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center text-2xl">🝨</div>
               <div>
                 <div className="font-bold">{hotel.name}</div>
                 <div className="text-xs text-gray-700 flex items-center gap-1"><MapPin size={10} />{hotel.region}</div>
@@ -215,7 +251,7 @@ const HotelDetail = () => {
             <div>
               <div className="flex flex-wrap gap-2 mb-3">
                 {hotel.muslimFriendly && <span className="badge bg-green-500/20 text-green-300 text-xs">🕌 Muslim-Friendly</span>}
-                {hotel.familyFriendly && <span className="badge bg-blue-500/20 text-blue-300 text-xs">👨‍👩‍👧 Family-Friendly</span>}
+                {hotel.familyFriendly && <span className="badge bg-blue-500/20 text-blue-300 text-xs">👨”👩”👧 Family-Friendly</span>}
                 <span className="badge bg-gold/20 text-gold text-xs">{hotel.stars}★ {language === 'id' ? 'Bintang' : 'Stars'}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">{hotel.name}</h1>
@@ -248,7 +284,7 @@ const HotelDetail = () => {
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300">
                   <div className="text-center">
-                    <div className="text-6xl mb-3">🏨</div>
+                    <div className="text-6xl mb-3">🝨</div>
                     <div className="text-charcoal font-medium">{hotel.name}</div>
                   </div>
                 </div>

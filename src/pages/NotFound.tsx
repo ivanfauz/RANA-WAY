@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, Home, Search, MapPin, Building2, Calendar } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -6,6 +6,7 @@ import useSEO from '../hooks/useSEO';
 
 const NotFound: React.FC = () => {
   const { language } = useLanguage();
+  // Soft 404 → tell crawlers not to index this page (WCAG/SEO best practice)
   useSEO({
     title: language === 'id' ? 'Halaman Tidak Ditemukan' : 'Page Not Found',
     description:
@@ -13,6 +14,19 @@ const NotFound: React.FC = () => {
         ? 'Halaman yang kamu cari tidak ditemukan. Jelajahi destinasi, hotel, dan kuliner halal Sumatera Barat di RANA WAY.'
         : 'The page you are looking for was not found. Explore destinations, hotels, and halal cuisine in West Sumatra on RANA WAY.',
   });
+
+  useEffect(() => {
+    // robots noindex for unknown routes (soft 404)
+    let el = document.head.querySelector<HTMLMetaElement>('meta[name="robots"][data-nf]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute('name', 'robots');
+      el.setAttribute('data-nf', '1');
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', 'noindex, follow');
+    return () => { el?.remove(); };
+  }, []);
 
   const popularLinks = [
     { to: '/destinations', label: language === 'id' ? 'Destinasi' : 'Destinations', icon: <MapPin size={16} /> },
