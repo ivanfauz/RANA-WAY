@@ -281,9 +281,9 @@ const SmartMap = ({ compact = false }) => {
                   <h3 className="font-bold text-charcoal text-lg mt-0.5 leading-tight">{selected.name}</h3>
                 </div>
                 <button onClick={() => setSelectedRegion(null)}
-                  className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-charcoal hover:bg-cream rounded-full transition-all text-base leading-none">&times;</button>
+                  className="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-charcoal hover:bg-cream rounded-full transition-all text-base leading-none">&times;</button>
               </div>
-              <p className="text-sm text-gray-500 leading-relaxed mb-4">{selected.description[language]}</p>
+              <p className="text-sm text-gray-700 leading-relaxed mb-4">{selected.description[language]}</p>
 
               {/* Categories */}
               <div className="flex flex-wrap gap-1.5 mb-4">
@@ -308,7 +308,7 @@ const SmartMap = ({ compact = false }) => {
               {/* Highlights */}
               {selected.highlights && selected.highlights.length > 0 && (
                 <div className="mb-4">
-                  <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Highlights</div>
+                  <div className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">Highlights</div>
                   <div className="flex flex-wrap gap-1">
                     {selected.highlights.slice(0, 4).map((h: string) => (
                       <span key={h} className="text-xs bg-cream px-2 py-0.5 rounded border border-cream-300 text-charcoal">{h}</span>
@@ -325,7 +325,7 @@ const SmartMap = ({ compact = false }) => {
             {/* Destinations preview */}
             {regionDests.length > 0 && (
               <div className="bg-white rounded-xl border border-cream-200 p-4 shadow-sm">
-                <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                <div className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-3">
                   {language === 'id' ? 'Destinasi' : 'Destinations'}
                 </div>
                 <div className="space-y-2">
@@ -334,7 +334,7 @@ const SmartMap = ({ compact = false }) => {
                       onClick={() => navigate(`/destinations/${dest.id}`)}>
                       <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-cream-200">
                         {dest.image
-                          ? <img src={dest.image} alt={dest.name} className="w-full h-full object-cover" />
+                          ? <img src={dest.image} alt={dest.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                           : <div className="w-full h-full flex items-center justify-center text-lg">
                               {dest.category === 'nature' ? '🌿' : dest.category === 'culture' ? '🏛️' : '📍'}
                             </div>
@@ -342,7 +342,7 @@ const SmartMap = ({ compact = false }) => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-medium text-charcoal group-hover:text-maroon transition-colors line-clamp-1">{dest.name}</div>
-                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                        <div className="flex items-center gap-1 text-xs text-gray-600">
                           <span className="text-gold">★</span>
                           <span>{dest.rating}</span>
                         </div>
@@ -361,7 +361,7 @@ const SmartMap = ({ compact = false }) => {
             <h3 className="font-bold text-charcoal mb-2">
               {language === 'id' ? 'Smart Map Sumatera Barat' : 'West Sumatra Smart Map'}
             </h3>
-            <p className="text-sm text-gray-500 mb-5 leading-relaxed">
+            <p className="text-sm text-gray-700 mb-5 leading-relaxed">
               {language === 'id'
                 ? 'Klik titik merah pada peta untuk melihat informasi wilayah, destinasi, dan kategori wisata.'
                 : 'Click a red dot on the map to see region info, destinations, and tourism categories.'}
@@ -374,7 +374,7 @@ const SmartMap = ({ compact = false }) => {
               ].map(s => (
                 <div key={s.label} className="bg-cream rounded-lg p-2.5 text-center border border-cream-200">
                   <div className="font-bold text-maroon text-lg leading-none">{s.value}</div>
-                  <div className="text-gray-500 text-xs mt-1">{s.label}</div>
+                  <div className="text-gray-700 text-xs mt-1">{s.label}</div>
                 </div>
               ))}
             </div>
