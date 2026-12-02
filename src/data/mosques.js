@@ -1,4 +1,4 @@
-﻿import imgMasjidRayaSumbar from '../assets/gambar/Kota Padang/Masjid/Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi.png';
+import imgMasjidRayaSumbar from '../assets/gambar/Kota Padang/Masjid/Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi.png';
 import imgMasjidAgungNurulImanPadang from '../assets/gambar/Kota Padang/Masjid/Masjid Agung Nurul Iman.jpg';
 import imgMasjidRayaBukittinggi from '../assets/gambar/Kota Bukittinggi/Masjid/Masjid Raya Bukittinggi (1).jpg';
 import imgMasjidAsasiPadangPanjang from '../assets/gambar/Kota Padang panjang/Masjid/Masjid Asasi.jpg';
@@ -16,8 +16,8 @@ export const mosques = [
     region: 'Kota Padang',
     regionId: 'kota-padang',
     description: {
-      id: 'Masjid kebanggaan Sumatera Barat dengan arsitektur khas Minangkabau yang megah. Atap bergonjong tanpa kubah bulat â€” karya arsitektur modern yang terinspirasi budaya lokal.',
-      en: 'West Sumatra\'s pride mosque with magnificent Minangkabau architecture. Pointed roofs without round domes â€” modern architecture inspired by local culture.'
+      id: 'Masjid kebanggaan Sumatera Barat dengan arsitektur khas Minangkabau yang megah. Atap bergonjong tanpa kubah bulat — karya arsitektur modern yang terinspirasi budaya lokal.',
+      en: 'West Sumatra\'s pride mosque with magnificent Minangkabau architecture. Pointed roofs without round domes — modern architecture inspired by local culture.'
     },
     image: imgMasjidRayaSumbar,
     address: 'Jl. Khatib Sulaiman, Padang',
