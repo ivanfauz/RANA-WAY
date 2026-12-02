@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { regions } from '../data/regions';
 
 const Qibla = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Arah Kiblat',
+    description: language === 'id' ? 'Arah kiblat akurat dari wilayah Sumatera Barat dengan panduan penggunaan langkah demi langkah.' : 'Accurate qibla direction from West Sumatra regions with step-by-step usage guide.',
+  });
+
   const [selectedRegion, setSelectedRegion] = useState('kota-padang');
 
   // Qibla directions (approximate degrees from North) for each region
@@ -59,9 +65,9 @@ const Qibla = () => {
               {/* Cardinal directions */}
               {[
                 { label: 'N', style: 'top-2 left-1/2 -translate-x-1/2', color: 'text-red-500' },
-                { label: 'S', style: 'bottom-2 left-1/2 -translate-x-1/2', color: 'text-gray-500' },
-                { label: 'E', style: 'right-2 top-1/2 -translate-y-1/2', color: 'text-gray-500' },
-                { label: 'W', style: 'left-2 top-1/2 -translate-y-1/2', color: 'text-gray-500' },
+                { label: 'S', style: 'bottom-2 left-1/2 -translate-x-1/2', color: 'text-gray-700' },
+                { label: 'E', style: 'right-2 top-1/2 -translate-y-1/2', color: 'text-gray-700' },
+                { label: 'W', style: 'left-2 top-1/2 -translate-y-1/2', color: 'text-gray-700' },
               ].map(dir => (
                 <span key={dir.label} className={`absolute text-xs font-bold ${dir.style} ${dir.color}`}>{dir.label}</span>
               ))}
@@ -70,7 +76,7 @@ const Qibla = () => {
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-1 h-28 relative -mt-8">
                   <div className="w-1 h-14 bg-red-500 rounded-t-full" />
-                  <div className="w-1 h-14 bg-gray-400 rounded-b-full" />
+                  <div className="w-1 h-14 bg-gray-700 rounded-b-full" />
                 </div>
               </div>
 
@@ -102,7 +108,7 @@ const Qibla = () => {
           <div className="space-y-3">
             <div className="text-4xl font-bold text-charcoal">{direction}°</div>
             <div className="text-lg font-semibold text-maroon">{language === 'id' ? 'dari Utara (searah jarum jam)' : 'from North (clockwise)'}</div>
-            <div className="text-gray-500">{regionName}</div>
+            <div className="text-gray-700">{regionName}</div>
 
             <div className="bg-gold/10 border border-gold/30 rounded-xl p-4 mt-4">
               <div className="font-semibold text-charcoal mb-1">
@@ -115,7 +121,7 @@ const Qibla = () => {
               </ol>
             </div>
 
-            <div className="text-xs text-gray-400 mt-4 bg-cream rounded-lg p-3">
+            <div className="text-sm text-gray-600 mt-4 bg-cream rounded-lg p-3">
               {t('muslim', 'qiblaNote')}
             </div>
           </div>
@@ -126,7 +132,7 @@ const Qibla = () => {
           <div className="text-2xl mb-2">🕋</div>
           <div className="font-bold text-charcoal">{language === 'id' ? 'Jarak ke Mekkah' : 'Distance to Mecca'}</div>
           <div className="text-3xl font-bold text-maroon mt-1">~7,800 km</div>
-          <div className="text-xs text-gray-500 mt-1">{language === 'id' ? 'dari Sumatera Barat' : 'from West Sumatra'}</div>
+          <div className="text-xs text-gray-700 mt-1">{language === 'id' ? 'dari Sumatera Barat' : 'from West Sumatra'}</div>
         </div>
       </div>
     </div>
