@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const translations = {
   id: {
@@ -173,7 +173,7 @@ const translations = {
       maghrib: 'Maghrib',
       isha: 'Isya',
       selectRegion: 'Pilih Wilayah',
-      qiblaNote: 'Simulasi arah kiblat untuk prototype',
+      qiblaNote: 'Arah kiblat dihitung berdasarkan koordinat wilayah. Gunakan arah utara sebagai acuan.',
       facilities: 'Fasilitas',
       capacity: 'Kapasitas',
       distance: 'Jarak',
@@ -510,7 +510,7 @@ const translations = {
       maghrib: 'Maghrib',
       isha: 'Isha',
       selectRegion: 'Select Region',
-      qiblaNote: 'Simulated Qibla direction for prototype',
+      qiblaNote: 'Qibla direction is calculated from regional coordinates. Use true north as your reference.',
       facilities: 'Facilities',
       capacity: 'Capacity',
       distance: 'Distance',
@@ -678,8 +678,35 @@ const translations = {
 
 const LanguageContext = createContext(null);
 
+const LANGUAGE_STORAGE_KEY = 'ranaWayLanguage';
+
+const readStoredLanguage = () => {
+  try {
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return stored === 'en' || stored === 'id' ? stored : 'id';
+  } catch {
+    return 'id';
+  }
+};
+
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('id');
+  const [language, setLanguage] = useState(readStoredLanguage);
+
+  // Persist choice + keep <html lang> and <title> in sync (WCAG 3.1.1)
+  useEffect(() => {
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      /* storage unavailable */
+    }
+    document.documentElement.lang = language;
+    const baseTitle = language === 'id'
+      ? 'RANA WAY — Cara Kamu Jelajahi Sumatera Barat'
+      : 'RANA WAY — Your Way to Explore West Sumatra';
+    if (document.title === '' || document.title.startsWith('RANA WAY')) {
+      document.title = baseTitle;
+    }
+  }, [language]);
 
   const toggleLanguage = () => {
     setLanguage(prev => prev === 'id' ? 'en' : 'id');
