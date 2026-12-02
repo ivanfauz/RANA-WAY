@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MapPin, Star, Filter, Search, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useApp } from '../context/AppContext';
 import { destinations } from '../data/destinations';
 import { regions } from '../data/regions';
@@ -10,6 +11,11 @@ import { formatRating, getCategoryColors, getCategoryIcon } from '../utils/helpe
 
 const Explore = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Jelajahi',
+    description: language === 'id' ? 'Jelajahi destinasi, kuliner, hotel, dan paket trip Sumatera Barat berdasarkan minat dan wilayah.' : 'Explore destinations, cuisine, hotels, and trip packages in West Sumatra by interest and region.',
+  });
+
   const { selectedCategories, toggleCategory, clearFilters } = useApp();
   const [searchParams] = useSearchParams();
   const [selectedRegion, setSelectedRegion] = useState(searchParams.get('region') || null);
@@ -71,24 +77,24 @@ const Explore = () => {
             })}
             {selectedCategories.length > 0 && (
               <button onClick={clearFilters}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 text-gray-500 text-sm hover:border-red-300 hover:text-red-500 transition-colors">
+                className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 text-gray-700 text-sm hover:border-red-300 hover:text-red-500 transition-colors">
                 <X size={14} /> {t('common', 'cancel')}
               </button>
             )}
           </div>
           {selectedCategories.length > 0 && (
-            <p className="text-sm text-gray-500 mt-3">{t('explore', 'selectCategoriesHint')}</p>
+            <p className="text-sm text-gray-700 mt-3">{t('explore', 'selectCategoriesHint')}</p>
           )}
         </div>
 
         {/* Search Bar */}
         <div className="relative mb-8">
-          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" />
           <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
             placeholder={t('nav', 'search')}
             className="input-field pl-12 py-3 text-base" />
           {searchQuery && (
-            <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+            <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 hover:text-gray-600">
               <X size={16} />
             </button>
           )}
@@ -113,7 +119,7 @@ const Explore = () => {
               {selectedCategories.length > 0 ? t('explore', 'recommendedAreas') : t('explore', 'allRegions')}
             </h2>
             {recommendedRegions.length === 0 ? (
-              <div className="text-center py-16 text-gray-500">
+              <div className="text-center py-16 text-gray-700">
                 <div className="text-5xl mb-4">🗺️</div>
                 <p>{t('common', 'noResults')}</p>
               </div>
@@ -137,7 +143,7 @@ const Explore = () => {
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-gray-500 line-clamp-2 mb-4">{region.description[language]}</p>
+                        <p className="text-sm text-gray-700 line-clamp-2 mb-4">{region.description[language]}</p>
                         <div className="flex flex-wrap gap-1 mb-4">
                           {region.categories.map(cat => {
                             const colors = getCategoryColors(cat);
@@ -150,7 +156,7 @@ const Explore = () => {
                           })}
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-xs text-gray-400">{regionDests.length} {language === 'id' ? 'destinasi' : 'destinations'}</span>
+                          <span className="text-xs text-gray-600">{regionDests.length} {language === 'id' ? 'destinasi' : 'destinations'}</span>
                           <span className="text-maroon text-sm font-medium flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                             {language === 'id' ? 'Jelajahi' : 'Explore'} <ChevronRight size={14} />
                           </span>
@@ -172,7 +178,7 @@ const Explore = () => {
                 <h2 className="text-xl font-bold text-charcoal">
                   {selectedRegion ? regions.find(r => r.id === selectedRegion)?.name : (language === 'id' ? 'Semua Destinasi' : 'All Destinations')}
                 </h2>
-                <span className="text-sm text-gray-400">({filteredDestinations.length})</span>
+                <span className="text-sm text-gray-600">({filteredDestinations.length})</span>
               </div>
               {selectedRegion && (
                 <button onClick={() => setSelectedRegion(null)} className="text-sm text-maroon hover:underline flex items-center gap-1">
@@ -182,7 +188,7 @@ const Explore = () => {
             </div>
 
             {filteredDestinations.length === 0 ? (
-              <div className="text-center py-16 text-gray-500">
+              <div className="text-center py-16 text-gray-700">
                 <div className="text-5xl mb-4">🔍</div>
                 <p className="font-medium mb-2">{t('common', 'noResults')}</p>
                 <p className="text-sm">{t('common', 'tryAnotherFilter')}</p>
@@ -194,6 +200,7 @@ const Explore = () => {
                     <div className="aspect-[4/3] relative overflow-hidden bg-cream-200">
                       {dest.image ? (
                         <img src={dest.image} alt={dest.name}
+                          loading="lazy" decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300">
@@ -210,7 +217,7 @@ const Explore = () => {
                     </div>
                     <div className="p-4">
                       <h3 className="font-semibold text-charcoal group-hover:text-maroon transition-colors text-sm line-clamp-1">{dest.name}</h3>
-                      <div className="flex items-center gap-1 mt-1 text-xs text-gray-400">
+                      <div className="flex items-center gap-1 mt-1 text-xs text-gray-600">
                         <MapPin size={11} />
                         <span className="line-clamp-1">{dest.region}</span>
                       </div>
@@ -218,7 +225,7 @@ const Explore = () => {
                         <div className="flex items-center gap-1">
                           <Star size={11} className="text-gold fill-current" />
                           <span className="text-xs font-semibold">{formatRating(dest.rating)}</span>
-                          <span className="text-xs text-gray-400">({dest.reviewCount})</span>
+                          <span className="text-xs text-gray-600">({dest.reviewCount})</span>
                         </div>
                         <ChevronRight size={14} className="text-maroon group-hover:translate-x-1 transition-transform" />
                       </div>
