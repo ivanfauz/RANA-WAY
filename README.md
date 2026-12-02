@@ -79,6 +79,3 @@ src/
 
 Proyek dideploy ke [Vercel](https://vercel.com) dan otomatis ter-deploy setiap push ke branch `main`. Konfigurasi rewrite SPA dan header ada di `vercel.json`.
 
-## Lisensi
-
-Dibuat untuk keperluan demonstrasi. Data destinasi bersifat contoh; jadwal salat dihitung astronomis (±1–2 menit dari jadwal resmi Kemenag) dan sebaiknya diverifikasi untuk ibadah.
