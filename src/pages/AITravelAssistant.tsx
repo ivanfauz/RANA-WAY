@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, ArrowRight, MapPin, Star, X, Minimize2, Maximize2, MessageCircle, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { processMessage, enhanceMessageWithGroq } from '../utils/aiEngine';
+import { processMessage } from '../utils/aiEngine';
 import { formatRating } from '../utils/helpers';
 import { TravelPlan, TravelPlannerManager } from '../utils/travelPlanner';
 import ItineraryGenerator from '../utils/itineraryGenerator';
@@ -281,15 +281,7 @@ const AITravelAssistant = () => {
     }
 
     // ---- Handle Regular Chat Mode ----
-    // Use Groq enhancement if available, fallback to local processing
-    let response = processMessage(text, language as 'id' | 'en');
-    
-    try {
-      response = await enhanceMessageWithGroq(text, language as 'id' | 'en');
-    } catch (error) {
-      console.warn('Groq enhancement not available, using local response:', error);
-      // Already have local response, no need to do anything
-    }
+    const response = processMessage(text, language as 'id' | 'en');
 
     // Detect if user wants to start planner
     if (text.toLowerCase().includes('rencanakan') || 

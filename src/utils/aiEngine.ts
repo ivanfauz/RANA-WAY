@@ -377,48 +377,5 @@ export const processMessage = (
   };
 };
 
-/**
- * Enhance AI response using Groq API (async version with fallback to local logic)
- */
-export const enhanceMessageWithGroq = async (
-  message: string,
-  language: 'id' | 'en' = 'id'
-): Promise<AIResponse> => {
-  // First get the local response (always works)
-  const localResponse = processMessage(message, language);
-
-  // Try to enhance with Groq if available
-  try {
-    const { groqAIService } = await import('./groqAIService');
-    
-    if (!groqAIService.isConfigured()) {
-      console.info('Groq API not configured, using local response only.');
-      return localResponse; // Return local response if Groq not configured
-    }
-
-    console.info('Calling Groq API for message:', message);
-    const groqResponse = await groqAIService.sendMessage(message, language);
-    
-    if (groqResponse.isFromGroq && groqResponse.text) {
-      console.info('Groq response received successfully.');
-      return {
-        ...localResponse,
-        text: groqResponse.text,
-        recommendations: localResponse.recommendations
-      };
-    }
-
-    if (groqResponse.error) {
-      console.warn('Groq API call failed:', groqResponse.error);
-    }
-
-    // For destination/hotel/etc queries, keep local response (more reliable)
-    return localResponse;
-  } catch (error) {
-    console.warn('Groq enhancement failed, using local response:', error);
-    return localResponse;
-  }
-};
-
 export default processMessage;
 
