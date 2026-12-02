@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { weatherData } from '../data/weather';
 import { regions } from '../data/regions';
 
 const PrayerTimes = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Jadwal Salat',
+    description: language === 'id' ? 'Jadwal salat untuk wilayah-wilayah Sumatera Barat.' : 'Prayer times for West Sumatra regions.',
+  });
+
   const [selectedRegionId, setSelectedRegionId] = useState('kota-padang');
 
   const weather = weatherData.find(w => w.regionId === selectedRegionId) || weatherData[0];
@@ -78,7 +84,7 @@ const PrayerTimes = () => {
                   <span className="text-2xl w-8 text-center">{prayer.icon}</span>
                   <div>
                     <div className={`font-semibold ${isNext ? 'text-maroon' : 'text-charcoal'}`}>{prayer.label}</div>
-                    <div className="text-xs text-gray-400">{prayer.description[language]}</div>
+                    <div className="text-xs text-gray-600">{prayer.description[language]}</div>
                   </div>
                 </div>
                 <div className="text-right">
@@ -96,10 +102,11 @@ const PrayerTimes = () => {
           })}
         </div>
 
-        <div className="text-xs text-gray-400 text-center mt-4 bg-cream rounded-lg p-3">
+        <div className="data-notice mt-4" role="note">
+          <strong>{language === 'id' ? 'Perhatian:' : 'Note:'} </strong>
           {language === 'id'
-            ? '* Jadwal salat ini adalah perkiraan berdasarkan data dummy. Untuk kepastian, gunakan aplikasi jadwal salat resmi.'
-            : '* These prayer times are estimates based on dummy data. For accuracy, use an official prayer time application.'}
+            ? 'Jadwal salat ini adalah perkiraan. Untuk kepastian waktu ibadah, mohon verifikasi dengan jadwal resmi Kemenag atau aplikasi jadwal salat terpercaya.'
+            : 'These prayer times are estimates. For worship timing certainty, please verify with the official Kemenag schedule or a trusted prayer time application.'}
         </div>
       </div>
     </div>
