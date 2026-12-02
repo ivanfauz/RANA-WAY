@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Star, Clock, Users, ChevronRight, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import useSEO from '../hooks/useSEO';
+import useSEO from '../hooks/useSEO';
 import { trips } from '../data/trips';
 import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
@@ -64,19 +65,23 @@ const Trips = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <div className="relative">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
-              <input type="text" value={search} onChange={e => setSearch(e.target.value)}
+              <label htmlFor="trips-search" className="sr-only">{language === 'id' ? 'Cari paket trip' : 'Search trips'}</label>
+              <input id="trips-search" type="text" value={search} onChange={e => setSearch(e.target.value)}
                 placeholder={language === 'id' ? 'Cari paket trip...' : 'Search trip packages...'}
                 className="input-field pl-10 py-2.5 text-sm" />
             </div>
-            <select value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)} className="input-field py-2.5 text-sm">
+            <label htmlFor="trips-region" className="sr-only">{language === 'id' ? 'Filter wilayah' : 'Filter region'}</label>
+              <select id="trips-region" value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)} className="input-field py-2.5 text-sm">
               <option value="">{language === 'id' ? 'Semua Wilayah' : 'All Regions'}</option>
               {regions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select>
-            <select value={selectedType} onChange={e => setSelectedType(e.target.value)} className="input-field py-2.5 text-sm">
+            <label htmlFor="trips-type" className="sr-only">{language === 'id' ? 'Filter tipe trip' : 'Filter trip type'}</label>
+              <select id="trips-type" value={selectedType} onChange={e => setSelectedType(e.target.value)} className="input-field py-2.5 text-sm">
               <option value="">{language === 'id' ? 'Semua Tipe' : 'All Types'}</option>
               {types.map(tp => <option key={tp} value={tp}>{typeLabels[tp]}</option>)}
             </select>
-            <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="input-field py-2.5 text-sm">
+            <label htmlFor="trips-sort" className="sr-only">{language === 'id' ? 'Urutkan' : 'Sort by'}</label>
+              <select id="trips-sort" value={sortBy} onChange={e => setSortBy(e.target.value)} className="input-field py-2.5 text-sm">
               <option value="rating">{t('common', 'rating')}</option>
               <option value="price">{t('common', 'price')}</option>
               <option value="duration">{language === 'id' ? 'Durasi' : 'Duration'}</option>

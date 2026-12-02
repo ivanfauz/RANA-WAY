@@ -8,10 +8,9 @@ interface SmartImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   className?: string;
 }
 
-/**
- * Performance-safe image: lazy by default, async decode, aspect-ratio box
- * to prevent layout shift. Use eager only for above-the-fold hero images.
- */
+// WebP variants are generated next to originals by scripts/optimize-images.mjs
+// e.g. "Foto.jpg" → "Foto.jpg.webp". This component serves the WebP via
+// <picture> with the original as fallback.
 const SmartImage: React.FC<SmartImageProps> = ({
   src,
   alt,
@@ -21,7 +20,12 @@ const SmartImage: React.FC<SmartImageProps> = ({
   ...rest
 }) => {
   const style = ratio ? { aspectRatio: ratio.replace('/', ' / ') } : undefined;
-  return (
+
+  // Only local bundled assets get a WebP sibling; skip for data URIs / external URLs
+  const isBundled = !src.startsWith('data:') && !src.startsWith('http');
+  const webpSrc = isBundled ? `${src}.webp` : null;
+
+  const img = (
     <img
       src={src}
       alt={alt}
@@ -31,6 +35,15 @@ const SmartImage: React.FC<SmartImageProps> = ({
       className={className}
       {...rest}
     />
+  );
+
+  if (!webpSrc) return img;
+
+  return (
+    <picture>
+      <source srcSet={webpSrc} type="image/webp" />
+      {img}
+    </picture>
   );
 };
 

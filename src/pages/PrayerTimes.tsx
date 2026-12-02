@@ -52,8 +52,8 @@ const PrayerTimes = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Region selector */}
         <div className="mb-8">
-          <label className="text-sm font-semibold text-charcoal block mb-3">{t('muslim', 'selectRegion')}</label>
-          <select value={selectedRegionId} onChange={e => setSelectedRegionId(e.target.value)} className="input-field py-3">
+          <label htmlFor="prayer-region" className="text-sm font-semibold text-charcoal block mb-3">{t('muslim', 'selectRegion')}</label>
+          <select id="prayer-region" value={selectedRegionId} onChange={e => setSelectedRegionId(e.target.value)} className="input-field py-3">
             {weatherData.map(w => (
               <option key={w.regionId} value={w.regionId}>{w.region}</option>
             ))}

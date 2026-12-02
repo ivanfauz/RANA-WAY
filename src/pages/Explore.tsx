@@ -90,7 +90,8 @@ const Explore = () => {
         {/* Search Bar */}
         <div className="relative mb-8">
           <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" />
-          <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+          <label htmlFor="explore-search" className="sr-only">{t('nav', 'search')}</label>
+          <input id="explore-search" type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
             placeholder={t('nav', 'search')}
             className="input-field pl-12 py-3 text-base" />
           {searchQuery && (

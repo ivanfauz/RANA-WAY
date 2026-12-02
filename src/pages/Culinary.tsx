@@ -8,6 +8,8 @@ import { regions } from '../data/regions';
 import { formatPrice, formatRating } from '../utils/helpers';
 import { Pagination, BackToTop } from '../components/ui/Pagination';
 
+const PAGE_SIZE = 12;
+
 const Culinary = () => {
   const { t, language } = useLanguage();
   useSEO({

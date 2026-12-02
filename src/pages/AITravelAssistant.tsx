@@ -44,14 +44,14 @@ const TypingDots = () => (
 const QuickActionsBar = ({ onAction, language }: { onAction: (text: string) => void; language: string }) => {
   const actions: QuickAction[] = [
     { id: 'start-planner', icon: '✨', label: language === 'id' ? 'Mulai Planner' : 'Start Planner', intent: 'planner' },
-    { id: 'search-dest', icon: '📍', label: language === 'id' ? 'Cari Destinasi' : 'Find Destination', intent: 'destination' },
-    { id: 'search-food', icon: '🍜', label: language === 'id' ? 'Cari Kuliner' : 'Find Food', intent: 'culinary' },
-    { id: 'search-hotel', icon: '🏨', label: language === 'id' ? 'Cari Hotel' : 'Find Hotel', intent: 'hotel' },
+    { id: 'search-dest', icon: '📝', label: language === 'id' ? 'Cari Destinasi' : 'Find Destination', intent: 'destination' },
+    { id: 'search-food', icon: '🝜', label: language === 'id' ? 'Cari Kuliner' : 'Find Food', intent: 'culinary' },
+    { id: 'search-hotel', icon: '🝨', label: language === 'id' ? 'Cari Hotel' : 'Find Hotel', intent: 'hotel' },
     { id: 'search-mosque', icon: '🕌', label: language === 'id' ? 'Cari Masjid' : 'Find Mosque', intent: 'mosque' },
-    { id: 'search-culture', icon: '🏛️', label: language === 'id' ? 'Jelajahi Budaya' : 'Explore Culture', intent: 'culture' },
-    { id: 'itinerary', icon: '🗺️', label: language === 'id' ? 'Buat Itinerary' : 'Create Itinerary', intent: 'itinerary' },
+    { id: 'search-culture', icon: '🝛︝', label: language === 'id' ? 'Jelajahi Budaya' : 'Explore Culture', intent: 'culture' },
+    { id: 'itinerary', icon: '🗺︝', label: language === 'id' ? 'Buat Itinerary' : 'Create Itinerary', intent: 'itinerary' },
     { id: 'budget', icon: '💰', label: language === 'id' ? 'Hitung Budget' : 'Calculate Budget', intent: 'budget' },
-    { id: 'weather', icon: '🌤️', label: language === 'id' ? 'Info Cuaca' : 'Weather Info', intent: 'weather' },
+    { id: 'weather', icon: '🌤︝', label: language === 'id' ? 'Info Cuaca' : 'Weather Info', intent: 'weather' },
   ];
 
   const prompts: Record<string, string> = {
@@ -237,8 +237,8 @@ const AITravelAssistant = () => {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
           text: confirmationText + (language === 'id' 
-            ? '\n\n✈️ Itinerary Anda telah dihasilkan!' 
-            : '\n\n✈️ Your itinerary has been generated!'),
+            ? '\n\n✈︝ Itinerary Anda telah dihasilkan!' 
+            : '\n\n✈︝ Your itinerary has been generated!'),
           recommendations: itinerary.highlights ? itinerary.highlights.map(h => ({ name: h, id: h })) : [],
           type: 'itinerary',
           timestamp: new Date(),
@@ -331,14 +331,14 @@ const AITravelAssistant = () => {
   };
 
   const getRecommendationIcon = (item: any) => {
-    if (item.rooms) return '🏨';
-    if (item.itinerary) return '✈️';
+    if (item.rooms) return '🝨';
+    if (item.itinerary) return '✈︝';
     if (item.capacity) return '🕌';
     if (item.category === 'nature') return '🌿';
-    if (item.category === 'culture') return '🏛️';
+    if (item.category === 'culture') return '🝛︝';
     if (item.category === 'adventure') return '🧗';
-    if (item.type === 'restaurant' || item.type === 'food-stall' || item.type === 'snack' || item.type === 'beverage') return '🍛';
-    return '📍';
+    if (item.type === 'restaurant' || item.type === 'food-stall' || item.type === 'snack' || item.type === 'beverage') return '🝛';
+    return '📝';
   };
 
   const formatTime = (date: Date) =>
@@ -372,7 +372,7 @@ const AITravelAssistant = () => {
             <p className="text-cream-400 text-xs mt-0.5">
               {isLoading
                 ? (language === 'id' ? 'Sedang mengetik...' : 'Typing...')
-                : (language === 'id' ? '● Online — Siap membantu' : '● Online — Ready to help')}
+                : (language === 'id' ? '◝ Online — Siap membantu' : '◝ Online — Ready to help')}
             </p>
           </div>
           <button
@@ -395,7 +395,7 @@ const AITravelAssistant = () => {
             className="flex-shrink-0 text-xs bg-maroon/20 hover:bg-red-500 text-cream hover:text-white px-2 py-1.5 rounded-lg transition-all"
             title={language === 'id' ? 'Hapus semua data' : 'Clear all data'}
           >
-            {language === 'id' ? '🗑️ Hapus' : '🗑️ Clear'}
+            {language === 'id' ? '🗑︝ Hapus' : '🗑︝ Clear'}
           </button>
         </div>
       </div>
@@ -420,7 +420,7 @@ const AITravelAssistant = () => {
               <div className="flex items-center gap-2">
                 <Sparkles size={16} className="text-maroon" />
                 <span className="text-sm font-semibold text-maroon">
-                  {language === 'id' ? '🗺️ Mode Planner Aktif' : '🗺️ Planner Mode Active'}
+                  {language === 'id' ? '🗺︝ Mode Planner Aktif' : '🗺︝ Planner Mode Active'}
                 </span>
               </div>
               <button
@@ -594,8 +594,9 @@ const AITravelAssistant = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               placeholder={t('ai', 'typeMessage')}
+              aria-label={t('ai', 'typeMessage')}
               disabled={isLoading}
-              className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-500 disabled:opacity-50 py-1.5"
+              className="flex-1 bg-transparent outline-none text-sm text-charcoal placeholder-gray-500 disabled:opacity-50 py-1.5 min-h-11"
             />
             <button
               type="submit"

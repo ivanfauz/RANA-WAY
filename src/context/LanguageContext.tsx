@@ -681,6 +681,12 @@ const LanguageContext = createContext(null);
 const LANGUAGE_STORAGE_KEY = 'ranaWayLanguage';
 
 const readStoredLanguage = () => {
+  // 1. URL query wins (?lang=en) — shareable language links
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'id') return q;
+  } catch { /* noop */ }
+  // 2. Saved preference
   try {
     const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     return stored === 'en' || stored === 'id' ? stored : 'id';
@@ -707,6 +713,16 @@ export const LanguageProvider = ({ children }) => {
       document.title = baseTitle;
     }
   }, [language]);
+
+  // React to ?lang= changes made without reload (e.g. back/forward navigation)
+  useEffect(() => {
+    const onPopState = () => {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'id') setLanguage(q);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const toggleLanguage = () => {
     setLanguage(prev => prev === 'id' ? 'en' : 'id');

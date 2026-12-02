@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rana-way.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rana-way.vercel.app/destinations</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rana-way.vercel.app/explore</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rana-way.vercel.app/rana-ways</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rana-way.vercel.app/culinary</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rana-way.vercel.app/hotels</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rana-way.vercel.app/trips</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rana-way.vercel.app/events</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rana-way.vercel.app/mosques</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rana-way.vercel.app/prayer-times</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rana-way.vercel.app/qibla</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rana-way.vercel.app/planner</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rana-way.vercel.app/ai-assistant</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rana-way.vercel.app/weather</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rana-way.vercel.app/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rana-way.vercel.app/booking</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

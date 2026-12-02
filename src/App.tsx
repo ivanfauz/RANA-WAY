@@ -6,6 +6,7 @@ import { AppProvider } from './context/AppContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import FloatingChatBot from './components/ai/FloatingChatBot';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Route-level code splitting — each page loads on demand
 const Home = lazy(() => import('./pages/Home'));
@@ -55,7 +56,8 @@ function App() {
             <div className="min-h-screen flex flex-col bg-cream-50">
               <Navbar />
               <main id="main-content" className="flex-1">
-                <Suspense fallback={<PageLoader />}>
+                <ErrorBoundary>
+                  <Suspense fallback={<PageLoader />}>
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/explore" element={<Explore />} />
@@ -80,7 +82,8 @@ function App() {
                     <Route path="/reviews" element={<Reviews />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
-                </Suspense>
+                  </Suspense>
+                </ErrorBoundary>
               </main>
               <Footer />
               <FloatingChatBot />

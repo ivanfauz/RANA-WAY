@@ -53,11 +53,13 @@ const Mosques = () => {
         <div className="flex flex-wrap gap-3 mb-8">
           <div className="relative flex-1 min-w-48">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
-            <input type="text" value={search} onChange={e => setSearch(e.target.value)}
+            <label htmlFor="mosques-search" className="sr-only">{language === 'id' ? 'Cari masjid' : 'Search mosques'}</label>
+              <input id="mosques-search" type="text" value={search} onChange={e => setSearch(e.target.value)}
               placeholder={language === 'id' ? 'Cari masjid...' : 'Search mosques...'}
               className="input-field pl-10 py-2.5 text-sm" />
           </div>
-          <select value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)} className="input-field py-2.5 text-sm min-w-40">
+          <label htmlFor="mosques-region" className="sr-only">{language === 'id' ? 'Filter wilayah' : 'Filter region'}</label>
+            <select id="mosques-region" value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)} className="input-field py-2.5 text-sm min-w-40">
             <option value="">{language === 'id' ? 'Semua Wilayah' : 'All Regions'}</option>
             {regions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
