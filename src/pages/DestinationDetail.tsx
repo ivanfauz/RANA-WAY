@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, Clock, ArrowLeft, Calendar, ChevronRight, Compass } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useApp } from '../context/AppContext';
 import { getDestinationById, destinations } from '../data/destinations';
 import { formatRating, getCategoryColors, getCategoryIcon } from '../utils/helpers';
@@ -27,6 +28,10 @@ const StarRating = ({ value, onChange = null, size = 'md' }: { value: any; onCha
 const DestinationDetail = () => {
   const { id } = useParams();
   const { language, t } = useLanguage();
+  useSEO({
+    title: 'Destination Detail',
+    description: language === 'id' ? 'Detail lengkap di RANA WAY — Sumatera Barat.' : 'Full details on RANA WAY — West Sumatra.',
+  });
   const { addReview, getReviewsForItem, getAverageRating, getTotalReviewCount } = useApp();
   const navigate = useNavigate();
 
@@ -69,7 +74,7 @@ const DestinationDetail = () => {
     <div className="pt-16">
       {/* Back button + breadcrumb */}
       <div className="bg-cream border-b border-cream-200 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-700">
           <button onClick={() => navigate(-1)} className="flex items-center gap-1 hover:text-maroon transition-colors">
             <ArrowLeft size={14} /> {t('common', 'back')}
           </button>
@@ -110,7 +115,7 @@ const DestinationDetail = () => {
             {/* Image */}
             <div className="aspect-video rounded-xl overflow-hidden border border-cream-300 bg-cream-200">
               {destination.image ? (
-                <img src={destination.image} alt={destination.name} className="w-full h-full object-cover" />
+                <img src={destination.image} alt={destination.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300">
                   <div className="text-center p-8">
@@ -163,7 +168,7 @@ const DestinationDetail = () => {
                 <div className="text-center">
                   <div className="text-4xl font-bold text-charcoal">{formatRating(avgRating)}</div>
                   <StarRating value={Math.round(parseFloat(String(avgRating)))} size="sm" />
-                  <div className="text-xs text-gray-500 mt-1">{totalReviews} {language === 'id' ? 'ulasan' : 'reviews'}</div>
+                  <div className="text-xs text-gray-700 mt-1">{totalReviews} {language === 'id' ? 'ulasan' : 'reviews'}</div>
                 </div>
               </div>
 
@@ -199,14 +204,14 @@ const DestinationDetail = () => {
                         <StarRating value={review.rating} size="sm" />
                       </div>
                       {review.text && <p className="text-gray-600 text-sm">{review.text}</p>}
-                      <p className="text-gray-400 text-xs mt-2">{new Date(review.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US')}</p>
+                      <p className="text-gray-600 text-xs mt-2">{new Date(review.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US')}</p>
                     </div>
                   ))}
                 </div>
               )}
 
               {userReviews.length === 0 && (
-                <p className="text-gray-400 text-sm text-center py-4">{t('review', 'noReviews')}</p>
+                <p className="text-gray-600 text-sm text-center py-4">{t('review', 'noReviews')}</p>
               )}
             </div>
           </div>
@@ -221,7 +226,7 @@ const DestinationDetail = () => {
                   <div className="flex items-start gap-3">
                     <Calendar size={15} className="text-maroon mt-0.5 flex-shrink-0" />
                     <div>
-                      <div className="text-gray-500 text-xs">{language === 'id' ? 'Waktu Terbaik' : 'Best Time'}</div>
+                      <div className="text-gray-700 text-xs">{language === 'id' ? 'Waktu Terbaik' : 'Best Time'}</div>
                       <div className="text-charcoal font-medium">{destination.bestTime[language]}</div>
                     </div>
                   </div>
@@ -230,7 +235,7 @@ const DestinationDetail = () => {
                   <div className="flex items-start gap-3">
                     <Clock size={15} className="text-maroon mt-0.5 flex-shrink-0" />
                     <div>
-                      <div className="text-gray-500 text-xs">{language === 'id' ? 'Estimasi Durasi' : 'Estimated Duration'}</div>
+                      <div className="text-gray-700 text-xs">{language === 'id' ? 'Estimasi Durasi' : 'Estimated Duration'}</div>
                       <div className="text-charcoal font-medium">{destination.duration[language]}</div>
                     </div>
                   </div>
@@ -239,7 +244,7 @@ const DestinationDetail = () => {
                   <div className="flex items-start gap-3">
                     <span className="text-maroon text-base flex-shrink-0 mt-0.5">ðŸ’°</span>
                     <div>
-                      <div className="text-gray-500 text-xs">{language === 'id' ? 'Harga Tiket' : 'Entry Fee'}</div>
+                      <div className="text-gray-700 text-xs">{language === 'id' ? 'Harga Tiket' : 'Entry Fee'}</div>
                       <div className="text-charcoal font-medium">{destination.price[language]}</div>
                     </div>
                   </div>
@@ -247,7 +252,7 @@ const DestinationDetail = () => {
                 <div className="flex items-start gap-3">
                   <MapPin size={15} className="text-maroon mt-0.5 flex-shrink-0" />
                   <div>
-                    <div className="text-gray-500 text-xs">{language === 'id' ? 'Wilayah' : 'Region'}</div>
+                    <div className="text-gray-700 text-xs">{language === 'id' ? 'Wilayah' : 'Region'}</div>
                     <div className="text-charcoal font-medium">{destination.region}</div>
                   </div>
                 </div>
@@ -278,7 +283,7 @@ const DestinationDetail = () => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-medium text-charcoal group-hover:text-maroon transition-colors line-clamp-1">{rel.name}</div>
-                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                        <div className="flex items-center gap-1 text-xs text-gray-600">
                           <Star size={10} className="text-gold fill-current" />
                           {formatRating(rel.rating)}
                         </div>
