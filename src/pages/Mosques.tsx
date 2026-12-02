@@ -2,11 +2,17 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Search, X, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { mosques } from '../data/mosques';
 import { regions } from '../data/regions';
 
 const Mosques = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Masjid',
+    description: language === 'id' ? 'Masjid bersejarah dan megah di Sumatera Barat untuk ibadah selama perjalananmu.' : 'Historic and grand mosques in West Sumatra for worship during your journey.',
+  });
+
   const [search, setSearch] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
 
@@ -46,7 +52,7 @@ const Mosques = () => {
         {/* Filters */}
         <div className="flex flex-wrap gap-3 mb-8">
           <div className="relative flex-1 min-w-48">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
             <input type="text" value={search} onChange={e => setSearch(e.target.value)}
               placeholder={language === 'id' ? 'Cari masjid...' : 'Search mosques...'}
               className="input-field pl-10 py-2.5 text-sm" />
@@ -62,12 +68,12 @@ const Mosques = () => {
           )}
         </div>
 
-        <p className="text-sm text-gray-500 mb-6">{filtered.length} {language === 'id' ? 'masjid ditemukan' : 'mosques found'}</p>
+        <p className="text-sm text-gray-700 mb-6">{filtered.length} {language === 'id' ? 'masjid ditemukan' : 'mosques found'}</p>
 
         {filtered.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">🕌</div>
-            <p className="text-gray-500">{t('common', 'noResults')}</p>
+            <p className="text-gray-700">{t('common', 'noResults')}</p>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -77,13 +83,13 @@ const Mosques = () => {
                   <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🕌</div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-charcoal line-clamp-2">{mosque.name}</h3>
-                    <div className="flex items-center gap-1 text-xs text-gray-400 mt-0.5">
+                    <div className="flex items-center gap-1 text-xs text-gray-600 mt-0.5">
                       <MapPin size={11} /><span className="line-clamp-1">{mosque.region}</span>
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-gray-500 mb-4 line-clamp-2">{mosque.description[language]}</p>
+                <p className="text-xs text-gray-700 mb-4 line-clamp-2">{mosque.description[language]}</p>
 
                 <div className="space-y-2 mb-4">
                   {mosque.address && (
