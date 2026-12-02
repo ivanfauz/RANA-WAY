@@ -2,11 +2,17 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Droplets, Wind, Eye, Thermometer, AlertTriangle, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { weatherData, getWeatherByRegion, getWeatherConditionIcon } from '../data/weather';
 import { regions } from '../data/regions';
 
 const Weather = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Info Cuaca',
+    description: language === 'id' ? 'Prakiraan cuaca wilayah wisata Sumatera Barat dan rekomendasi aktivitas alternatif saat hujan.' : 'Weather forecast for West Sumatra tourist regions with alternative activity suggestions.',
+  });
+
   const [selectedRegionId, setSelectedRegionId] = useState('kota-bukittinggi');
   const [showAlternatives, setShowAlternatives] = useState(false);
 
@@ -97,10 +103,10 @@ const Weather = () => {
               <div className="bg-white rounded-2xl border border-cream-200 p-8">
                 <div className="flex items-start justify-between">
                   <div>
-                    <div className="text-sm font-medium text-gray-500 mb-1">{t('weather', 'currentWeather')}</div>
+                    <div className="text-sm font-medium text-gray-700 mb-1">{t('weather', 'currentWeather')}</div>
                     <div className="text-6xl font-bold text-charcoal">{weather.temperature}°C</div>
                     <div className="text-lg text-gray-600 mt-1">{weather.conditionLabel[language]}</div>
-                    <div className="text-sm text-gray-500 mt-0.5">{language === 'id' ? 'Terasa' : 'Feels like'} {weather.feelsLike}°C</div>
+                    <div className="text-sm text-gray-700 mt-0.5">{language === 'id' ? 'Terasa' : 'Feels like'} {weather.feelsLike}°C</div>
                     <div className="font-semibold text-charcoal mt-2">{weather.region}</div>
                   </div>
                   <div className="text-8xl">{getWeatherConditionIcon(weather.condition)}</div>
@@ -111,12 +117,12 @@ const Weather = () => {
                     { icon: <Droplets size={18} className="text-blue-500" />, label: t('weather', 'humidity'), value: `${weather.humidity}%` },
                     { icon: <Wind size={18} className="text-teal-500" />, label: t('weather', 'wind'), value: `${weather.windSpeed} km/h ${weather.windDirection}` },
                     { icon: <span className="text-orange-500">🌧️</span>, label: t('weather', 'rainProbability'), value: `${weather.rainProbability}%` },
-                    { icon: <Eye size={18} className="text-gray-500" />, label: t('weather', 'visibility'), value: `${weather.visibility} km` },
+                    { icon: <Eye size={18} className="text-gray-700" />, label: t('weather', 'visibility'), value: `${weather.visibility} km` },
                   ].map(item => (
                     <div key={item.label} className="text-center">
                       <div className="flex justify-center mb-1">{item.icon}</div>
                       <div className="text-lg font-bold text-charcoal">{item.value}</div>
-                      <div className="text-xs text-gray-500">{item.label}</div>
+                      <div className="text-xs text-gray-700">{item.label}</div>
                     </div>
                   ))}
                 </div>
@@ -128,11 +134,11 @@ const Weather = () => {
                 <div className="grid grid-cols-5 gap-3">
                   {weather.forecast.map((day: any, i: number) => (
                     <div key={i} className={`text-center p-3 rounded-xl ${day.rainProbability >= 70 ? 'bg-blue-50 border border-blue-200' : 'bg-cream'}`}>
-                      <div className="text-xs font-medium text-gray-500 mb-2">{day.day[language]}</div>
+                      <div className="text-xs font-medium text-gray-700 mb-2">{day.day[language]}</div>
                       <div className="text-2xl mb-2">{getWeatherConditionIcon(day.condition)}</div>
                       <div className="text-sm font-bold text-charcoal">{day.high}°</div>
-                      <div className="text-xs text-gray-400">{day.low}°</div>
-                      <div className={`text-xs font-medium mt-1 ${day.rainProbability >= 70 ? 'text-blue-600' : 'text-gray-400'}`}>
+                      <div className="text-xs text-gray-600">{day.low}°</div>
+                      <div className={`text-xs font-medium mt-1 ${day.rainProbability >= 70 ? 'text-blue-600' : 'text-gray-600'}`}>
                         {day.rainProbability}%
                       </div>
                     </div>
