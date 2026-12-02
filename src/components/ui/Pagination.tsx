@@ -87,7 +87,7 @@ export const BackToTop: React.FC = () => {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 left-5 z-40 p-3.5 rounded-full bg-maroon text-white shadow-lg hover:bg-maroon-700 transition-colors min-h-11 min-w-11 flex items-center justify-center"
+      className="fixed bottom-24 lg:bottom-6 left-5 z-40 p-3.5 rounded-full bg-maroon text-white shadow-lg hover:bg-maroon-700 transition-colors min-h-11 min-w-11 flex items-center justify-center"
       aria-label={language === 'id' ? 'Kembali ke atas' : 'Back to top'}
     >
       <ArrowUp size={18} aria-hidden="true" />

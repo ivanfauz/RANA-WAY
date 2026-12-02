@@ -185,7 +185,7 @@ const TripPlanner = () => {
                   {/* Date */}
                   <div className="mb-4">
                     <label htmlFor="planner-date" className="text-sm text-gray-700 font-medium block mb-2">
-                      {t('planner', 'tripDate')} <span className="text-gray-600 font-normal">({language === 'id' ? 'tanggal/bulan/tahun' : 'day/month/year'})</span>
+                      {t('planner', 'tripDate')}
                     </label>
                     <input id="planner-date" type="date" value={plannerData.tripDate} min={getTodayString()} onChange={e => updatePlannerData({ tripDate: e.target.value })} className="input-field py-2 text-sm" />
                   </div>
@@ -282,7 +282,7 @@ const TripPlanner = () => {
           <div className="lg:col-span-2">
             {!itinerary ? (
               <div className="bg-white rounded-xl border border-cream-200 p-12 text-center">
-                <div className="text-6xl mb-4">🗓︝</div>
+                <Calendar size={56} className="mx-auto mb-4 text-maroon/40" aria-hidden="true" />
                 <h3 className="text-xl font-bold text-charcoal mb-2">{t('planner', 'itinerary')}</h3>
                 <p className="text-gray-700 text-sm">{language === 'id' ? 'Isi form di kiri dan klik "Buat Itinerary" untuk mulai' : 'Fill the form on the left and click "Generate Itinerary" to start'}</p>
               </div>

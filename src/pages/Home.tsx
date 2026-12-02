@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Star, Calendar, ChevronRight, Droplets, CloudRain } from 'lucide-react';
+import { ArrowRight, MapPin, Star, Calendar, ChevronRight, Droplets, CloudRain, Mosque, Navigation2, Clock3, Utensils, Building2, Package, CloudSun, Theater, Moon, Trees, Landmark, Mountain } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getFeaturedDestinations } from '../data/destinations';
 import { getUpcomingEvents } from '../data/events';
@@ -193,8 +193,8 @@ const DestinationCard = ({ destination }) => {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-cream-200 to-cream-300">
-            <div className="text-4xl mb-2">
-              {destination.category === 'nature' ? '🌿' : destination.category === 'culture' ? '🏛️' : destination.category === 'adventure' ? '🧗' : '📍'}
+            <div className="text-maroon/50 mb-2">
+              {destination.category === 'nature' ? <Trees size={36} /> : destination.category === 'culture' ? <Landmark size={36} /> : destination.category === 'adventure' ? <Mountain size={36} /> : <MapPin size={36} />}
             </div>
             <div className="text-xs font-medium text-charcoal/60">{destination.name}</div>
           </div>
@@ -350,14 +350,14 @@ const MuslimFriendlySection = ({ t, language }) => (
           <p className="text-white/75 leading-relaxed mb-8">{t('home', 'muslimSubtitle')}</p>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { icon: '🕌', label: t('nav', 'mosques'), path: '/mosques' },
-              { icon: '🧭', label: t('nav', 'qibla'), path: '/qibla' },
-              { icon: '🕐', label: t('nav', 'prayerTimes'), path: '/prayer-times' },
-              { icon: '🍛', label: language === 'id' ? 'Kuliner Halal' : 'Halal Food', path: '/culinary' },
+              { icon: <Mosque size={22} />, label: t('nav', 'mosques'), path: '/mosques' },
+              { icon: <Navigation2 size={22} />, label: t('nav', 'qibla'), path: '/qibla' },
+              { icon: <Clock3 size={22} />, label: t('nav', 'prayerTimes'), path: '/prayer-times' },
+              { icon: <Utensils size={22} />, label: language === 'id' ? 'Kuliner Halal' : 'Halal Food', path: '/culinary' },
             ].map(item => (
               <Link key={item.path} to={item.path}
                 className="flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl p-4 transition-all group">
-                <span className="text-2xl">{item.icon}</span>
+                <span className="text-gold">{item.icon}</span>
                 <span className="text-white font-medium text-sm">{item.label}</span>
                 <ChevronRight size={14} className="text-white/50 ml-auto group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -367,7 +367,7 @@ const MuslimFriendlySection = ({ t, language }) => (
         <div className="hidden lg:block">
           <div className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center relative overflow-hidden">
             <PucukRebung className="bottom-0 left-0 w-full h-16" color="#D4AF37" opacity={0.15} />
-            <div className="text-6xl mb-4">🕌</div>
+            <Mosque size={56} className="mx-auto mb-4 text-gold" aria-hidden="true" />
             <div className="text-white font-bold text-xl mb-2">
               {language === 'id' ? 'Sumatera Barat' : 'West Sumatra'}
             </div>
@@ -419,7 +419,7 @@ const EventsPreview = ({ t, language }) => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <div className={`w-full h-full flex items-center justify-center ${event.isIslamic ? 'bg-gradient-to-br from-green-900/40 to-charcoal' : 'bg-gradient-to-br from-amber-900/30 to-charcoal'}`}>
-                    <div className="text-5xl">{event.isIslamic ? '🌙' : '🎭'}</div>
+                    <div className="text-gold">{event.isIslamic ? <Moon size={40} /> : <Theater size={40} />}</div>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
@@ -504,15 +504,15 @@ const TripPlannerCTA = ({ t, language }) => (
         {/* Integration links */}
         <div className="flex flex-wrap justify-center gap-4 mt-8 pt-8 border-t border-white/10">
           {[
-            { label: language === 'id' ? 'Hotel' : 'Hotels', path: '/hotels', icon: '🏨' },
-            { label: language === 'id' ? 'Trip' : 'Trips', path: '/trips', icon: '✈️' },
-            { label: language === 'id' ? 'Cuaca' : 'Weather', path: '/weather', icon: '🌤️' },
-            { label: language === 'id' ? 'Masjid' : 'Mosques', path: '/mosques', icon: '🕌' },
-            { label: language === 'id' ? 'Event' : 'Events', path: '/events', icon: '🎭' },
+            { label: language === 'id' ? 'Hotel' : 'Hotels', path: '/hotels', icon: <Building2 size={14} /> },
+            { label: language === 'id' ? 'Trip' : 'Trips', path: '/trips', icon: <Package size={14} /> },
+            { label: language === 'id' ? 'Cuaca' : 'Weather', path: '/weather', icon: <CloudSun size={14} /> },
+            { label: language === 'id' ? 'Masjid' : 'Mosques', path: '/mosques', icon: <Mosque size={14} /> },
+            { label: language === 'id' ? 'Event' : 'Events', path: '/events', icon: <Theater size={14} /> },
           ].map(item => (
             <Link key={item.path} to={item.path}
               className="flex items-center gap-1.5 text-sm text-cream-300 hover:text-gold transition-colors">
-              <span>{item.icon}</span> {item.label}
+              <span aria-hidden="true">{item.icon}</span> {item.label}
             </Link>
           ))}
         </div>
@@ -531,6 +531,27 @@ const Home = () => {
         ? 'Jelajahi destinasi wisata terbaik Sumatera Barat: alam, budaya Minangkabau, kuliner halal, hotel, dan layanan ramah Muslim (masjid, kiblat, jadwal salat). Rencanakan perjalanan impianmu bersama RANA WAY.'
         : 'Explore the best destinations in West Sumatra: nature, Minangkabau culture, halal cuisine, hotels, and Muslim-friendly services (mosques, qibla, prayer times). Plan your dream trip with RANA WAY.',
   });
+
+  // JSON-LD WebSite + Organization for rich search results
+  useEffect(() => {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'RANA WAY',
+      alternateName: 'RANA WAY — Your Way to Explore West Sumatra',
+      url: 'https://rana-way.vercel.app/',
+      description:
+        language === 'id'
+          ? 'Portal pariwisata Sumatera Barat ramah Muslim: destinasi, kuliner halal, hotel, masjid, kiblat, dan jadwal salat.'
+          : 'Muslim-friendly West Sumatra travel portal: destinations, halal cuisine, hotels, mosques, qibla, and prayer times.',
+      inLanguage: ['id', 'en'],
+    };
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(el);
+    return () => { el.remove(); };
+  }, [language]);
   return (
     <div>
       <Hero />

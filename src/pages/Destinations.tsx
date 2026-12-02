@@ -65,6 +65,29 @@ const Destinations = () => {
 
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  // JSON-LD ItemList of destinations for rich results
+  React.useEffect(() => {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: filtered.slice(0, 12).map((d, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'TouristAttraction',
+          name: d.name,
+          description: d.description[language],
+          address: { '@type': 'PostalAddress', addressRegion: d.region, addressCountry: 'ID' },
+        },
+      })),
+    };
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(el);
+    return () => { el.remove(); };
+  }, [filtered, language]);
+
   const clearAll = () => setSearchParams({}, { replace: true });
 
   const categoryLabel = (c: string) => {

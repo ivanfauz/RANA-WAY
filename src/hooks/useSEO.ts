@@ -10,7 +10,7 @@ interface SEOProps {
 
 const SITE_NAME = 'RANA WAY';
 const SITE_URL = 'https://rana-way.vercel.app';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const DEFAULT_DESCRIPTION_ID =
   'RANA WAY — Jelajahi destinasi wisata terbaik Sumatera Barat: alam, budaya Minangkabau, kuliner halal, hotel, dan layanan ramah Muslim (masjid, kiblat, jadwal salat).';
 const DEFAULT_DESCRIPTION_EN =
@@ -61,6 +61,8 @@ export function useSEO({ title, description, image }: SEOProps) {
     setMeta('property', 'og:site_name', SITE_NAME);
     setMeta('property', 'og:locale', language === 'id' ? 'id_ID' : 'en_US');
     setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '630');
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', fullTitle);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Mosque, Calendar, Menu, MapPin } from 'lucide-react';
+import { Compass, Mosque, Calendar, Menu, Building2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 /**
@@ -13,9 +13,9 @@ const BottomNav = () => {
 
   const items = [
     { to: '/destinations', label: language === 'id' ? 'Jelajah' : 'Explore', icon: <Compass size={20} /> },
+    { to: '/hotels', label: language === 'id' ? 'Hotel' : 'Hotels', icon: <Building2 size={20} /> },
     { to: '/mosques', label: language === 'id' ? 'Masjid' : 'Mosques', icon: <Mosque size={20} /> },
     { to: '/planner', label: language === 'id' ? 'Rencana' : 'Plan', icon: <Calendar size={20} /> },
-    { to: '/destinations?kategori=nature', label: language === 'id' ? 'Alam' : 'Nature', icon: <MapPin size={20} /> },
   ];
 
   return (
@@ -48,7 +48,7 @@ const BottomNav = () => {
           }`}
         >
           <span aria-hidden="true"><Menu size={20} /></span>
-          {language === 'id' ? 'Gaya' : 'Ways'}
+          {language === 'id' ? 'Gaya Jelajah' : 'Ways'}
         </Link>
       </div>
     </nav>

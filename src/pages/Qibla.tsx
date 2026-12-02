@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Smartphone, Compass as CompassIcon } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import useSEO from '../hooks/useSEO';
 import { regions } from '../data/regions';
@@ -7,10 +8,14 @@ const Qibla = () => {
   const { t, language } = useLanguage();
   useSEO({
     title: 'Arah Kiblat',
-    description: language === 'id' ? 'Arah kiblat akurat dari wilayah Sumatera Barat dengan panduan penggunaan langkah demi langkah.' : 'Accurate qibla direction from West Sumatra regions with step-by-step usage guide.',
+    description: language === 'id' ? 'Arah kiblat akurat dari wilayah Sumatera Barat dengan kompas sensor perangkat dan panduan langkah demi langkah.' : 'Accurate qibla direction from West Sumatra regions with device-sensor compass and step-by-step guide.',
   });
 
   const [selectedRegion, setSelectedRegion] = useState('kota-padang');
+  const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
+  const [sensorAvailable, setSensorAvailable] = useState(false);
+  const [sensorError, setSensorError] = useState('');
+  const [sensorActive, setSensorActive] = useState(false);
 
   // Qibla directions (approximate degrees from North) for each region
   const qiblaDirections: Record<string, number> = {
@@ -38,6 +43,48 @@ const Qibla = () => {
   const direction = qiblaDirections[selectedRegion] || 291;
   const regionName = regions.find(r => r.id === selectedRegion)?.name || '';
 
+  // Live compass heading from device orientation sensor
+  useEffect(() => {
+    if (!sensorActive) return;
+    const handler = (e: DeviceOrientationEvent) => {
+      if (e.webkitCompassHeading != null && typeof e.webkitCompassHeading === 'number') {
+        // iOS: webkitCompassHeading is already heading (0 = North)
+        setDeviceHeading(e.webkitCompassHeading);
+        setSensorAvailable(true);
+      } else if (e.alpha != null) {
+        // Android/Chrome: alpha is counter-clockwise from North → invert
+        setDeviceHeading(360 - e.alpha);
+        setSensorAvailable(true);
+      }
+    };
+    window.addEventListener('deviceorientation', handler, true);
+    return () => window.removeEventListener('deviceorientation', handler, true);
+  }, [sensorActive]);
+
+  const enableSensor = async () => {
+    setSensorError('');
+    // iOS 13+ requires explicit permission request
+    const DOE = (window as unknown as { DeviceOrientationEvent?: { requestPermission?: () => Promise<string> } }).DeviceOrientationEvent;
+    try {
+      if (DOE && typeof DOE.requestPermission === 'function') {
+        const res = await DOE.requestPermission();
+        if (res !== 'granted') {
+          setSensorError(language === 'id' ? 'Izin sensor kompas ditolak' : 'Compass sensor permission denied');
+          return;
+        }
+      }
+      setSensorActive(true);
+    } catch {
+      setSensorError(language === 'id' ? 'Sensor kompas tidak tersedia di perangkat ini' : 'Compass sensor not available on this device');
+    }
+  };
+
+  // Rotate whole compass so the device's facing direction is up
+  const compassRotation = deviceHeading != null ? -deviceHeading : 0;
+  // Qibla needle angle relative to device facing
+  const relativeQibla = deviceHeading != null ? ((direction - deviceHeading) % 360 + 360) % 360 : direction;
+  const isAligned = deviceHeading != null && (relativeQibla < 5 || relativeQibla > 355);
+
   return (
     <div className="pt-16">
       <div className="bg-charcoal text-white py-16">
@@ -59,12 +106,32 @@ const Qibla = () => {
 
         {/* Compass */}
         <div className="bg-white rounded-2xl border border-cream-200 p-8 text-center">
+          {/* Live compass activation */}
+          {!sensorActive && (
+            <button onClick={enableSensor}
+              className="btn-secondary w-full justify-center min-h-11 mb-6">
+              <Smartphone size={16} aria-hidden="true" />
+              {language === 'id' ? 'Aktifkan Kompas Perangkat' : 'Enable Device Compass'}
+            </button>
+          )}
+          {sensorActive && !sensorAvailable && (
+            <p className="text-sm text-gray-700 bg-cream-100 rounded px-3 py-2 mb-4" role="status">
+              {language === 'id' ? 'Menunggu data sensor… Arahkan perangkat ke atas.' : 'Waiting for sensor data… Point your device up.'}
+            </p>
+          )}
+          {sensorError && (
+            <p className="text-sm text-red-700 bg-red-50 rounded px-3 py-2 mb-4" role="alert">{sensorError}</p>
+          )}
+
           <div className="relative w-64 h-64 mx-auto mb-6">
-            {/* Compass circle */}
-            <div className="w-full h-full rounded-full border-4 border-cream-300 bg-cream-50 flex items-center justify-center relative">
+            {/* Compass circle — rotates with device when sensor live */}
+            <div
+              className="w-full h-full rounded-full border-4 border-cream-300 bg-cream-50 flex items-center justify-center relative transition-transform duration-150"
+              style={{ transform: `rotate(${compassRotation}deg)` }}
+            >
               {/* Cardinal directions */}
               {[
-                { label: 'N', style: 'top-2 left-1/2 -translate-x-1/2', color: 'text-red-500' },
+                { label: 'N', style: 'top-2 left-1/2 -translate-x-1/2', color: 'text-red-600' },
                 { label: 'S', style: 'bottom-2 left-1/2 -translate-x-1/2', color: 'text-gray-700' },
                 { label: 'E', style: 'right-2 top-1/2 -translate-y-1/2', color: 'text-gray-700' },
                 { label: 'W', style: 'left-2 top-1/2 -translate-y-1/2', color: 'text-gray-700' },
@@ -80,12 +147,12 @@ const Qibla = () => {
                 </div>
               </div>
 
-              {/* Qibla needle */}
+              {/* Qibla needle — gold, aligned when device faces qibla */}
               <div className="absolute inset-0 flex items-center justify-center"
-                style={{ transform: `rotate(${direction}deg)` }}>
-                <div className="w-1.5 h-28 relative -mt-8">
-                  <div className="w-1.5 h-14 bg-gold rounded-t-full opacity-90" />
-                  <div className="w-1.5 h-14 bg-gold/40 rounded-b-full" />
+                style={{ transform: `rotate(${sensorActive ? relativeQibla : direction}deg)` }}>
+                <div className={`w-1.5 h-28 relative -mt-8 ${isAligned ? 'animate-pulse' : ''}`}>
+                  <div className={`w-1.5 h-14 rounded-t-full ${isAligned ? 'bg-green-600' : 'bg-gold'} opacity-90`} />
+                  <div className={`w-1.5 h-14 rounded-b-full ${isAligned ? 'bg-green-600/40' : 'bg-gold/40'}`} />
                 </div>
               </div>
 
@@ -98,7 +165,7 @@ const Qibla = () => {
             {/* Kaaba icon */}
             <div className="absolute" style={{
               top: '50%', left: '50%',
-              transform: `rotate(${direction}deg) translateY(-120px) rotate(-${direction}deg)`,
+              transform: `rotate(${sensorActive ? relativeQibla : direction}deg) translateY(-120px) rotate(-${sensorActive ? relativeQibla : direction}deg)`,
               marginLeft: '-16px', marginTop: '-16px'
             }}>
               <div className="w-8 h-8 bg-charcoal rounded flex items-center justify-center text-gold text-sm">🕋</div>
@@ -109,15 +176,33 @@ const Qibla = () => {
             <div className="text-4xl font-bold text-charcoal">{direction}°</div>
             <div className="text-lg font-semibold text-maroon">{language === 'id' ? 'dari Utara (searah jarum jam)' : 'from North (clockwise)'}</div>
             <div className="text-gray-700">{regionName}</div>
+            {sensorActive && deviceHeading != null && (
+              <div className={`text-sm font-medium ${isAligned ? 'text-green-700' : 'text-gray-700'}`} aria-live="polite">
+                {isAligned
+                  ? (language === 'id' ? '✓ Kamu sedang menghadap Kiblat' : '✓ You are facing the Qibla')
+                  : (language === 'id' ? `Putar perangkat ${Math.round(relativeQibla)}° ke kanan` : `Rotate device ${Math.round(relativeQibla)}° clockwise`)}
+              </div>
+            )}
 
             <div className="bg-gold/10 border border-gold/30 rounded-xl p-4 mt-4">
-              <div className="font-semibold text-charcoal mb-1">
+              <div className="font-semibold text-charcoal mb-1 flex items-center gap-2">
+                <CompassIcon size={16} aria-hidden="true" />
                 {language === 'id' ? 'Cara menggunakan:' : 'How to use:'}
               </div>
               <ol className="text-sm text-gray-600 space-y-1 text-left">
-                <li>1. {language === 'id' ? 'Hadapkan dirimu ke arah Utara' : 'Face North'}</li>
-                <li>2. {language === 'id' ? `Putar ${direction}° searah jarum jam` : `Rotate ${direction}° clockwise`}</li>
-                <li>3. {language === 'id' ? 'Itulah arah Kiblat (Ka\'bah di Mekkah)' : "That is the Qibla direction (Ka'bah in Mecca)"}</li>
+                {sensorActive ? (
+                  <>
+                    <li>1. {language === 'id' ? 'Letakkan perangkat datar di tanganmu' : 'Hold your device flat'}</li>
+                    <li>2. {language === 'id' ? 'Putar badan sampai jarum emas menunjuk ke atas' : 'Turn yourself until the gold needle points up'}</li>
+                    <li>3. {language === 'id' ? 'Itulah arah Kiblat (Ka\'bah di Mekkah)' : "That is the Qibla direction (Ka'bah in Mecca)"}</li>
+                  </>
+                ) : (
+                  <>
+                    <li>1. {language === 'id' ? 'Hadapkan dirimu ke arah Utara' : 'Face North'}</li>
+                    <li>2. {language === 'id' ? `Putar ${direction}° searah jarum jam` : `Rotate ${direction}° clockwise`}</li>
+                    <li>3. {language === 'id' ? 'Itulah arah Kiblat (Ka\'bah di Mekkah)' : "That is the Qibla direction (Ka'bah in Mecca)"}</li>
+                  </>
+                )}
               </ol>
             </div>
 
