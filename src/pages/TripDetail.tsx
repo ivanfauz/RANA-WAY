@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, Clock, Users, ArrowLeft, ChevronRight, Check, AlertTriangle, Car, Bus, Navigation } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { useBooking } from '../context/BookingContext';
 import { getTripById } from '../data/trips';
 import { getHotelById } from '../data/hotels';
@@ -11,6 +12,10 @@ import { formatPrice, formatRating, getTodayString, getDateFromNow, getWeatherIc
 const TripDetail = () => {
   const { id } = useParams();
   const { language, t } = useLanguage();
+  useSEO({
+    title: 'Trip Detail',
+    description: language === 'id' ? 'Detail lengkap di RANA WAY � Sumatera Barat.' : 'Full details on RANA WAY � West Sumatra.',
+  });
   const { bookingState, startTripBooking, updateBooking, confirmBooking, cancelBooking, goToReview, goBackToSelecting } = useBooking();
   const navigate = useNavigate();
 
@@ -68,10 +73,10 @@ const TripDetail = () => {
             <Check size={32} className="text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-charcoal mb-2">{t('booking', 'bookingConfirmed')}</h2>
-          <p className="text-gray-500 mb-6">{language === 'id' ? 'Paket trip kamu berhasil dikonfirmasi!' : 'Your trip package has been confirmed!'}</p>
+          <p className="text-gray-700 mb-6">{language === 'id' ? 'Paket trip kamu berhasil dikonfirmasi!' : 'Your trip package has been confirmed!'}</p>
           <div className="bg-cream rounded-xl p-5 text-left space-y-3 mb-6">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-500">{t('booking', 'bookingId')}</span>
+              <span className="text-gray-700">{t('booking', 'bookingId')}</span>
               <span className="font-bold text-maroon">{data?.bookingId}</span>
             </div>
             <div className="divider" />
@@ -86,7 +91,7 @@ const TripDetail = () => {
               { label: t('trip', 'tourGuide'), value: t('trip', 'guideIncluded') },
             ].filter(Boolean).map((item: any) => (
               <div key={item.label} className="flex justify-between text-sm">
-                <span className="text-gray-500">{item.label}</span>
+                <span className="text-gray-700">{item.label}</span>
                 <span className="font-medium capitalize">{item.value}</span>
               </div>
             ))}
@@ -96,7 +101,7 @@ const TripDetail = () => {
               <span className="text-maroon">{formatPrice(data?.totalPrice)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-500">{t('booking', 'status')}</span>
+              <span className="text-gray-700">{t('booking', 'status')}</span>
               <span className="text-green-600 font-bold flex items-center gap-1"><Check size={13} /> {t('booking', 'confirmed')}</span>
             </div>
           </div>
@@ -124,7 +129,7 @@ const TripDetail = () => {
               <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center text-2xl">✈️</div>
               <div>
                 <div className="font-bold">{trip.name[language]}</div>
-                <div className="text-xs text-gray-500">{trip.region}</div>
+                <div className="text-xs text-gray-700">{trip.region}</div>
               </div>
             </div>
             {[
@@ -138,7 +143,7 @@ const TripDetail = () => {
               { label: t('trip', 'driverNote'), value: language === 'id' ? 'Driver disediakan' : 'Driver provided' },
             ].filter(Boolean).map((item: any) => (
               <div key={item.label} className="flex justify-between text-sm">
-                <span className="text-gray-500">{item.label}</span>
+                <span className="text-gray-700">{item.label}</span>
                 <span className="font-medium">{item.value}</span>
               </div>
             ))}
@@ -161,7 +166,7 @@ const TripDetail = () => {
     <div className="pt-16">
       {/* Back */}
       <div className="bg-cream border-b border-cream-200 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-700">
           <button onClick={() => navigate(-1)} className="flex items-center gap-1 hover:text-maroon"><ArrowLeft size={14} /> {t('common', 'back')}</button>
           <ChevronRight size={12} /><Link to="/trips" className="hover:text-maroon">{t('nav', 'trips')}</Link>
           <ChevronRight size={12} /><span className="text-charcoal font-medium line-clamp-1">{trip.name[language]}</span>
@@ -240,7 +245,7 @@ const TripDetail = () => {
                   <span className="text-2xl">{item.icon}</span>
                   <div>
                     <div className="font-semibold text-charcoal text-sm">{item.label}</div>
-                    <div className="text-xs text-gray-500 mt-0.5">{item.note}</div>
+                    <div className="text-xs text-gray-700 mt-0.5">{item.note}</div>
                   </div>
                 </div>
               ))}
@@ -261,7 +266,7 @@ const TripDetail = () => {
                   <div className="w-16 h-16 bg-cream-200 rounded-xl flex items-center justify-center text-3xl flex-shrink-0">🏨</div>
                   <div className="flex-1">
                     <div className="font-bold text-charcoal group-hover:text-maroon transition-colors">{includedHotel.name}</div>
-                    <div className="text-xs text-gray-500 flex items-center gap-1 mt-0.5"><MapPin size={11} />{includedHotel.region}</div>
+                    <div className="text-xs text-gray-700 flex items-center gap-1 mt-0.5"><MapPin size={11} />{includedHotel.region}</div>
                     <div className="flex gap-1.5 mt-2">
                       {includedHotel.muslimFriendly && <span className="badge bg-green-100 text-green-700 text-xs">🕌 Halal</span>}
                       {includedHotel.familyFriendly && <span className="badge bg-blue-100 text-blue-700 text-xs">👨‍👩‍👧</span>}
@@ -291,8 +296,8 @@ const TripDetail = () => {
                           <div className="text-xs font-mono text-maroon font-bold w-12 flex-shrink-0 mt-0.5">{activity.time}</div>
                           <div className="flex-1">
                             <div className="font-medium text-charcoal text-sm">{activity.name[language]}</div>
-                            <div className="text-xs text-gray-500 mt-0.5">{activity.description[language]}</div>
-                            {activity.duration && <div className="text-xs text-gray-400 mt-1">⏱ {activity.duration}</div>}
+                            <div className="text-xs text-gray-700 mt-0.5">{activity.description[language]}</div>
+                            {activity.duration && <div className="text-xs text-gray-600 mt-1">⏱ {activity.duration}</div>}
                           </div>
                           <span className={`badge text-xs flex-shrink-0 ${
                             activity.type === 'culinary' ? 'bg-orange-100 text-orange-700' :
@@ -317,7 +322,7 @@ const TripDetail = () => {
               <div className="space-y-4">
                 {/* Trip Type */}
                 <div>
-                  <label className="text-xs text-gray-500 block mb-2">{t('trip', 'tripType')}</label>
+                  <label className="text-xs text-gray-700 block mb-2">{t('trip', 'tripType')}</label>
                   <div className="grid grid-cols-3 gap-2">
                     {[
                       { value: 'standard', label: t('trip', 'standard'), price: trip.price.standard },
@@ -336,11 +341,11 @@ const TripDetail = () => {
                 {/* Date & Time */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs text-gray-500 block mb-1">{t('trip', 'selectDate')}</label>
+                    <label className="text-xs text-gray-700 block mb-1">{t('trip', 'selectDate')}</label>
                     <input type="date" value={tripDate} min={getTodayString()} onChange={e => setTripDate(e.target.value)} className="input-field py-2 text-sm" />
                   </div>
                   <div>
-                    <label className="text-xs text-gray-500 block mb-1">{t('trip', 'departureTime')}</label>
+                    <label className="text-xs text-gray-700 block mb-1">{t('trip', 'departureTime')}</label>
                     <input type="time" value={departureTime} onChange={e => setDepartureTime(e.target.value)} className="input-field py-2 text-sm" />
                   </div>
                 </div>
@@ -348,13 +353,13 @@ const TripDetail = () => {
                 {/* Travelers */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs text-gray-500 block mb-1">{t('booking', 'adults')}</label>
+                    <label className="text-xs text-gray-700 block mb-1">{t('booking', 'adults')}</label>
                     <select value={adults} onChange={e => setAdults(Number(e.target.value))} className="input-field py-2 text-sm">
                       {[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs text-gray-500 block mb-1">{t('booking', 'kids')}</label>
+                    <label className="text-xs text-gray-700 block mb-1">{t('booking', 'kids')}</label>
                     <select value={kids} onChange={e => setKids(Number(e.target.value))} className="input-field py-2 text-sm">
                       {[0,1,2,3,4].map(n => <option key={n} value={n}>{n}</option>)}
                     </select>
@@ -363,7 +368,7 @@ const TripDetail = () => {
 
                 {/* Transportation */}
                 <div>
-                  <label className="text-xs text-gray-500 block mb-2">{t('trip', 'transportation')}</label>
+                  <label className="text-xs text-gray-700 block mb-2">{t('trip', 'transportation')}</label>
                   <div className="space-y-2">
                     {[
                       { value: 'private', label: t('trip', 'privateCarMPV'), icon: <Car size={14} /> },
@@ -386,7 +391,7 @@ const TripDetail = () => {
 
                 {/* Price summary */}
                 <div className="bg-cream rounded-lg p-3 text-sm">
-                  <div className="flex justify-between text-gray-500 mb-1">
+                  <div className="flex justify-between text-gray-700 mb-1">
                     <span>{formatPrice(basePrice)} × {tripType === 'family' ? '1 paket' : `${totalPeople} orang`}</span>
                   </div>
                   <div className="flex justify-between font-bold text-charcoal">
