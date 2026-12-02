@@ -2,11 +2,17 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { events } from '../data/events';
 import { regions } from '../data/regions';
 
 const Events = () => {
   const { t, language } = useLanguage();
+  useSEO({
+    title: 'Event & Tradisi',
+    description: language === 'id' ? 'Event budaya dan tradisi Minangkabau: Pacu Jawi, Tabuik, Maulid Nabi, dan festival lainnya.' : 'Minangkabau cultural events and traditions: Pacu Jawi, Tabuik, Maulid Nabi, and festivals.',
+  });
+
   const [search, setSearch] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
   const [islamicOnly, setIslamicOnly] = useState(false);
@@ -35,7 +41,7 @@ const Events = () => {
         {/* Filters */}
         <div className="flex flex-wrap gap-3 mb-8">
           <div className="relative flex-1 min-w-48">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
             <input type="text" value={search} onChange={e => setSearch(e.target.value)}
               placeholder={language === 'id' ? 'Cari event...' : 'Search events...'}
               className="input-field pl-10 py-2.5 text-sm" />
@@ -56,12 +62,12 @@ const Events = () => {
           )}
         </div>
 
-        <p className="text-sm text-gray-500 mb-6">{filtered.length} {language === 'id' ? 'event ditemukan' : 'events found'}</p>
+        <p className="text-sm text-gray-700 mb-6">{filtered.length} {language === 'id' ? 'event ditemukan' : 'events found'}</p>
 
         {filtered.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">🎭</div>
-            <p className="text-gray-500">{t('common', 'noResults')}</p>
+            <p className="text-gray-700">{t('common', 'noResults')}</p>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -70,6 +76,7 @@ const Events = () => {
                 <div className="aspect-video relative overflow-hidden bg-cream-200">
                   {event.image ? (
                     <img src={event.image} alt={event.name[language as 'id' | 'en']}
+                      loading="lazy" decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <div className={`w-full h-full flex items-center justify-center ${event.isIslamic ? 'bg-gradient-to-br from-green-50 to-cream-200' : 'bg-gradient-to-br from-cream-200 to-amber-50'}`}>
@@ -89,7 +96,7 @@ const Events = () => {
                   <h3 className="font-bold text-charcoal group-hover:text-maroon transition-colors text-sm leading-tight mb-3">
                     {event.name[language as 'id' | 'en']}
                   </h3>
-                  <p className="text-xs text-gray-500 mb-3 line-clamp-2">{event.description[language as 'id' | 'en']}</p>
+                  <p className="text-xs text-gray-700 mb-3 line-clamp-2">{event.description[language as 'id' | 'en']}</p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs text-gray-600">
                     <Calendar size={13} className="text-maroon flex-shrink-0" />
