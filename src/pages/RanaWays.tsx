@@ -2,12 +2,18 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import useSEO from '../hooks/useSEO';
 import { categoryMap } from '../data/recommendations';
 import { destinations } from '../data/destinations';
 import { formatRating } from '../utils/helpers';
 
 const RanaWays = () => {
-  const { language, t } = useLanguage();
+  const { t, language } = useLanguage();
+  useSEO({
+    title: "RANA WAY'S",
+    description: language === 'id' ? 'Enam gaya jelajah Sumatera Barat: Nature Explorer, Culture Seeker, Food Hunter, dan lainnya.' : 'Six ways to explore West Sumatra: Nature Explorer, Culture Seeker, Food Hunter, and more.',
+  });
+
 
   const categoryDetails = {
     nature: {
@@ -105,7 +111,7 @@ const RanaWays = () => {
                           className="bg-cream rounded-xl p-4 hover:bg-cream-200 transition-all border border-cream-200 hover:border-maroon/30 group">
                           <div className="text-3xl mb-2">{cat.icon}</div>
                           <h4 className="font-semibold text-charcoal text-sm group-hover:text-maroon transition-colors line-clamp-1">{dest.name}</h4>
-                          <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{dest.region}</p>
+                          <p className="text-xs text-gray-700 mt-0.5 line-clamp-1">{dest.region}</p>
                           <div className="flex items-center gap-1 mt-2">
                             <span className="text-gold text-xs">★</span>
                             <span className="text-xs font-medium">{formatRating(dest.rating)}</span>
@@ -117,7 +123,7 @@ const RanaWays = () => {
                     <div className="bg-cream rounded-2xl p-8 text-center border border-cream-200">
                       <div className="text-6xl mb-4">{cat.icon}</div>
                       <div className="text-charcoal font-medium">{cat[language as 'id' | 'en'] || cat.id}</div>
-                      <div className="text-gray-500 text-sm mt-2">{cat.description[language as 'id' | 'en']}</div>
+                      <div className="text-gray-700 text-sm mt-2">{cat.description[language as 'id' | 'en']}</div>
                     </div>
                   )}
                 </div>
